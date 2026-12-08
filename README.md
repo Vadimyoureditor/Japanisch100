@@ -1,22 +1,50 @@
 # Japanisch 100
 
-Eine eigenständige Lern-App für die 100 wichtigsten japanischen Alltagswörter, plus Vokabeln aus dem Meme-Song „Baka Mitai“ aus der Yakuza-Spielreihe.
+Eine Lern-App für japanische Alltagswörter und Karaoke-Songs, als einzelne HTML-Datei. Es gibt keinen Build-Schritt und keinen Server. Der Lernstand bleibt im Browser (`localStorage`, eigene Dateien in IndexedDB) und verlässt das Gerät nicht.
 
-Einfach `index.html` im Browser öffnen. Es gibt keinen Build-Schritt und keinen Server, und der Fortschritt wird im `localStorage` des Browsers gespeichert.
+**Online:** https://vadimyoureditor.github.io/japanisch100/ (sobald GitHub Pages eingeschaltet ist, siehe unten). Lokal genügt es, `index.html` im Browser zu öffnen.
 
 ## Funktionen
 
-- **Lernstrecke:** 10 Einheiten mit je 2 Lektionen und einer Wiederholung, als Bahnlinie mit Haltestellen dargestellt.
-- **Übungen im Duolingo-Stil:** neues Wort vorstellen, Bedeutung wählen (Japanisch → Deutsch und umgekehrt), Hören (wenn das Gerät eine japanische Stimme hat), Romaji oder Kana tippen oder das Wort einsprechen (mit Toleranz für ō/ou und kleine Tippfehler), Paare finden. Falsche Antworten kommen am Ende der Lektion noch einmal.
-- **Vokabeltrainer:** Beliebige Einheiten (auch den Yakuza-Song) sofort üben, ohne gesperrte Lektionen. Abfrage gemischt, Japanisch → Deutsch, Deutsch → Japanisch, Schreiben oder Karteikarten, mit 10, 20 oder allen Wörtern. Schwache und neue Wörter kommen zuerst, am Ende lassen sich die Fehler gezielt wiederholen. Aus der Wortliste kann man jede Suche oder jeden Filter direkt üben.
-- **Karteikarten:** Leitner-System mit 5 Fächern (Abstände von 1, 2, 4, 8 und 16 Tagen), wählbare Richtung und freies Training. Im Wisch-Modus wird die Karte angetippt und umgedreht, dann nach links (falsch) oder rechts (richtig) gewischt; alternativ gibt es die Bewertung mit Nochmal, Schwer, Gut oder Leicht.
-- **Beispielsätze:** Jedes Wort hat einen japanischen Beispielsatz mit Romaji und Übersetzung, das Wort ist im Satz markiert und der Satz lässt sich vorlesen. Bei leicht verwechselbaren Wörtern erklärt ein Hinweis den Unterschied (z. B. sumimasen und gomen nasai, kore, sore und are, die drei atsui).
-- **Schrift:** Alle 46 Hiragana und 46 Katakana als Raster. Jedes Zeichen steigt durch Üben von Stufe 0 bis 5. Übungen: Zeichen lesen, Zeichen zur Lautschrift wählen, Zeichen hören, nachzeichnen und aus dem Kopf zeichnen. Ähnliche Zeichen (z. B. シ und ツ) werden gezielt gegenübergestellt. Beim Zeichnen prüft die App die Form (Vergleich mit dem gerenderten Schriftzeichen) und die Anzahl der Striche, die Strichreihenfolge prüft sie nicht.
-- **Yakuza-Song:** Song-Pausen sind zwischen den Einheiten eingestreut und jederzeit über den eigenen Tab erreichbar. Die Song-Wörter lassen sich in die Karteikarten einmischen.
-- **Vorlesen:** Jedes Wort lässt sich vorlesen, auch langsam und auf Wunsch mit der deutschen Bedeutung. Neue Wörter, Antworten und Karteikarten werden automatisch gesprochen (abschaltbar). Automatisch wird nur Japanisch gesprochen; die deutsche Bedeutung lässt sich in den Einstellungen für das Antippen und Listen-Vorlesen zuschalten. Mit „Liste vorlesen“ oder „Alle Song-Wörter vorlesen“ liest die App ganze Listen nacheinander vor (Japanisch, Deutsch, Japanisch langsam), mit Pause, Weiter und Stopp. In den Einstellungen lassen sich Stimme und Tempo wählen. Die Sprachausgabe nutzt die Stimmen des Geräts.
-- **Spracheingabe:** Beim Schreiben kann man das Wort auch einsprechen (Web Speech API, Chrome, Edge, Safari). Das Mikrofon braucht die Erlaubnis des Browsers; in eingebetteten Vorschauen ist es oft gesperrt, dann einfach `index.html` direkt öffnen.
-- **Töne:** Kurze, im Browser erzeugte Töne für richtig, fast richtig und falsch (Web Audio, keine Audiodateien, daher keine Lizenzfragen). In den Einstellungen abschaltbar.
-- **Wortliste:** Suche nach Deutsch, Romaji oder Kana, mit Filter und Lernstand pro Wort.
-- XP, Tagesziel und Lernserie (Tage in Folge), heller und dunkler Modus, Tastatursteuerung (1–4, Enter, Leertaste, Esc).
+- **Lernpfad:** 110 Alltagswörter in 11 Einheiten, darunter eine Einheit mit Karaoke-Wörtern. Jede Einheit hat Lektionen und eine Wiederholung, dazwischen liegen Song-Pausen.
+- **Übungen:** Neue Wörter vorstellen, Bedeutung wählen (Japanisch → Deutsch und umgekehrt), Hören, Romaji oder Kana tippen, die deutsche Bedeutung tippen, einsprechen und Paare finden. Falsche Antworten kommen am Ende als Fehlerrunde zurück. Ob die Antwort richtig war, steht direkt unter der Eingabe.
+- **Schreibvarianten:** Andere Formen desselben Worts zählen als richtig, zum Beispiel ほんとに für ほんと. Die App zeigt dann, wie man das Wort noch schreiben kann. Eine zu lockere Form ist falsch, wenn die höfliche Form gefragt ist.
+- **Vokabeltrainer und Karteikarten:** Freies Üben ohne gesperrte Lektionen. Karteikarten nach dem Leitner-System, auch im Wisch-Modus.
+- **Beispielsätze:** Mit Romaji, Übersetzung und einer Aufschlüsselung Wort für Wort. Bei leicht verwechselbaren Wörtern erklärt ein Hinweis den Unterschied.
+- **Schrift:** Alle Hiragana und Katakana, mit Lesen, Hören, Nachzeichnen und Zeichnen aus dem Kopf.
+- **Songs:** Sieben Songs, auszuwählen per Cover: Baka Mitai, Last Summer Whisper, Mayonaka no Door, Remember Summer Days, Night Dancer, Bunny Girl und Kawaikute Gomen. Zu jedem Song gibt es Vokabeln und Lektionen.
+- **Video mit eigenen Untertiteln:** Das YouTube-Video läuft eingebettet im Song-Tab. Darunter erscheinen die eigenen Untertitel: die aktuelle Zeile mit Romaji und Übersetzung, dazu die nächste Zeile. Die Zeiten setzt man selbst: Video abspielen und bei jedem Zeilenanfang tippen oder Enter drücken. Beim Wechsel in einen anderen Tab läuft das Video klein unten rechts weiter.
+- **Karaoke-Modus:** Großer Liedtext, der mitläuft, und eine Zeile lässt sich in Schleife üben.
+  - **Mit eigener Song-Datei:** Zwischen „Mit Gesang“, „Gesang leise“ und „Instrumental“ lässt sich ohne Stocken umschalten. Fehlt eine Instrumental-Datei, filtert die App die Stimme heraus.
+  - **Mit YouTube:** Video und Liedtext laufen zusammen. Ist zusätzlich eine Karaoke-Version eingetragen, wechselt die App beim Umschalten zwischen den beiden Videos.
+- **Videos für Anfänger:** Ausgewählte YouTube-Lernvideos. XP gibt es nur fürs echte Anschauen; pro 15 Minuten dürfen 2 Minuten fehlen, etwa für Werbung.
+- **Vorlesen, Töne, Lernserie, Tagesziel, heller und dunkler Modus und Tastatursteuerung.**
 
-Die Wortlisten stehen als Arrays `UNITS` und `SONG` am Anfang des Skripts in `index.html`, die Beispielsätze in `EX` und die Unterschiede in `DF` (jeweils nach Kana geordnet). Alles lässt sich dort leicht anpassen.
+## Liedtext und Untertitel
+
+Liedtexte sind urheberrechtlich geschützt und deshalb nicht enthalten. Man fügt sie selbst im Song-Tab ein, eine Liedzeile pro Zeile:
+
+```
+夏の終わり | natsu no owari | Ende des Sommers
+```
+
+Der erste Teil ist Japanisch, der zweite die Lesehilfe und der dritte die eigene Übersetzung. Zeitmarken im LRC-Format (`[00:41.20]` am Zeilenanfang) setzt die App beim Untertitel-Setzen selbst, man kann sie aber auch von Hand eintragen.
+
+## Videos und eigene Dateien
+
+Für sechs Songs ist ein offizielles YouTube-Video vorgeschlagen. Unter „Video ändern“ lässt sich jeder Link ersetzen, dort kann man auch eine Karaoke- oder Instrumental-Version eintragen. Erlaubt ein Video das Einbetten nicht, sagt die App das und bittet um einen anderen Link.
+
+Der eingebettete Player läuft nur, wenn die App als Webseite geöffnet ist, etwa über GitHub Pages. In eingebetteten Vorschauen, die fremde Videos sperren, zeigt die App stattdessen einen Link.
+
+Songs, Cover und Liedtexte sind nicht Teil dieses Repositorys. Eigene Song- und Cover-Dateien wählt man in der App, sie bleiben nur im Browser.
+
+## GitHub Pages einschalten
+
+1. Im Repository unter **Settings → Pages** öffnen.
+2. Bei **Build and deployment** als Quelle **Deploy from a branch** wählen, dann den Branch **main** und den Ordner **/ (root)**, und speichern.
+
+Nach ein bis zwei Minuten ist die App unter der Adresse oben erreichbar.
+
+## Anpassen
+
+Die Wortlisten stehen als `UNITS` und `SONGS` im Skript von `index.html`. Beispielsätze stehen in `EX`, Unterschiede zwischen ähnlichen Wörtern in `DF`, Schreibvarianten in `VAR` und die vorgeschlagenen Videos in `YTD`.
