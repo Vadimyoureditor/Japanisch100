@@ -43,7 +43,7 @@ Songs, Cover und Liedtexte sind nicht Teil dieses Repositorys. Eigene Song- und 
 - Die Schriften liegen in `fonts/` und werden nicht von Google geladen.
 - YouTube lädt erst nach einem Klick auf „Video laden“, über `youtube-nocookie.com`. Die Wahl lässt sich in den Einstellungen widerrufen.
 - Vor der ersten Spracheingabe weist die App darauf hin, dass der Browser die Aufnahme an seinen Anbieter schickt.
-- `impressum.html` und `datenschutz.html` sind in der App verlinkt. **Im Impressum und in Punkt 1 der Datenschutzerklärung müssen Name, Anschrift und E-Mail noch eingetragen werden** (gelb markierte Stellen).
+- `impressum.html` und `datenschutz.html` sind in der App verlinkt.
 - Eine Content-Security-Policy erlaubt nur eigene Dateien und YouTube.
 
 ## GitHub Pages einschalten
