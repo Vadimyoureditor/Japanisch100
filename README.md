@@ -32,7 +32,7 @@ Der erste Teil ist Japanisch, der zweite die Lesehilfe und der dritte die eigene
 
 ## Videos und eigene Dateien
 
-Für sechs Songs ist ein offizielles YouTube-Video vorgeschlagen. Unter „Video ändern“ lässt sich jeder Link ersetzen, dort kann man auch eine Karaoke- oder Instrumental-Version eintragen. Erlaubt ein Video das Einbetten nicht, sagt die App das und bittet um einen anderen Link.
+Für alle sieben Songs ist ein YouTube-Video vorgeschlagen, für sechs davon auch eine Version ohne Gesang: offizielle Instrumental- oder Off-Vocal-Versionen, wo es sie gibt, sonst nachgespielte Karaoke-Versionen. Für „Remember Summer Days“ ließ sich keine finden. Läuft eine Version etwas anders als das Original, stellt man im Karaoke-Modus den Versatz nach. Unter „Video ändern“ lässt sich jeder Link ersetzen. Erlaubt ein Video das Einbetten nicht, sagt die App das und bittet um einen anderen Link.
 
 Der eingebettete Player läuft nur, wenn die App als Webseite geöffnet ist, etwa über GitHub Pages. In eingebetteten Vorschauen, die fremde Videos sperren, zeigt die App stattdessen einen Link.
 

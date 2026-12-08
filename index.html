@@ -1417,11 +1417,17 @@ function lySection(){const has=lyrOf().trim(),ed=lyEdit||!has;
 // Läuft nur, wenn die App als Webseite geöffnet ist. In der Artifact-Vorschau sind eingebettete Player gesperrt.
 // Der Player ist immer sichtbar, so verlangt es YouTube: im Song-Tab, im Karaoke-Modus oder klein unten rechts.
 // Er wird nur einmal angelegt und nie umgehängt (das würde ihn neu laden), sondern nur über den Platzhalter gelegt.
-const YTD={baka:'vITIwMBvW9E',lsw:'uWqnsVMc8CQ',mnd:'nuU2YHtxMik',rsd:'Z056hRt23Fo',ngd:'kagoEGKHZvU',kwg:'9o9kQ1_pi8k'};
+const YTD={baka:'vITIwMBvW9E',lsw:'uWqnsVMc8CQ',mnd:'nuU2YHtxMik',rsd:'Z056hRt23Fo',ngd:'kagoEGKHZvU',bng:'_GXbXU4g_CA',kwg:'9o9kQ1_pi8k'};
+// Vorgeschlagene Versionen ohne Gesang (für Remember Summer Days ließ sich keine finden)
+const YTI={baka:'ik2cFMjfxpQ',lsw:'-T0aWJY1aY8',mnd:'bcpzp6fkGm8',ngd:'rYSFxB9EhiQ',bng:'X1KuJBVu3Fg',kwg:'HqmTVF8eCmM'};
+const YTN={baka:'Vorschlag: nachgespielte Karaoke-Version. Sie kann etwas anders laufen als das Original, stell dann den Versatz im Karaoke-Modus nach.',
+  lsw:'Vorschlag: von einem Fan nachgespielte Karaoke-Version. Sie kann etwas anders laufen als das Original, stell dann den Versatz im Karaoke-Modus nach.',
+  mnd:'Vorschlag: offizielle Karaoke-Version des 2023-Mix. Sie kann etwas anders laufen als das Lyric-Video, stell dann den Versatz im Karaoke-Modus nach.',
+  ngd:'Vorschlag: offizielle Instrumental-Version.',bng:'Vorschlag: offizielle Instrumental-Version.',kwg:'Vorschlag: offizielle Off-Vocal-Version von HoneyWorks.'};
 const PAGES='https://vadimyoureditor.github.io/japanisch100/';
 const ytCfg=(sid=SG)=>(S.yt||(S.yt={}))[sid]||{};
 const ytVid=(sid=SG)=>{const c=ytCfg(sid);return 'v' in c?c.v:(YTD[sid]||'')};
-const ytInst=(sid=SG)=>ytCfg(sid).i||'';
+const ytInst=(sid=SG)=>{const c=ytCfg(sid);return ('i' in c?c.i:YTI[sid])||''};
 const ytIo=(sid=SG)=>ytCfg(sid).io||0;
 const ytOfs=(sid=SG)=>(S.yofs||{})[sid]||0;
 const fmtOfs=x=>(x>=0?'+':'−')+Math.abs(x).toFixed(1).replace('.',',')+' s';
@@ -1497,7 +1503,7 @@ function ytSecHTML(){const v=ytVid(),e=ytErr[SG+':v'];let main;
   else main=`<div class="ytslot" data-sid="${SG}"${e?' data-off="1"':''}>${e?`<div class="yte"><p>${esc(ytErrTxt(e))}</p><a class="btn ghost" href="${ytU()}" target="_blank" rel="noopener">Andere Version suchen</a></div>`:ytSt===2&&ytOn.sid!==SG?'<div class="yte"><button class="btn song" data-act="ythere">Video zu diesem Song laden</button></div>':'<div class="yte"><p>Video wird geladen …</p></div>'}</div>`;
   const sub=!v||ytSt===3?'':ySync?ysyncHTML():`<div class="ysub" id="ysub" aria-live="off">${ysubHTML()}</div>`;
   const tools=!v||ytSt===3||ySync?'':`<div class="ytt"><span>Untertitel <button class="lnk" data-act="yofs" data-v="0.2">früher</button> <b id="yofv">${fmtOfs(ytOfs())}</b> <button class="lnk" data-act="yofs" data-v="-0.2">später</button></span>${lyrOf().trim()?'<button class="lnk" data-act="ysync">Untertitel-Zeiten setzen</button>':''}</div>`;
-  const links=`<details class="ytl"><summary>Video ändern</summary><label>YouTube-Link<input class="in" data-ytl="v" value="${v?'https://youtu.be/'+v:''}" placeholder="https://www.youtube.com/watch?v=…" spellcheck="false" autocomplete="off"></label><label>Instrumental- oder Karaoke-Version (optional, für den Karaoke-Modus)<input class="in" data-ytl="i" value="${ytInst()?'https://youtu.be/'+ytInst():''}" placeholder="Link zur Version ohne Gesang" spellcheck="false" autocomplete="off"></label><p class="muted">Leer lassen und Enter drücken entfernt einen Link.${YTD[SG]&&ytVid()!==YTD[SG]?' <button class="lnk" data-act="ytdef">Vorgeschlagenes Video wiederherstellen</button>':''}</p></details>`;
+  const links=`<details class="ytl"><summary>Video ändern</summary><label>YouTube-Link<input class="in" data-ytl="v" value="${v?'https://youtu.be/'+v:''}" placeholder="https://www.youtube.com/watch?v=…" spellcheck="false" autocomplete="off"></label><label>Instrumental- oder Karaoke-Version (optional, für den Karaoke-Modus)<input class="in" data-ytl="i" value="${ytInst()?'https://youtu.be/'+ytInst():''}" placeholder="Link zur Version ohne Gesang" spellcheck="false" autocomplete="off"></label>${YTN[SG]&&ytInst()===YTI[SG]?`<p class="muted">${esc(YTN[SG])}</p>`:''}<p class="muted">Leer lassen und Enter drücken entfernt einen Link.${(YTD[SG]&&ytVid()!==YTD[SG])||(YTI[SG]&&ytInst()!==YTI[SG])?' <button class="lnk" data-act="ytdef">Vorgeschlagene Videos wiederherstellen</button>':''}</p></details>`;
   return `<section class="wrap ytsec" id="ytsec"><h2>Video mit Untertiteln</h2>${main}${sub}${tools}${links}</section>`}
 function ytSecUI(open){const e=$('#ytsec');if(!e)return;const o=open||(e.querySelector('.ytl')||{}).open;e.outerHTML=ytSecHTML();if(o){const d=$('#ytsec .ytl');if(d)d.open=true}ytPlace()}
 // ---------- Song anhören ----------
