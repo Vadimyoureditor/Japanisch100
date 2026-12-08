@@ -1,0 +1,17 @@
+@font-face{font-family:'Nunito';src:url(fonts/nunito.woff2) format('woff2');font-weight:200 1000;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111216);--ink:light-dark(#17181c,#eef0f4);--mut:light-dark(#5d6070,#a4a8b6);--line:light-dark(#e3e5eb,#2c2f39);--ai:light-dark(#1f47b8,#86a2ff);--card:light-dark(#f4f5f8,#1b1d24)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Nunito',system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:28px 20px 60px}
+a{color:var(--ai)}
+.back{display:inline-flex;align-items:center;gap:6px;font-weight:800;text-decoration:none;margin-bottom:18px}
+h1{font-size:clamp(28px,5vw,38px);line-height:1.15;margin:0 0 18px}
+h2{font-size:21px;margin:34px 0 8px}
+h3{font-size:17px;margin:22px 0 4px}
+p,ul{margin:0 0 12px}
+ul{padding-left:22px}
+address{font-style:normal;margin-bottom:12px}
+.todo{background:light-dark(#fff3c4,#3a3110);padding:0 4px;border-radius:4px}
+.box{background:var(--card);border-radius:14px;padding:14px 18px;margin:16px 0}
+small,.mut{color:var(--mut)}
+footer{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;display:flex;gap:18px;flex-wrap:wrap;font-size:14px}

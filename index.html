@@ -3,12 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Japanisch 100</title>
+<title>Japanisch 100 – Japanisch lernen mit Vokabeln, Kana und Karaoke</title>
+<meta name="description" content="Kostenlos Japanisch lernen: 110 Alltagswörter in kurzen Lektionen, Karteikarten, Hiragana und Katakana zeichnen, Lernvideos und Karaoke mit eigenen Untertiteln. Ohne Anmeldung, der Lernstand bleibt im Browser.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.youtube.com https://s.ytimg.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#1f47b8">
+<link rel="canonical" href="https://vadimyoureditor.github.io/Japanisch100/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Japanisch 100">
+<meta property="og:title" content="Japanisch 100 – Japanisch lernen mit Vokabeln, Kana und Karaoke">
+<meta property="og:description" content="Kostenlos Japanisch lernen: 110 Alltagswörter in kurzen Lektionen, Karteikarten, Hiragana und Katakana zeichnen, Lernvideos und Karaoke mit eigenen Untertiteln. Ohne Anmeldung, der Lernstand bleibt im Browser.">
+<meta property="og:url" content="https://vadimyoureditor.github.io/Japanisch100/">
+<meta property="og:image" content="https://vadimyoureditor.github.io/Japanisch100/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Japanisch 100: Lernpfad mit japanischen Wörtern auf Bahnhofsschildern">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Japanisch 100","url":"https://vadimyoureditor.github.io/Japanisch100/","inLanguage":"de","applicationCategory":"EducationalApplication","operatingSystem":"Web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Kostenlos Japanisch lernen: 110 Alltagswörter in kurzen Lektionen, Karteikarten, Hiragana und Katakana zeichnen, Lernvideos und Karaoke mit eigenen Untertiteln. Ohne Anmeldung, der Lernstand bleibt im Browser.","teaches":"Japanisch für Anfänger: Alltagswörter, Hiragana, Katakana"}</script>
 <meta name="claude:search" content="Lern-App für die 100 wichtigsten japanischen Alltagswörter mit Karteikarten (Leitner-System) und kurzen Lektionen im Stil von Duolingo: Multiple Choice, Hören, Tippen und Paare finden. Antworten lassen sich eintippen oder einsprechen. Karteikarten im Wisch-Modus: umdrehen, links falsch, rechts richtig. Jedes Wort hat einen Beispielsatz und Hinweise zu Unterschieden. Ein Schrift-Bereich lehrt Hiragana und Katakana mit Stufen pro Zeichen, Nachzeichnen und Zeichnen aus dem Kopf. Kurze Töne für richtig und falsch. Wörter und ganze Listen lassen sich vorlesen, auch langsam. Ein freier Vokabeltrainer fragt beliebige Einheiten ab. Die Lernstrecke ist als Bahnlinie mit Haltestellen gezeichnet, Wörter erscheinen auf Bahnhofsschildern. Zwischendurch gibt es Song-Pausen mit Vokabeln aus dem Karaoke-Meme-Song Baka Mitai aus der Yakuza-Spielreihe.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* Schriften liegen im Repo (SIL Open Font License, siehe fonts/), damit beim Laden keine Daten an Google gehen */
+@font-face{font-family:'Nunito';src:url(fonts/nunito.woff2) format('woff2');font-weight:200 1000;font-display:swap}
+@font-face{font-family:'Zen Maru Gothic';src:url(fonts/zmg-Medium.woff2) format('woff2');font-weight:400 600;font-display:swap}
+@font-face{font-family:'Zen Maru Gothic';src:url(fonts/zmg-Bold.woff2) format('woff2');font-weight:700 800;font-display:swap}
+@font-face{font-family:'Zen Maru Gothic';src:url(fonts/zmg-Black.woff2) format('woff2');font-weight:900;font-display:swap}
 /* VOICE everyday learning: friendly, calm, encouraging
    IDEA a Japanese train line: each lesson is a station, each word a station name sign (ekimeihyo)
    PICTURE the route drawn as a thick line with stops; words appear on station signs; the song is a karaoke screen
@@ -458,7 +480,7 @@ a.lnk{display:inline-flex;align-items:center;text-decoration:none}
 .kal.cur .kro{color:#ffd0e6;opacity:.9}
 @media(prefers-reduced-motion:reduce){.pvb i{animation:none;height:10px}.cart{transition:none}}
 /* videos */
-.vids{margin-top:10px}
+.kword{font-size:clamp(40px,9vw,64px);font-weight:700;text-align:center;letter-spacing:.04em;margin:14px 0 4px}.kwg{display:inline-block;width:.9em;height:.9em;vertical-align:-.08em;margin:0 .06em;border:3px dashed var(--ai);border-radius:10px}.kwh{color:var(--ai)}.kwr{text-align:center;color:var(--mut);font-weight:700;margin:0 0 16px}.foot{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;padding:28px 16px 24px;font-size:13px}.foot a{color:var(--mut)}.foot a:hover{color:var(--ink)}.ycon{gap:12px}.vids{margin-top:10px}.chh{margin-top:28px}.chg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:10px}.chc{display:grid;gap:3px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);text-decoration:none}.chc:hover{border-color:var(--ai)}.chc small{color:var(--ai);font-weight:800}
 .vg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
 .vc{display:grid;gap:8px;align-content:start;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px}
 .vc.done{border-color:color-mix(in srgb,var(--ok) 45%,var(--line))}
@@ -536,6 +558,7 @@ a.lnk{display:inline-flex;align-items:center;text-decoration:none}
 </style>
 </head>
 <body>
+<noscript><div style="padding:24px;font:17px/1.5 system-ui,sans-serif"><h1>Japanisch 100</h1><p>Kostenlos Japanisch lernen: Alltagswörter, Karteikarten, Hiragana und Katakana, Lernvideos und Karaoke. Die App braucht JavaScript.</p><p><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p></div></noscript>
 <div class="app">
   <header class="hd">
     <div class="brand"><svg width="32" height="26" viewBox="0 0 32 26" aria-hidden="true"><rect x="1.5" y="1.5" width="29" height="23" rx="5" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/><circle cx="16" cy="13" r="6" fill="var(--hi)"/></svg><span>Japanisch 100</span></div>
@@ -548,6 +571,7 @@ a.lnk{display:inline-flex;align-items:center;text-decoration:none}
     <button class="tab" data-act="tab" data-v="cards"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="7" width="14" height="13" rx="2"/><path d="M7 4h12a2 2 0 0 1 2 2v11"/></svg><span class="lg">Karteikarten</span><span class="sm">Karten</span></button>
     <button class="tab" data-act="tab" data-v="kana"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></svg>Schrift</button>
     <button class="tab" data-act="tab" data-v="song"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span class="lg">Songs</span><span class="sm">Songs</span></button>
+    <button class="tab" data-act="tab" data-v="vids"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg>Videos</button>
     <button class="tab" data-act="tab" data-v="words"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/></svg>Wörter</button>
   </nav>
   <main id="view"></main>
@@ -858,7 +882,7 @@ fire:'<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path 
 
 // ---------- Speicher ----------
 const KEY='jp100.v1';
-const fresh=()=>({xp:0,streak:0,last:'',day:'',dayXp:0,goal:30,done:{},cards:{},kana:{},lyrs:{},vid:{},vt:null,yt:{},yofs:{},opt:{ro:true,au:true,dir:'jp',mix:true,auto:true,dvt:false,rate:'n',voice:'',sw:true,sfx:true,ks:'h'},tr:{u:[0],m:'mix',n:20}});
+const fresh=()=>({xp:0,streak:0,last:'',day:'',dayXp:0,goal:30,done:{},cards:{},kana:{},kday:{},lyrs:{},vid:{},vt:null,yt:{},yofs:{},opt:{ro:true,au:true,dir:'jp',mix:true,auto:true,dvt:false,rate:'n',voice:'',sw:true,sfx:true,ks:'h'},tr:{u:[0],m:'mix',n:20}});
 const load=()=>{const d=fresh();try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&typeof v==='object'){const r={...d,...v,opt:{...d.opt,...(v.opt||{})}};r.lyrs={...(r.lyrs||{})};if(r.lyr){if(!r.lyrs.baka)r.lyrs.baka=r.lyr}delete r.lyr;return r}}catch(e){}return d};
 let S=load();SG=SGI[S.opt.song]?S.opt.song:'baka';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -871,6 +895,7 @@ function addXp(n){const t=today();if(S.day!==t){S.day=t;S.dayXp=0}if(S.last!==t)
 const inMix=id=>W[id]&&(S.opt.mix||!W[id].song);
 const dueIds=()=>Object.keys(S.cards).filter(id=>inMix(id)&&S.cards[id].due<=today());
 const learnedIds=()=>Object.keys(S.cards).filter(inMix);
+const allIds=()=>Object.keys(S.cards).filter(id=>W[id]),songIds=()=>allIds().filter(id=>W[id].song);
 
 // ---------- Aussprache ----------
 const hasTTS='speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined';
@@ -932,7 +957,8 @@ function header(){
   $('#stats').innerHTML=`<span class="stat" title="Tage in Folge gelernt">${I.fire}<b>${streak()}</b><span class="muted">${streak()===1?'Tag':'Tage'}</span></span><span class="stat" title="Gesamt-XP"><b>${S.xp}</b><span class="muted">XP</span></span><span title="Tagesziel: ${dayXp()} von ${S.goal} XP" style="display:grid">${ring(30,5,false)}</span>`;
   document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-current',b.dataset.v===tab?'page':'false'));
 }
-function render(){header();const v=$('#view');v.innerHTML=tab==='learn'?vLearn():tab==='train'?vTrain():tab==='cards'?vCards():tab==='song'?vSong():tab==='kana'?vKana():vWords();if(tab==='song'){animK();lyScroll();ytInit();ytSync()}ytPlace()}
+const footHTML=()=>`<footer class="foot"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="https://github.com/Vadimyoureditor/Japanisch100" target="_blank" rel="noopener">Quellcode</a></footer>`;
+function render(){header();const v=$('#view');v.innerHTML=(tab==='learn'?vLearn():tab==='train'?vTrain():tab==='cards'?vCards():tab==='song'?vSong():tab==='kana'?vKana():tab==='vids'?vidHTML():vWords())+footHTML();if(tab==='song'){animK();lyScroll();ytInit();ytSync()}ytPlace()}
 
 function stop(n,i,ci){
   const op=open(i),dn=!!S.done[n.id],cu=i===ci,sg=isSong(n);
@@ -944,13 +970,13 @@ function stop(n,i,ci){
   const tag=cu?'<span class="tag">Hier weiter</span>':dn?'<span class="tag m">Nochmal üben</span>':sg&&op?'<span class="tag s">Zwischenstopp</span>':'';
   return `<button class="${cls}" data-act="node" data-v="${n.id}" aria-label="${esc(n.name)}${dn?', geschafft':!op?', gesperrt':''}"><span class="st">${ic}</span><span class="sl"><span class="t"><b>${esc(n.name)}</b>${tag}</span><span class="pv jp">${esc(pv)}</span><span class="pv">${esc(sub)}</span></span></button>`;
 }
-function vLearn(){return vLearn0()+vidHTML()}
+function vLearn(){return vLearn0()}
 function vLearn0(){
   const ci=curIdx(),due=dueIds().length,sl=SONGI.filter(id=>S.cards[id]).length;
   const started=Object.keys(S.done).length>0;
   const units=UNITS.map((u,ui)=>{const ns=NODES.map((n,i)=>[n,i]).filter(([n])=>n.u===ui);const dn=ns.filter(([n])=>!isSong(n)&&S.done[n.id]).length;
     return `<section><div class="uh"><span class="code"><small>E</small>${String(ui+1).padStart(2,'0')}</span><div><h2>${esc(u.t)}</h2><span class="jp">${esc(u.jp)}</span></div><span class="pg">${dn} / 3</span></div>${ns.map(([n,i])=>stop(n,i,ci)).join('')}</section>`}).join('');
-  return `<div class="learn"><div class="intro"><h1>Überleben auf Japanisch</h1><p>${MAIN.length} Alltagswörter in ${UNITS.length} Einheiten. Jede Haltestelle ist eine kurze Lektion von etwa drei Minuten. Zwischendurch hält die Karaoke-Linie mit Wörtern aus dem Yakuza-Song.</p></div><aside class="side"><div class="pn today">${ring(84,9,true)}<div><b>Tagesziel</b><p>${dayXp()} von ${S.goal} XP heute</p></div></div>
+  return `<div class="learn"><div class="intro"><h1>Überleben auf Japanisch</h1><p>${MAIN.length} Alltagswörter in ${UNITS.length} Einheiten</p></div><aside class="side"><div class="pn today">${ring(84,9,true)}<div><b>Tagesziel</b><p>${dayXp()} von ${S.goal} XP heute</p></div></div>
   <button class="btn wide" data-act="cont">${ci<0?'Alles geschafft':started?'Weiterlernen':'Erste Lektion starten'}</button>
   <button class="btn ghost wide" data-act="tab" data-v="train">Vokabeltrainer: frei üben</button>
   <div class="pn"><b>Karteikarten</b><p>${due?due+' Karten fällig':'Nichts fällig'}</p><button class="btn ghost wide" data-act="tab" data-v="cards">Öffnen</button></div>
@@ -964,6 +990,7 @@ let rec=null;
 function stopRec(){if(rec){try{rec.abort()}catch(e){}rec=null}if(L)L.rec=false}
 function listen(){if(!L||L.chk)return;if(rec){try{rec.stop()}catch(e){}return}
   try{speechSynthesis.cancel()}catch(e){}
+  if(!S.opt.micok){L.micAsk=true;rL();return}
   S.opt.inp='mic';save();
   let r;try{r=new SR()}catch(e){L.mic='Spracheingabe ist in diesem Browser nicht verfügbar. Tippe das Wort einfach ein.';rL();return}
   const st=L.steps[L.i],de=st.k==='tg';rec=r;r.lang=de?'de-DE':'ja-JP';r.interimResults=false;r.continuous=false;r.maxAlternatives=5;
@@ -1030,7 +1057,7 @@ function stepHTML(s){const w=s.id?W[s.id]:null;
   if(s.k==='jd')return `<p class="q">Was bedeutet das?</p>${sign(w,{de:false})}<div class="opts">${s.opts.map((o,i)=>opt(s,o,i,'de')).join('')}</div>`;
   if(s.k==='dj')return `<p class="q">Wie sagt man das auf Japanisch?</p><div class="big">${esc(w.de)}</div><div class="opts">${s.opts.map((o,i)=>opt(s,o,i,'jp')).join('')}</div>`;
   if(s.k==='li')return `<p class="q">Was hörst du?</p><button class="play" data-act="say" data-v="${w.id}" aria-label="Nochmal anhören">${I.spk(56)}</button><button class="lnk" style="justify-self:center" data-act="slow" data-v="${w.id}">Langsam anhören</button><div class="opts">${s.opts.map((o,i)=>opt(s,o,i,'de')).join('')}</div>`;
-  if(s.k==='ty'||s.k==='tg'){const g=s.k==='tg';return `<p class="q">${g?'Was bedeutet das auf Deutsch?':'Wie heißt das auf Japanisch?'}</p>${g?sign(w,{de:false}):`<div class="big">${esc(w.de)}</div>`}<div class="tyrow"><input id="ti" class="ti" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${g?(SR?'Auf Deutsch eintippen oder einsprechen':'Auf Deutsch eintippen'):(SR?'Eintippen oder einsprechen':'In Romaji oder Kana tippen')}" aria-label="Deine Antwort" value="${esc(L.typed)}" ${L.chk?'disabled':''}>${SR?`<button class="mic${L.rec?' on':''}" data-act="mic" aria-label="${L.rec?'Zuhören beenden':'Wort einsprechen'}" ${L.chk?'disabled':''}>${I.mic}<span>${L.rec?'Hört zu':'Sprechen'}</span></button>`:''}</div>${L.mic?`<p class="micm" role="status">${esc(L.mic)}</p>`:''}<button class="lnk" data-act="hint">${L.hint?'Beginnt mit: '+esc((g?w.de.replace(/\(.*?\)/g,'').trim():w.ro).slice(0,2))+' …':'Tipp anzeigen'}</button>`}
+  if(s.k==='ty'||s.k==='tg'){const g=s.k==='tg';return `<p class="q">${g?'Was bedeutet das auf Deutsch?':'Wie heißt das auf Japanisch?'}</p>${g?sign(w,{de:false}):`<div class="big">${esc(w.de)}</div>`}<div class="tyrow"><input id="ti" class="ti" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${g?(SR?'Auf Deutsch eintippen oder einsprechen':'Auf Deutsch eintippen'):(SR?'Eintippen oder einsprechen':'In Romaji oder Kana tippen')}" aria-label="Deine Antwort" value="${esc(L.typed)}" ${L.chk?'disabled':''}>${SR?`<button class="mic${L.rec?' on':''}" data-act="mic" aria-label="${L.rec?'Zuhören beenden':'Wort einsprechen'}" ${L.chk?'disabled':''}>${I.mic}<span>${L.rec?'Hört zu':'Sprechen'}</span></button>`:''}</div>${L.micAsk?'<p class="micm" role="status">Die Aufnahme geht zur Erkennung an den Anbieter deines Browsers, bei Chrome an Google. <button class="lnk" data-act="micok">Einverstanden</button> <a href="datenschutz.html#sprache" target="_blank" rel="noopener">Mehr</a></p>':L.mic?`<p class="micm" role="status">${esc(L.mic)}</p>`:''}<button class="lnk" data-act="hint">${L.hint?'Beginnt mit: '+esc((g?w.de.replace(/\(.*?\)/g,'').trim():w.ro).slice(0,2))+' …':'Tipp anzeigen'}</button>`}
   return `<p class="q">Finde die Paare</p><div class="mt"><div class="col">${s.L.map(id=>mb(s,'l',id)).join('')}</div><div class="col">${s.R.map(id=>mb(s,'r',id)).join('')}</div></div>`}
 function footL(){const s=L.steps[L.i],w=s.id?W[s.id]:null;let cls='',inner;
   if(L.quit)inner=`<div class="fb"><div><b>Lektion beenden?</b><span class="muted">Der Fortschritt dieser Lektion geht verloren.</span></div></div><div class="fa"><button class="btn ghost" data-act="stay">Weiterlernen</button><button class="btn bad" data-act="leave">Beenden</button></div>`;
@@ -1132,7 +1159,7 @@ function closeOv(){stopRec();kaClose();L=null;C=null;K=null;kdr=null;$('#ov').hi
 const days=n=>n===1?'1 Tag':n+' Tage';
 function startCards(mode,ids){readStop();auStop();ytPause();let q,free=mode!=='due';
   if(mode==='swipe'){const d=dueIds();if(d.length){q=shuf(d);free=false}else if(learnedIds().length)q=shuf(learnedIds()).slice(0,20);else q=pickIds(MAIN.slice(0,20),20)}
-  else if(ids)q=shuf(ids);else if(mode==='due')q=shuf(dueIds());else if(mode==='song')q=shuf(SW[SG].filter(id=>S.cards[id]));else q=shuf(learnedIds()).slice(0,20);
+  else if(ids)q=shuf(ids);else if(mode==='due')q=shuf(dueIds());else if(mode==='song')q=shuf(SW[SG].filter(id=>S.cards[id]));else if(mode==='all')q=shuf(allIds());else if(mode==='songs')q=shuf(songIds());else q=shuf(learnedIds()).slice(0,20);
   if(!q.length){toast('Noch keine Karten. Schließe zuerst eine Lektion ab.');return}
   C={q,i:0,flip:false,free,sw:mode==='swipe'||S.opt.sw,res:[0,0,0,0],xp:0,n:q.length,end:false};$('#ov').hidden=false;rC()}
 function face(w){const d=S.opt.dir==='jp',sp=o=>canSpeak()?`<button class="say" data-act="say" data-v="${w.id}"${o?' data-de="1"':''} aria-label="Vorlesen">${I.spk(22)}</button>`:'';
@@ -1140,7 +1167,7 @@ function face(w){const d=S.opt.dir==='jp',sp=o=>canSpeak()?`<button class="say" 
   const front=d?jp+(S.opt.ro?`<div class="sg-r" style="padding:0">${esc(w.ro)}</div>`:''):`<div class="fd">${esc(w.de)}</div>`;
   const back=d?`<div class="fd">${esc(w.de)}</div><div class="fs jp">${esc(w.kana)}</div><div class="muted">${esc(w.ro)}</div>`:jp+`<div class="muted fs" style="font-size:18px">${esc(w.ro)}</div>`;
   return [(d?sp(false):'')+front+'<p class="hintf">Tippen zum Umdrehen</p>',sp(true)+back+(w.note?`<p class="hintf">${esc(w.note)}</p>`:'')+exHTML(w)]}
-function footC(){if(!C.flip)return `<div class="lf" id="ovf"><div><div class="fb muted">${C.sw?'Karte antippen zum Umdrehen. Danach links wischen = falsch, rechts wischen = richtig.':'Erst selbst überlegen, dann umdrehen.'}</div><button class="btn" data-act="flip">Umdrehen</button></div></div>`;
+function footC(){if(!C.flip)return `<div class="lf" id="ovf"><div><div class="fb muted">${C.sw?'← falsch · richtig →':''}</div><button class="btn" data-act="flip">Umdrehen</button></div></div>`;
   if(C.sw)return `<div class="lf" id="ovf"><div><div class="rate two"><button class="btn bad" data-act="rate" data-v="0">← Falsch<small>nach links wischen</small></button><button class="btn ok" data-act="rate" data-v="2">Richtig →<small>nach rechts wischen</small></button></div></div></div>`;
   const c=S.cards[C.q[C.i]],b=c?c.b:1,h=C.free?['Gleich nochmal','Training','Training','Training']:['Gleich nochmal',days(1),days(IV[Math.min(5,b+1)]),days(IV[Math.min(5,b+2)])];
   const lab=['Nochmal','Schwer','Gut','Leicht'],cl=['bad','ghost','','ok'];
@@ -1172,8 +1199,8 @@ function vCards(){const ids=learnedIds(),due=dueIds().length;
   const cnt=[1,2,3,4,5].map(b=>ids.filter(id=>S.cards[id].b===b).length),mx=Math.max(12,...cnt);
   const lab=['täglich','alle 2 Tage','alle 4 Tage','alle 8 Tage','alle 16 Tage'];
   const boxes=`<div class="boxes" role="img" aria-label="Karteikasten mit fünf Fächern">${cnt.map((n,i)=>`<div class="bx"><div class="pile" style="height:${n?Math.max(6,n/mx*150):0}px"></div><div class="drawer">${n}</div><small>Fach ${i+1}<br>${lab[i]}</small></div>`).join('')}</div>`;
-  return `<div class="wrap"><div class="intro"><h1>Karteikarten</h1><p>Gewusste Karten wandern ein Fach weiter und kommen seltener dran. Vergessene Karten starten wieder in Fach 1. So landet jedes Wort im Langzeitgedächtnis.</p></div>
-  <div class="cg"><div class="pn" style="align-content:end">${boxes}</div><div class="pn" style="gap:14px"><button class="btn ok wide" data-act="cards" data-v="swipe">Wisch-Modus starten<small>Umdrehen, links falsch, rechts richtig</small></button>${ids.length?`<div><div class="dueN">${due}</div><p>${due===1?'Karte ist':'Karten sind'} heute fällig</p></div><button class="btn wide" data-act="cards" data-v="due" ${due?'':'disabled'}>${due?'Fällige Karten lernen':'Alles erledigt für heute'}</button><button class="btn ghost wide" data-act="cards" data-v="free">Freies Training (20 Karten)</button>`:`<b>Dein Karteikasten ist noch leer</b><p>Nach jeder Lektion landen die neuen Wörter hier in Fach 1. Der Wisch-Modus startet trotzdem schon mit den ersten 20 Alltagswörtern.</p><button class="btn ghost wide" data-act="cont">Erste Lektion starten</button>`}
+  return `<div class="wrap"><div class="intro"><h1>Karteikarten</h1></div>
+  <div class="cg"><div class="pn" style="align-content:end">${boxes}</div><div class="pn" style="gap:14px"><button class="btn ok wide" data-act="cards" data-v="swipe">Wisch-Modus starten<small>Umdrehen, links falsch, rechts richtig</small></button>${ids.length?`<div><div class="dueN">${due}</div><p>${due===1?'Karte ist':'Karten sind'} heute fällig</p></div><button class="btn wide" data-act="cards" data-v="due" ${due?'':'disabled'}>${due?'Fällige Karten lernen':'Alles erledigt für heute'}</button><button class="btn ghost wide" data-act="cards" data-v="free">Freies Training (20 Karten)</button><div class="chips"><button class="chip" data-act="cards" data-v="all">Alle gelernten Wörter (${allIds().length})</button>${songIds().length?`<button class="chip" data-act="cards" data-v="songs">Song-Wörter (${songIds().length})</button>`:''}</div>`:`<b>Dein Karteikasten ist noch leer</b><button class="btn ghost wide" data-act="cont">Erste Lektion starten</button>`}
   <div><p style="margin-bottom:8px"><b style="font-size:15px">Bewertung</b></p><div class="chips"><button class="chip" data-act="swm" data-v="1" aria-pressed="${S.opt.sw}">Wischen: richtig oder falsch</button><button class="chip" data-act="swm" data-v="0" aria-pressed="${!S.opt.sw}">4 Stufen</button></div></div>
   <div><p style="margin-bottom:8px"><b style="font-size:15px">Richtung</b></p><div class="chips"><button class="chip" data-act="dir" data-v="jp" aria-pressed="${S.opt.dir==='jp'}">Japanisch → Deutsch</button><button class="chip" data-act="dir" data-v="de" aria-pressed="${S.opt.dir==='de'}">Deutsch → Japanisch</button></div></div>
   <div class="sw" style="border:0"><span><b style="font-size:15px">Song-Wörter einmischen</b><small>Yakuza-Vokabeln zwischendurch abfragen</small></span><button class="tg" role="switch" aria-checked="${S.opt.mix}" aria-label="Song-Wörter einmischen" data-act="mix"></button></div></div></div></div>`}
@@ -1189,7 +1216,7 @@ function startTrain(ids,m){if(!ids.length){toast('Wähle mindestens eine Einheit
 function vTrain(){const t=S.tr,pool=trainPool(),cnt=t.n?Math.min(t.n,pool.length):pool.length;
   const go=`<button class="btn wide" data-act="train" ${pool.length?'':'disabled'}>${pool.length?`Training starten (${cnt} ${cnt===1?'Wort':'Wörter'})`:'Wähle mindestens eine Einheit'}</button>`;
   const modes=[['mix','Gemischt','Alle Übungsarten wie in den Lektionen'],['jd','Japanisch → Deutsch','Bedeutung auswählen'],['dj','Deutsch → Japanisch','Japanisches Wort auswählen'],['ty','Schreiben: Deutsch → Japanisch','Japanisch eintippen oder sprechen'],['tg','Schreiben: Japanisch → Deutsch','Bedeutung eintippen oder sprechen'],['fc','Karteikarten','Umdrehen und selbst einschätzen']];
-  return `<div class="wrap"><div class="intro"><h1>Vokabeltrainer</h1><p>Wähle Einheiten aus und üb sofort, ganz ohne gesperrte Lektionen. Wörter, die du noch nicht gut kannst, kommen zuerst. Neue Wörter werden kurz vorgestellt.</p></div>
+  return `<div class="wrap"><div class="intro"><h1>Vokabeltrainer</h1></div>
   <div class="tg2"><div class="pn"><div class="ph"><b>1. Einheiten wählen</b><span><button class="lnk" data-act="tall">Alle</button><button class="lnk" data-act="tnone">Keine</button></span></div>
   <div class="ug">${TG.map(g=>{const on=t.u.includes(g.k),n=g.ids.filter(id=>S.cards[id]).length;return `<button class="uc${g.k===10?' s':''}" data-act="tu" data-v="${g.k}" aria-pressed="${on}"><span class="ck">${on?I.check:''}</span><span><b>${esc(g.t)}</b><small><span class="jp">${esc(g.jp)} · </span>${n} von ${g.ids.length} gelernt</small></span></button>`}).join('')}</div></div>
   <div class="pn" style="gap:18px"><div><b>2. Abfrage</b><div class="ml">${modes.map(([v,l,d])=>`<button class="mr" data-act="tm" data-v="${v}" aria-pressed="${t.m===v}"><b>${l}</b><small>${d}</small></button>`).join('')}</div></div>
@@ -1209,13 +1236,23 @@ const VIDS=[
  {id:'Hc434tNkBbY',t:'Japanese for Beginners, Lesson 1: Form simple sentences',ch:'',lg:'Englisch',d:'Einfache Sätze mit „desu“ und „desu ka“.'},
  {id:'BKSVFOVBuO0',t:'Easy Japanese (Comprehensible Input), Absolute Beginner',ch:'',lg:'Sehr einfaches Japanisch',d:'Nur Japanisch, mit Bildern erklärt: verstehen statt übersetzen.'},
  {id:'iCeUAxf5sLU',t:'Let\'s learn Japanese in the park! (Beginner)',ch:'Comprehensible Japanese',lg:'Sehr einfaches Japanisch',d:'Ein Spaziergang im Park, langsam und mit Gesten erklärt.'}];
+const CHN=[
+ ['Japanese Ammo with Misa','Englisch','Grammatik von Anfang an, sehr klar'],
+ ['Comprehensible Japanese','Einfaches Japanisch','Verstehen durch Geschichten und Bilder'],
+ ['JapanesePod101','Englisch','Kurze Lektionen zu Wörtern und Aussprache'],
+ ['NHK World Easy Japanese','Englisch','Alltagssätze in kleinen Folgen'],
+ ['Learn Japanese From Zero','Englisch','Aussprache, Kana und erste Grammatik'],
+ ['Easy Japanese Easy Languages','Japanisch mit Untertiteln','Straßeninterviews: echtes Alltagsjapanisch'],
+ ['Sprachschule MANABI Japanisch','Deutsch','Kostenlose Reihe für Anfänger'],
+ ['Jicki Japanisch lernen','Deutsch','Ruhige Einführung mit Figuren']];
+const chURL=n=>'https://www.youtube.com/results?search_query='+encodeURIComponent(n);
 const vNeed=len=>Math.round(len*(1-2/15));
 const vSt=id=>(S.vid[id]=S.vid[id]||{len:0,w:0,done:false});
 const mins=sec=>Math.floor(sec/60);
 function vidBack(){const t=S.vt;if(!t)return;S.vt=null;const st=vSt(t.id),el=Math.round((Date.now()-t.t0)/1000);
-  if(el<20){save();if(tab==='learn'&&!L&&!C&&!K&&!KA)render();return}
+  if(el<20){save();if(tab==='vids'&&!L&&!C&&!K&&!KA)render();return}
   const cap=st.len?Math.round(st.len*1.5):3*3600,add=Math.min(el,cap);st.w=Math.min(st.w+add,st.len?Math.max(st.len,st.w+add):st.w+add);
-  let msg=`${mins(add)} ${mins(add)===1?'Minute':'Minuten'} beim Video angerechnet.`;msg+=vCheck(t.id)||'';save();toast(msg);if(tab==='learn'&&!L&&!C&&!K&&!KA)render()}
+  let msg=`${mins(add)} ${mins(add)===1?'Minute':'Minuten'} beim Video angerechnet.`;msg+=vCheck(t.id)||'';save();toast(msg);if(tab==='vids'&&!L&&!C&&!K&&!KA)render()}
 function vCheck(id){const st=vSt(id);if(st.done||!st.len||st.w<vNeed(st.len))return '';st.done=true;const xp=Math.max(5,Math.min(60,mins(st.len)));addXp(xp);return ` Video geschafft, +${xp} XP.`}
 function vidCard(v){const st=S.vid[v.id]||{len:0,w:0,done:false},on=S.vt&&S.vt.id===v.id,need=st.len?vNeed(st.len):0,pc=st.done?100:need?Math.min(100,st.w/need*100):0;
   return `<div class="vc${st.done?' done':''}"><div class="vh"><b>${esc(v.t)}</b><small>${v.ch?esc(v.ch)+' · ':''}${esc(v.lg)}</small></div><p class="muted">${esc(v.d)}</p>
@@ -1224,8 +1261,9 @@ function vidCard(v){const st=S.vid[v.id]||{len:0,w:0,done:false},on=S.vt&&S.vt.i
   <div class="vr"><a class="btn ${on||st.done?'ghost':'song'}" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener" data-act="vidgo" data-v="${v.id}">${on?'Läuft gerade':st.done?'Nochmal ansehen':'Auf YouTube ansehen'}</a>${on?'<button class="btn ghost" data-act="vidback">Bin zurück</button>':''}
   ${st.done?'':`<label class="vl">Länge <input class="in" type="number" min="1" max="300" inputmode="numeric" data-vl="${v.id}" value="${st.len?mins(st.len)||1:''}" placeholder="?" aria-label="Länge des Videos in Minuten, wie YouTube sie anzeigt"> Min.</label>`}</div></div>`}
 function vidHTML(){if(!S.vid)S.vid={};const n=VIDS.filter(v=>S.vid[v.id]&&S.vid[v.id].done).length;
-  return `<div class="wrap vids"><h2>Videos für Anfänger</h2><p class="muted">Ausgesuchte YouTube-Videos zum Anschauen. Die App sieht das Video nicht, sie misst nur, wie lange du bei YouTube warst. Punkte gibt es erst, wenn diese Zeit zur Videolänge passt: Pro 15 Minuten dürfen 2 Minuten fehlen, etwa für Werbung. Vorspulen bringt also keine Punkte. Trag dafür einmal die Länge ein, die YouTube anzeigt.</p>
-  <p><b>${n} von ${VIDS.length}</b> Videos geschafft</p><div class="vg">${VIDS.map(vidCard).join('')}</div></div>`}
+  return `<div class="wrap vids"><h2>Videos für Anfänger</h2>
+  <p><b>${n} von ${VIDS.length}</b> geschafft</p><div class="vg">${VIDS.map(vidCard).join('')}</div>
+  <h2 class="chh">Gute Kanäle</h2><div class="chg">${CHN.map(([t,lg,d])=>`<a class="chc" href="${chURL(t)}" target="_blank" rel="noopener noreferrer"><b>${esc(t)}</b><small>${esc(lg)}</small><span class="muted">${esc(d)}</span></a>`).join('')}</div></div>`}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')setTimeout(vidBack,300)});
 window.addEventListener('focus',()=>setTimeout(vidBack,300));
 // ---------- Song-Auswahl ----------
@@ -1277,8 +1315,7 @@ function vSong(){const sg=curS(),ids=SW[SG],baka=SG==='baka',sl=ids.filter(id=>S
   <text x="280" y="246" text-anchor="middle" fill="#fff" font-size="26" font-weight="800" font-family="Nunito,sans-serif">dame da ne</text>
   <rect x="64" y="280" width="432" height="6" rx="3" fill="#ffffff30"/><rect id="kp" x="64" y="280" width="0" height="6" rx="3" fill="#ff5fa8"/></svg>`;
   const cards=ids.map(id=>{const w=W[id],c=S.cards[id];return `<div class="ms" id="m-${id}">${canSpeak()?`<button class="say" data-act="say" data-v="${id}" data-de="1" aria-label="Vorlesen">${I.spk(20)}</button>`:''}<div class="k jp${sz(w.kana)}">${esc(w.kana)}</div><div class="r">${esc(w.ro)}</div><div class="d">${esc(w.de)}</div><div class="n">${esc(w.note||(w.kanji?'Mit Kanji: '+w.kanji:''))}${w.ex?`<span class="exs jp">${exJP(w)}</span><span class="exs">${esc(w.ex[2])}</span>`:''}</div><div class="st2">${c?'Gelernt · Fach '+c.b:'Noch neu'}</div></div>`}).join('');
-  const how=`<details class="how"><summary>So lernst du den Song fürs Karaoke</summary><ol><li>Song-Wörter lernen, bis sie sitzen.</li><li>Liedtext unten einfügen. Schreibst du „Japanisch | Romaji | Deutsch“ in eine Zeile, stehen Lesehilfe und deine Übersetzung dabei. Dann beim Video auf „Untertitel-Zeiten setzen“ tippen und bei jedem Zeilenanfang einmal tippen.</li><li>Karaoke-Modus: erst mit Gesang mitsingen, dann mit „Gesang leise“, zum Schluss Instrumental.</li><li>Schwierige Stellen mit „Zeile wiederholen“ so lange üben, bis sie flüssig gehen.</li></ol></details>`;
-  return `<div class="wrap sgl"><div class="intro"><h1>Songs</h1><p>Wähle einen Song. Mit der Maus über ein Cover fahren spielt eine Vorschau, sobald du eine eigene Datei dazu gewählt hast.</p></div><div class="covs" id="covs">${SONGS.map(covTile).join('')}</div>
+  return `<div class="wrap sgl"><div class="intro"><h1>Songs</h1></div><div class="covs" id="covs">${SONGS.map(covTile).join('')}</div>
   <details class="how etq"><summary>Karaoke in Japan: so läuft ein Abend</summary><ul>
    <li>Man singt in einem eigenen Raum (<span class="jp">カラオケボックス</span>, „karaoke bokkusu“) nur mit der eigenen Gruppe. Bezahlt wird pro Person und Zeit, Getränke bestellt man über das Telefon an der Wand oder das Tablet.</li>
    <li>Lieder wählt man am Tablet aus: „kyoku o ireru“ heißt ein Lied eintragen.</li>
@@ -1291,7 +1328,7 @@ function vSong(){const sg=curS(),ids=SW[SG],baka=SG==='baka',sl=ids.filter(id=>S
   <div class="sband" id="sgd" data-sg="${SG}"><div class="sh"><div class="ti2"><h1>${esc(sg.t)}</h1><p class="sgm"><span class="jp">${esc(sg.jp)}</span> · ${esc(sg.ar)}${sg.yr?' · '+sg.yr:''}</p><p>${esc(sg.info)}</p></div>
   <div class="pic">${baka?scr:`<div class="cbig">${covArt(sg)}</div>`}${playerHTML()}<div class="apx cvx"><button class="lnk" data-act="cvpick">Eigenes Cover-Bild</button>${COVU[SG]?'<button class="lnk" data-act="cvclr">Cover zurücksetzen</button>':''}<input id="cvf" type="file" accept="image/*" hidden></div></div>
   <div class="ctl"><p><b>${sl} von ${ids.length}</b> Song-Wörtern gelernt</p>${baka?`<button class="btn song wide" data-act="song">${ns.t==='song'?esc(ns.name)+' starten':'Song-Mix üben'}</button>`:`<button class="btn song wide" data-act="sglearn">${ids.some(id=>!S.cards[id])?'Neue Song-Wörter lernen':'Song-Mix üben'}</button>`}<button class="btn ghost wide" data-act="cards" data-v="song" ${sl?'':'disabled'}>Song-Karten wiederholen</button><button class="btn ghost wide" data-act="kara">Karaoke-Modus</button><button class="btn ghost wide" data-act="readSong">Alle Song-Wörter vorlesen</button><p class="muted" style="font-size:15px">Tipp: ${esc(sg.tip)}</p></div></div></div>
-  ${ytSecHTML()}<div class="wrap">${how}${lySection()}<h2>Alle Song-Wörter</h2><div class="mg">${cards}</div></div>`}
+  ${ytSecHTML()}<div class="wrap">${lySection()}<h2>Alle Song-Wörter</h2><div class="mg">${cards}</div></div>`}
 let kRaf=0;
 // ---------- Karaoke ----------
 // Original und Instrumental laufen immer gleichzeitig und samplegenau nebeneinander.
@@ -1302,7 +1339,7 @@ const KGAIN={v:[1,0],l:[.22,1],i:[0,1]};
 async function startKA(){readStop();auStop();pvStop();try{speechSynthesis.cancel()}catch(e){}
   KA={load:true,mode:S.opt.kmode||'v',off:0,playing:false,src:[],idx:-2,man:0,err:''};$('#ov').hidden=false;rKA();
   if(!auBlob){const v=await idbGet(fk('song'));if(v&&v.blob)auBlob=v.blob}
-  if(!KA)return;if(!auBlob){if(ytVid()&&ytSt!==3){kaYT();return}KA.load=false;rKA();return}
+  if(!KA)return;if(!auBlob){if(ytVid()&&ytSt!==3&&S.opt.ytok){kaYT();return}KA.load=false;rKA();return}
   ytPause();await kaPrepare()}
 // Ohne eigene Datei: Karaoke mit dem YouTube-Video. Umschalten auf Instrumental lädt das andere Video, das hakt kurz.
 function kaYT(){const k=KA;k.yt=true;k.load=false;k.mode=ytOn.kind==='i'&&ytOn.sid===SG&&ytInst()?'i':'v';ytInit();
@@ -1346,7 +1383,7 @@ function kaIdx(pos){const ls=lyLines();if(!ls.length)return -1;if(!lyTimed())ret
 function kaWipe(i,pos){const ls=lyLines(),l=ls[i];if(!l||l.t==null)return 1;const nx=ls.slice(i+1).find(x=>x.t!=null),n=l.txt.replace(/\s/g,'').length;
   const end=Math.min(nx?nx.t:l.t+8,l.t+n*.5+1);return Math.max(0,Math.min(1,(pos-l.t)/Math.max(.3,end-l.t)))}
 function kaMark(txt){const r=lyRanges(txt,SW[SG]);let o='',p=0;for(const[a,b]of r){o+=esc(txt.slice(p,a))+`<u>${esc(txt.slice(a,b))}</u>`;p=b}return o+esc(txt.slice(p))}
-function kaLines(){const ls=lyLines().map((l,i)=>({...l,i})).filter(l=>l.txt);if(!ls.length)return `<div class="kae"><p>Noch kein Liedtext da.</p><p class="kam">Füge ihn im Song-Tab unter „Liedtext“ ein. Mit Zeitmarken wie [00:41.20] (LRC-Format) läuft er hier automatisch mit, sonst schaltest du Zeile für Zeile weiter.</p></div>`;
+function kaLines(){const ls=lyLines().map((l,i)=>({...l,i})).filter(l=>l.txt);if(!ls.length)return `<div class="kae"><p>Noch kein Liedtext da.</p></div>`;
   const pos=kaPos(),i=kaIdx(pos),at=ls.findIndex(l=>l.i===i),nx=ls[at+1];let dots='';
   if(lyTimed()&&nx&&nx.t!=null){const left=nx.t-pos,prev=at>=0?ls[at]:null;if(left>0&&left<=3.2&&(!prev||nx.t-prev.t>7))dots=`<div class="kad" aria-hidden="true">${'<i></i>'.repeat(Math.ceil(left))}</div>`}
   const show=(l,c)=>l?`<p class="kal ${c} jp" data-act="kaline" data-v="${l.i}">${c==='cur'?`<span class="kaw" id="kaw" style="--w:${(kaWipe(l.i,pos)*100).toFixed(1)}%">${kaMark(l.txt)}</span>`:kaMark(l.txt)}${l.ro&&c!=='next2'?`<span class="kro">${esc(l.ro)}</span>`:''}${l.de&&c==='cur'?`<span class="kde">${esc(l.de)}</span>`:''}</p>`:`<p class="kal ${c} gap"></p>`;
@@ -1365,7 +1402,7 @@ function rKA(){const ov=$('#ov');if(!KA)return;const k=KA;let body;
   const ye=k.yt?ytErr[SG+':'+(k.mode==='i'?'i':'v')]:0;
   if(k.load)body=`<div class="kae"><p>Song wird geladen …</p></div>`;
   else if(k.yt)body=`<div class="ytslot ytk" data-sid="${SG}"${ye?' data-off="1"':''}>${ye?`<div class="yte"><p>${esc(ytErrTxt(ye))}</p></div>`:'<div class="yte"><p>Video wird geladen …</p></div>'}</div><div class="kab" id="kab">${kaLines()}</div>${kaCtl()}`;
-  else if(!auBlob)body=`<div class="kae"><p>Für den Karaoke-Modus brauchst du den Song als Datei${ytSt===3?' oder die App als Webseite':''}.</p><p class="kam">${ytSt===3?`Auf der Webseite (${PAGES.replace('https://','').replace(/\/$/,'')}) läuft hier das YouTube-Video. `:''}Der Song ist nicht in der App enthalten. Wähle deine eigene Datei, etwa eine MP3. Sie bleibt nur in diesem Browser.</p><div class="apx first"><button class="btn song" data-act="kasong">Song-Datei wählen</button><a class="btn ghost" href="${ytU()}" target="_blank" rel="noopener">Auf YouTube anhören</a></div><input id="kaf2" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac" hidden></div>`;
+  else if(!auBlob)body=`<div class="kae"><p>Für den Karaoke-Modus brauchst du den Song als Datei${ytSt===3?' oder die App als Webseite':''}.</p><div class="apx first">${ytVid()&&!S.opt.ytok&&ytSt!==3?'<button class="btn song" data-act="ytok">YouTube-Video laden</button>':''}<button class="btn ${ytVid()&&!S.opt.ytok&&ytSt!==3?'ghost':'song'}" data-act="kasong">Song-Datei wählen</button><a class="btn ghost" href="${ytU()}" target="_blank" rel="noopener">Auf YouTube anhören</a></div><input id="kaf2" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac" hidden></div>`;
   else if(k.err&&!k.bufV)body=`<div class="kae"><p>${esc(k.err)}</p></div>`;
   else body=`<div class="kab" id="kab">${kaLines()}</div>${k.err?`<p class="kam kerr">${esc(k.err)}</p>`:''}${kaCtl()}`;
   ov.innerHTML=`<div class="kawrap"><div class="lt"><button class="ib" data-act="close" aria-label="Schließen">${I.x}</button><b class="kat">Karaoke · <span class="jp">${esc(curS().jp)}</span></b><span class="cnt">${esc(k.yt?'YouTube':auName)}</span></div>${body}</div>`;k.idx=kaIdx(kaPos());ytPlace()}
@@ -1398,7 +1435,7 @@ function lyRanges(txt,ids){const h=hira(txt),lo=txt.toLowerCase(),r=[];
 function lyMark(txt,r,hide){let o='',p=0;for(const[a,b]of r){o+=esc(txt.slice(p,a))+(hide?`<span class="lyx" aria-label="Lücke">${'＿'.repeat(Math.min(6,b-a))}</span>`:`<mark>${esc(txt.slice(a,b))}</mark>`);p=b}return o+esc(txt.slice(p))}
 const lyTimed=(sid=SG)=>lyLines(sid).some(l=>l.t!=null);
 function lyrSide(ids,hide){const sw=ids.find(id=>W[id]&&W[id].song);if(!sw)return '';const sid=W[sw].song;
-  if(!lyrOf(sid).trim())return `<aside class="lyp none" aria-label="Liedtext"><b>Liedtext</b><p class="muted lyt">Füge im Song-Tab den Liedtext ein. Dann steht er hier und die Zeile mit dem aktuellen Wort wird markiert.</p></aside>`;
+  if(!lyrOf(sid).trim())return `<aside class="lyp none" aria-label="Liedtext"><b>Liedtext</b><p class="muted lyt">Noch kein Liedtext</p></aside>`;
   let any=false;const body=lyLines(sid).map((l,i)=>{if(!l.txt)return '<p class="lyg"></p>';const r=lyRanges(l.txt,ids),on=r.length>0;any=any||on;
     return `<p class="lyl jp${on?' on':''}${i===lyCur?' cur':''}" data-act="lyl" data-v="${i}">${lyMark(l.txt,r,hide)}</p>`}).join('');
   return `<aside class="lyp${any?'':' none'}" aria-label="Liedtext"><b>Liedtext</b><div class="lyb" id="lyb">${body}</div>${any?'':'<small class="muted">Dieses Wort steht nicht wörtlich im eingefügten Text.</small>'}</aside>`}
@@ -1407,11 +1444,11 @@ function lyScroll(){const b=$('#lyb');if(!b)return;const e=b.classList.contains(
 function lyFollow(){if(!lyTimed())return;const ls=lyLines();let idx=-1;ls.forEach((l,i)=>{if(l.t<=AU.currentTime+.15)idx=i});if(idx===lyCur)return;lyCur=idx;
   document.querySelectorAll('.lyl.cur').forEach(e=>e.classList.remove('cur'));const e=document.querySelector(`#lyb .lyl[data-v="${idx}"]`);if(e){e.classList.add('cur');lyScroll()}}
 function lySection(){const has=lyrOf().trim(),ed=lyEdit||!has;
-  const body=ed?`<p class="muted">Der Liedtext ist urheberrechtlich geschützt und deshalb nicht in der App enthalten. Füge ihn selbst ein, zum Beispiel von einer Liedtext-Seite. Die Song-Wörter werden darin markiert, und beim Lernen steht er rechts neben der Übung, mit der passenden Zeile hervorgehoben.</p>
-    <label class="sr" for="lyta">Liedtext</label><textarea id="lyta" class="in lyta" rows="10" placeholder="Eine Zeile pro Liedzeile. Mit Zeitmarken wie [00:41.20] am Zeilenanfang (LRC-Format) läuft die Markierung beim Abspielen der eigenen Song-Datei automatisch mit. Lesehilfe und eigene Übersetzung: Japanisch | Romaji | Deutsch in eine Zeile schreiben.">${esc(lyrOf())}</textarea>
+  const body=ed?`
+    <label class="sr" for="lyta">Liedtext</label><textarea id="lyta" class="in lyta" rows="10" placeholder="夏の終わり | natsu no owari | Ende des Sommers">${esc(lyrOf())}</textarea>
     <div class="fa"><button class="btn" data-act="lysave">Speichern</button>${has?`<button class="btn ghost" data-act="lycancel">Abbrechen</button><button class="btn ${lyDel?'bad':'ghost'}" data-act="lydel">${lyDel?'Wirklich löschen?':'Liedtext löschen'}</button>`:''}</div>`
     :`<div class="lyp full"><div class="lyb full" id="lyb">${lyLines().map((l,i)=>l.txt?`<p class="lyl jp${i===lyCur?' cur':''}" data-act="lyl" data-v="${i}">${lyMark(l.txt,lyRanges(l.txt,SW[SG]),false)}${l.ro?`<small class="lyro">${esc(l.ro)}</small>`:''}${l.de?`<small class="lyde">${esc(l.de)}</small>`:''}</p>`:'<p class="lyg"></p>').join('')}</div></div>
-    <p class="muted lyt">${lyTimed()?(auURL?'Die aktuelle Zeile läuft beim Abspielen mit. Tippe eine Zeile an, um dorthin zu springen.':'Mit deiner eigenen Song-Datei läuft die aktuelle Zeile automatisch mit.'):'Tippe die Zeile an, bei der du gerade bist. Mit Zeitmarken im LRC-Format, etwa [00:41.20], läuft die Markierung beim Abspielen automatisch mit.'} Markiert sind die Wörter, die du hier lernst.</p>`;
+    `;
   return `<section class="lys"><div class="lyhd"><h2>Liedtext</h2>${has&&!ed?'<button class="lnk" data-act="lyed">Bearbeiten</button>':''}</div>${body}</section>`}
 // ---------- YouTube-Player mit eigenen Untertiteln ----------
 // Läuft nur, wenn die App als Webseite geöffnet ist. In der Artifact-Vorschau sind eingebettete Player gesperrt.
@@ -1435,7 +1472,7 @@ function ytId(x){x=String(x||'').trim();if(!x)return '';const m=x.match(/(?:[?&]
 function ytErrTxt(c){return c===101||c===150?'Dieses Video darf nicht auf anderen Seiten abgespielt werden. Such eine andere Version, etwa ein Lyric-Video, und füg den Link unter „Video ändern“ ein.':c===100?'Dieses Video gibt es nicht mehr. Füg unter „Video ändern“ einen anderen Link ein.':c===2?'Der Link ist ungültig.':'YouTube kann dieses Video hier nicht abspielen.'}
 let YTP=null,ytSt=0,ytOn={sid:'',v:'',kind:'v'},ytErr={},ytMiniOff=false,ytRaf=0,ytPQ=0,ySync=null,ytPend=null,ysubI=-2;
 // ytSt: 0 noch nicht geladen, 1 lädt, 2 bereit, 3 nicht verfügbar
-function ytInit(){if(ytSt)return;ytSt=1;
+function ytInit(){if(ytSt||!S.opt.ytok)return;ytSt=1;
   const fail=()=>{if(ytSt!==1)return;ytSt=3;ytSecUI();if(KA&&KA.yt){KA.yt=false;rKA()}};
   const to=setTimeout(fail,12000);
   if(window.YT&&window.YT.Player){clearTimeout(to);ytMake();return}
@@ -1444,7 +1481,7 @@ function ytInit(){if(ytSt)return;ytSt=1;
 function ytMake(){if(YTP)return;const b=document.createElement('div');b.id='ytbox';b.className='ytbox park';
   b.innerHTML=`<div class="ytfr"><div id="ytp"></div></div><div class="ytbar"><b id="ytbt"></b><button class="lnk" data-act="ytgo">Zum Song</button><button class="ib" data-act="ytx" aria-label="Video schließen">${I.x}</button></div>`;
   document.body.appendChild(b);const v=ytVid(SG);ytOn={sid:SG,v,kind:'v'};
-  try{YTP=new YT.Player('ytp',{width:'100%',height:'100%',videoId:v||undefined,playerVars:{playsinline:1,rel:0,modestbranding:1},
+  try{YTP=new YT.Player('ytp',{width:'100%',height:'100%',videoId:v||undefined,host:'https://www.youtube-nocookie.com',playerVars:{playsinline:1,rel:0,modestbranding:1},
     events:{onReady:()=>{ytSt=2;if(ytPend){const f=ytPend;ytPend=null;f()}ytSecUI();ytPlace()},
       onStateChange:e=>ytState(e.data),
       onError:e=>{ytErr[ytOn.sid+':'+ytOn.kind]=e.data;ytSecUI();if(KA&&KA.yt)rKA();ytPlace()}}})}
@@ -1479,8 +1516,8 @@ $('#view').addEventListener('scroll',ytPlaceSoon,{passive:true});window.addEvent
 function ytSync(){if(ytSt===2&&ytOn.sid!==SG&&ytVid(SG)&&!ytPlaying()){ytLoad(SG,'v',0,false);ytSecUI()}}
 // Untertitel unter dem Video
 function ysubHTML(){const ls=lyLines();
-  if(!ls.length)return '<p class="ysh">Füg unten den Liedtext ein, dann laufen hier Untertitel mit. Mit „Japanisch | Romaji | Deutsch“ in einer Zeile stehen Lesehilfe und deine Übersetzung dabei.</p>';
-  if(!lyTimed())return '<p class="ysh">Die Untertitel brauchen noch Zeiten. Tippe auf „Untertitel-Zeiten setzen“ und beim Abspielen auf jeden Zeilenanfang.</p>';
+  if(!ls.length)return '<p class="ysh">Noch kein Liedtext</p>';
+  if(!lyTimed())return '<p class="ysh">Untertitel haben noch keine Zeiten</p>';
   const pos=ytTimeM()+ytOfs();let i=-1;ls.forEach((l,j)=>{if(l.t<=pos+.05)i=j});ysubI=i;
   const l=ls[i],n=ls.slice(i+1).find(x=>x.txt);
   return (l&&l.txt?`<p class="ys1 jp">${kaMark(l.txt)}</p>${l.ro?`<p class="ys2">${esc(l.ro)}</p>`:''}${l.de?`<p class="ys3">${esc(l.de)}</p>`:''}`:'<p class="ys1 wait">…</p>')+(n?`<p class="ysn jp">${esc(n.txt)}</p>`:'')}
@@ -1493,17 +1530,18 @@ function ysyncStart(){const lines=[];
   const i=lines.findIndex(l=>l.t==null);ySync={lines,i:i<0?0:i}}
 function ysyncHTML(){const y=ySync,n=y.lines.length,done=y.lines.filter(l=>l.t!=null).length;
   return `<div class="ysync" id="ysync"><div class="ysr"><button class="btn song" data-act="ystamp" ${y.i>=n?'disabled':''}>${y.i>=n?'Alle Zeilen gesetzt':'Jetzt beginnt Zeile '+(y.i+1)}</button><button class="btn ghost" data-act="yundo" ${y.i?'':'disabled'}>Zurück</button><button class="btn ghost" data-act="ysave">Speichern</button><button class="lnk" data-act="ysyncx">Abbrechen</button></div>
-  <p class="muted ysh2">Spiel das Video ab und tippe jedes Mal, wenn eine neue Zeile anfängt (oder drück Enter). Eine Zeile in der Liste antippen, um ab dort neu zu setzen. ${done} von ${n} Zeilen haben eine Zeit.</p>
+  <p class="muted ysh2">${done} / ${n}</p>
   <ol class="ysl" id="ysl">${y.lines.map((l,i)=>`<li class="${i===y.i?'cur':''}${l.t!=null?' ok':''}" data-act="ysel" data-v="${i}"><span class="yst">${l.t!=null?fmtT(l.t)+','+Math.floor(l.t%1*10):'–'}</span><span class="jp">${esc(l.raw.split('|')[0].trim())}</span></li>`).join('')}</ol></div>`}
 function ysyncUI(){const e=$('#ysync');if(!e)return;e.outerHTML=ysyncHTML();const ol=$('#ysl'),c=ol&&ol.querySelector('.cur');if(c)ol.scrollTop=Math.max(0,c.offsetTop-ol.clientHeight/2)}
 // Abschnitt im Song-Tab
 function ytSecHTML(){const v=ytVid(),e=ytErr[SG+':v'];let main;
-  if(ytSt===3)main=`<div class="ytoff"><p><b>Der eingebettete Player läuft hier nicht.</b> In dieser Vorschau sind Videos anderer Seiten gesperrt. Öffne die App als Webseite, dort läuft das Video mit deinen Untertiteln: <a href="${PAGES}" target="_blank" rel="noopener">${PAGES.replace('https://','').replace(/\/$/,'')}</a></p>${v?`<a class="btn song" href="https://www.youtube.com/watch?v=${v}" target="_blank" rel="noopener">Video auf YouTube öffnen</a>`:''}</div>`;
-  else if(!v)main=`<div class="ytoff"><p>Für diesen Song ist noch kein Video eingetragen. Such eins auf YouTube und füg den Link unter „Video ändern“ ein.</p><a class="btn ghost" href="${ytU()}" target="_blank" rel="noopener">Auf YouTube suchen</a></div>`;
+  if(v&&!S.opt.ytok)main=`<div class="ytoff ycon"><p><b>YouTube-Video laden?</b> Dabei gehen Daten wie deine IP-Adresse an YouTube (Google). <a href="datenschutz.html#youtube" target="_blank" rel="noopener">Datenschutz</a></p><button class="btn song" data-act="ytok">Video laden</button></div>`;
+  else if(ytSt===3)main=`<div class="ytoff"><p>Video läuft nur auf der Webseite: <a href="${PAGES}" target="_blank" rel="noopener">${PAGES.replace('https://','').replace(/\/$/,'')}</a></p>${v?`<a class="btn song" href="https://www.youtube.com/watch?v=${v}" target="_blank" rel="noopener">Video auf YouTube öffnen</a>`:''}</div>`;
+  else if(!v)main=`<div class="ytoff"><p>Noch kein Video</p><a class="btn ghost" href="${ytU()}" target="_blank" rel="noopener">Auf YouTube suchen</a></div>`;
   else main=`<div class="ytslot" data-sid="${SG}"${e?' data-off="1"':''}>${e?`<div class="yte"><p>${esc(ytErrTxt(e))}</p><a class="btn ghost" href="${ytU()}" target="_blank" rel="noopener">Andere Version suchen</a></div>`:ytSt===2&&ytOn.sid!==SG?'<div class="yte"><button class="btn song" data-act="ythere">Video zu diesem Song laden</button></div>':'<div class="yte"><p>Video wird geladen …</p></div>'}</div>`;
-  const sub=!v||ytSt===3?'':ySync?ysyncHTML():`<div class="ysub" id="ysub" aria-live="off">${ysubHTML()}</div>`;
-  const tools=!v||ytSt===3||ySync?'':`<div class="ytt"><span>Untertitel <button class="lnk" data-act="yofs" data-v="0.2">früher</button> <b id="yofv">${fmtOfs(ytOfs())}</b> <button class="lnk" data-act="yofs" data-v="-0.2">später</button></span>${lyrOf().trim()?'<button class="lnk" data-act="ysync">Untertitel-Zeiten setzen</button>':''}</div>`;
-  const links=`<details class="ytl"><summary>Video ändern</summary><label>YouTube-Link<input class="in" data-ytl="v" value="${v?'https://youtu.be/'+v:''}" placeholder="https://www.youtube.com/watch?v=…" spellcheck="false" autocomplete="off"></label><label>Instrumental- oder Karaoke-Version (optional, für den Karaoke-Modus)<input class="in" data-ytl="i" value="${ytInst()?'https://youtu.be/'+ytInst():''}" placeholder="Link zur Version ohne Gesang" spellcheck="false" autocomplete="off"></label>${YTN[SG]&&ytInst()===YTI[SG]?`<p class="muted">${esc(YTN[SG])}</p>`:''}<p class="muted">Leer lassen und Enter drücken entfernt einen Link.${(YTD[SG]&&ytVid()!==YTD[SG])||(YTI[SG]&&ytInst()!==YTI[SG])?' <button class="lnk" data-act="ytdef">Vorgeschlagene Videos wiederherstellen</button>':''}</p></details>`;
+  const sub=!v||ytSt===3||!S.opt.ytok?'':ySync?ysyncHTML():`<div class="ysub" id="ysub" aria-live="off">${ysubHTML()}</div>`;
+  const tools=!v||ytSt===3||!S.opt.ytok||ySync?'':`<div class="ytt"><span>Untertitel <button class="lnk" data-act="yofs" data-v="0.2">früher</button> <b id="yofv">${fmtOfs(ytOfs())}</b> <button class="lnk" data-act="yofs" data-v="-0.2">später</button></span>${lyrOf().trim()?'<button class="lnk" data-act="ysync">Untertitel-Zeiten setzen</button>':''}</div>`;
+  const links=`<details class="ytl"><summary>Video ändern</summary><label>YouTube-Link<input class="in" data-ytl="v" value="${v?'https://youtu.be/'+v:''}" placeholder="https://www.youtube.com/watch?v=…" spellcheck="false" autocomplete="off"></label><label>Instrumental- oder Karaoke-Version (optional, für den Karaoke-Modus)<input class="in" data-ytl="i" value="${ytInst()?'https://youtu.be/'+ytInst():''}" placeholder="Link zur Version ohne Gesang" spellcheck="false" autocomplete="off"></label>${YTN[SG]&&ytInst()===YTI[SG]?`<p class="muted">${esc(YTN[SG])}</p>`:''}<p class="muted">${(YTD[SG]&&ytVid()!==YTD[SG])||(YTI[SG]&&ytInst()!==YTI[SG])?' <button class="lnk" data-act="ytdef">Vorgeschlagene Videos wiederherstellen</button>':''}</p></details>`;
   return `<section class="wrap ytsec" id="ytsec"><h2>Video mit Untertiteln</h2>${main}${sub}${tools}${links}</section>`}
 function ytSecUI(open){const e=$('#ytsec');if(!e)return;const o=open||(e.querySelector('.ytl')||{}).open;e.outerHTML=ytSecHTML();if(o){const d=$('#ytsec .ytl');if(d)d.open=true}ytPlace()}
 // ---------- Song anhören ----------
@@ -1523,7 +1561,7 @@ const IC_PAUSE='<svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="tru
 function playerHTML(){const d=isFinite(AU.duration)?AU.duration:0,c=AU.currentTime||0;
   return `<div class="apl" id="apl"><input id="auf" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac" hidden>${auURL?`<div class="aprow"><button class="apb" data-act="aplay" aria-label="${AU.paused?'Song abspielen':'Song pausieren'}">${AU.paused?IC_PLAY:IC_PAUSE}</button><div class="apm"><b class="apn" title="${esc(auName)}">${esc(auName)}</b><input id="aus" class="aus" type="range" min="0" max="${d.toFixed(1)}" step="0.1" value="${c.toFixed(1)}" aria-label="Position im Song" style="--p:${d?(c/d*100).toFixed(1):0}%"><span class="aut" id="aut">${fmtT(c)} / ${fmtT(d)}</span></div></div>
   <div class="apx"><button class="lnk" data-act="apick">Andere Datei</button><button class="lnk" data-act="aclr">Entfernen</button><a class="lnk" href="${ytU()}" target="_blank" rel="noopener">Auf YouTube suchen</a></div>`
-  :`<div class="apx first"><a class="btn song" href="${ytU()}" target="_blank" rel="noopener">Song auf YouTube anhören</a><button class="btn ghost" data-act="apick">Eigene Song-Datei abspielen</button></div><p class="muted apt">Der Song selbst ist nicht in der App enthalten, die Rechte liegen bei ${SG==='baka'?'SEGA':'den Rechteinhabern'}. YouTube öffnet sich in einem neuen Fenster. Eine eigene Datei, etwa eine MP3, wird nur in diesem Browser gespeichert.</p>`}</div>`}
+  :`<div class="apx first"><a class="btn song" href="${ytU()}" target="_blank" rel="noopener">Song auf YouTube anhören</a><button class="btn ghost" data-act="apick">Eigene Song-Datei abspielen</button></div><p class="muted apt">© ${SG==='baka'?'SEGA':'Rechteinhaber'}</p>`}</div>`}
 function apUI(){const el=$('#apl');if(el)el.outerHTML=playerHTML()}
 function apTime(){lyFollow();const r=$('#aus'),t=$('#aut');if(!r||!t)return;const d=isFinite(AU.duration)?AU.duration:0;
   if(document.activeElement!==r||!r.matches(':active')){r.max=d.toFixed(1);r.value=AU.currentTime.toFixed(1)}r.style.setProperty('--p',(d?AU.currentTime/d*100:0).toFixed(1)+'%');t.textContent=fmtT(AU.currentTime)+' / '+fmtT(d)}
@@ -1551,7 +1589,7 @@ function listHTML(){const t=q.trim().toLowerCase(),tn=normR(t);let all=[];
 let lastList=[];
 function vWords(){const n=Object.keys(S.cards).filter(id=>W[id]&&!W[id].song).length;
   const f=[['all','Alle'],['new','Neu'],['learned','Gelernt'],['song','Songs']];
-  return `<div class="wrap"><div class="intro"><h1>Wörter</h1><p>${n} von ${MAIN.length} Alltagswörtern gelernt. Die Punkte zeigen, in welchem Karteifach ein Wort liegt.</p></div>
+  return `<div class="wrap"><div class="intro"><h1>Wörter</h1><p>${n} von ${MAIN.length} Alltagswörtern gelernt</p></div>
   <div class="tools"><input id="wq" class="in" type="search" placeholder="Suchen: Deutsch, Romaji oder Kana" aria-label="Wörter durchsuchen" value="${esc(q)}"><div class="chips">${f.map(([v,l])=>`<button class="chip" data-act="filter" data-v="${v}" aria-pressed="${wf===v}">${l}</button>`).join('')}</div></div>
   <div id="wl">${listHTML()}</div></div>`}
 
@@ -1581,7 +1619,16 @@ const KH={シ:'Die zwei Punkte stehen links untereinander, der lange Strich geht
   ス:'ヌ hat einen zusätzlichen kleinen Strich in der Mitte.',ヌ:'Wie ス, mit einem kleinen Strich in der Mitte.'};
 const KC={},KL={h:[],k:[]};
 KROWS.forEach(r=>r[2].split(' ').forEach((ro,i)=>{if(ro==='_')return;[['h',r[0][i]],['k',r[1][i]]].forEach(([sc,ch])=>{KC[ch]={ch,ro,s:sc};KL[sc].push(ch)})}));
-const KLV=[0,1,4,8,13,20];
+const KLV=[0,1,5,12,25,45],KCAP=5;
+// Pro Zeichen und Tag zählen höchstens KCAP Punkte: Stufe 5 braucht so mindestens neun Übungstage.
+function kGain(ch,g){if(!S.kday)S.kday={};const d=today(),r=S.kday[ch]&&S.kday[ch][0]===d?S.kday[ch]:[d,0],a=Math.max(0,Math.min(g,KCAP-r[1]));r[1]+=a;S.kday[ch]=r;return a}
+const kFull=ch=>!!(S.kday&&S.kday[ch]&&S.kday[ch][0]===today()&&S.kday[ch][1]>=KCAP);
+// Zeichen im Wort: Wörter aus der App, für Katakana zusätzlich Lehnwörter
+const KWK='コーヒー|kōhī|Kaffee;テレビ|terebi|Fernseher;パン|pan|Brot;カメラ|kamera|Kamera;ホテル|hoteru|Hotel;トイレ|toire|Toilette;タクシー|takushī|Taxi;レストラン|resutoran|Restaurant;メニュー|menyū|Speisekarte;アイス|aisu|Eis;ケーキ|kēki|Kuchen;ノート|nōto|Heft;ペン|pen|Stift;バス|basu|Bus;ドア|doa|Tür;ゲーム|gēmu|Spiel;アニメ|anime|Anime;ラーメン|rāmen|Ramen;サッカー|sakkā|Fußball;ピアノ|piano|Klavier;ミルク|miruku|Milch;チーズ|chīzu|Käse;ワイン|wain|Wein;シャツ|shatsu|Hemd;セーター|sētā|Pullover;クラス|kurasu|Schulklasse;ニュース|nyūsu|Nachrichten;ヨーロッパ|yōroppa|Europa;ドイツ|doitsu|Deutschland;オレンジ|orenji|Orange;メロン|meron|Melone;トマト|tomato|Tomate;ナイフ|naifu|Messer;エアコン|eakon|Klimaanlage;ユニフォーム|yunifōmu|Trikot;マスク|masuku|Maske;ロボット|robotto|Roboter;ヌードル|nūdoru|Nudeln;ソファ|sofa|Sofa;ヘルメット|herumetto|Helm;ルール|rūru|Regel;ネクタイ|nekutai|Krawatte;メモ|memo|Notiz;タイヤ|taiya|Reifen;リモコン|rimokon|Fernbedienung;ウイルス|uirusu|Virus;ハンバーガー|hanbāgā|Hamburger;ムービー|mūbī|Film;ホーム|hōmu|Bahnsteig'.split(';').map(x=>{const[kana,ro,de]=x.split('|');return{kana,ro,de}});
+let KWX=null;
+function kWord(ch){if(!KWX)KWX=[...Object.values(W).filter(w=>w.kana.length>1&&w.kana.length<=8&&!/[\s\/／、。]/.test(w.kana)).map(w=>({kana:w.kana,ro:w.ro,de:w.de})),...KWK];
+  const c=KWX.filter(w=>w.kana.includes(ch));return c.length?pick(c):null}
+function kGap(w,ch,show){const i=w.kana.indexOf(ch);return esc(w.kana.slice(0,i))+(show?`<span class="kwh">${ch}</span>`:'<span class="kwg" aria-label="Lücke"></span>')+esc(w.kana.slice(i+1))}
 const kp=ch=>S.kana[ch]||0;
 const klv=ch=>{const p=kp(ch);let l=0;KLV.forEach((t,i)=>{if(p>=t)l=i});return l};
 const kpct=ch=>{const l=klv(ch);return l>=5?100:Math.round((l+(kp(ch)-KLV[l])/(KLV[l+1]-KLV[l]))/5*100)};
@@ -1594,28 +1641,27 @@ function vKana(){const sc=S.opt.ks==='k'?'k':'h',list=KL[sc],learned=list.filter
   const cell=ch=>{if(ch==='_')return '<div class="kc0" aria-hidden="true"></div>';const c=KC[ch],l=klv(ch);
     return `<button class="kcell${l>=5?' max':''}" data-act="kch" data-v="${ch}" aria-label="${c.ro}, Stufe ${l} von 5"><span class="jp">${ch}</span><small>${c.ro}</small><i class="kb"><i style="width:${kpct(ch)}%"></i></i></button>`};
   const rows=KROWS.map(r=>[...r[sc==='h'?0:1]].map(cell).join('')).join('');
-  return `<div class="wrap"><div class="intro"><h1>Schrift</h1><p>Lerne Hiragana und Katakana Zeichen für Zeichen: lesen, hören und selbst zeichnen. Jedes Zeichen steigt durch Üben bis Stufe 5.</p></div>
+  return `<div class="wrap"><div class="intro"><h1>Schrift</h1></div>
   <div class="kg2"><div class="pn" style="gap:14px"><div class="chips"><button class="chip" data-act="ks" data-v="h" aria-pressed="${sc==='h'}">Hiragana <span class="jp">あ</span></button><button class="chip" data-act="ks" data-v="k" aria-pressed="${sc==='k'}">Katakana <span class="jp">ア</span></button></div>
   <div><div class="dueN">${learned}<span class="muted" style="font-size:20px"> / ${list.length}</span></div><p>${kname(sc)} gelernt${master?`, ${master} gemeistert`:''}</p></div>
   <button class="btn wide" data-act="kgo">${nw?(learned?'Neue Zeichen lernen':'Erste Zeichen lernen'):'Zeichen üben'}<small>${nw?'3 neue Zeichen plus Wiederholung':'Die schwächsten Zeichen zuerst'}</small></button>
-  <p class="muted kln">Tippe ein Zeichen an, um es einzeln zu üben, nachzuzeichnen und zu leveln.</p>
-  <p class="muted kln">Beim Zeichnen prüft die App die Form und die Anzahl der Striche. Die Strichreihenfolge kann sie nicht prüfen. Faustregel: von oben nach unten, von links nach rechts.</p></div>
   <div class="kgrid">${rows}</div></div></div>`}
 function kOpts(ch){const sc=KC[ch].s,g=KSIM.find(x=>x.includes(ch)),sim=g?shuf([...g].filter(c=>c!==ch)).slice(0,2):[];
   return shuf([ch,...sim,...shuf(KL[sc].filter(c=>c!==ch&&!sim.includes(c)))].slice(0,4))}
-const kmk=(k,ch)=>k==='kr'||k==='kc'||k==='kl'?{k,ch,opts:kOpts(ch)}:{k,ch};
+const kmk=(k,ch,w)=>{if(k==='kw'){w=w||kWord(ch);return w?{k,ch,w,opts:kOpts(ch)}:{k:'kc',ch,opts:kOpts(ch)}}return k==='kr'||k==='kc'||k==='kl'?{k,ch,opts:kOpts(ch)}:{k,ch}};
 function kBuild(chs,single){const lis=canListen(),st=[];
-  if(single){const ch=chs[0];if(!kp(ch))st.push({k:'ki',ch});['kr','kt',lis?'kl':'kc','kc','kd'].forEach(k=>st.push(kmk(k,ch)));return st}
+  if(single){const ch=chs[0];if(!kp(ch))st.push({k:'ki',ch});['kr','kt',lis?'kl':'kc','kw','kd','kw'].forEach(k=>st.push(kmk(k,ch)));return st}
   const nw=chs.filter(c=>!kp(c));
   nw.forEach(c=>{st.push({k:'ki',ch:c},kmk('kr',c),kmk('kt',c))});
   shuf(chs).forEach(c=>st.push(kmk(pick(lis?['kr','kc','kl']:['kr','kc']),c)));
+  shuf(chs).forEach(c=>st.push(kmk('kw',c)));
   shuf(chs).forEach(c=>st.push(kmk(nw.includes(c)||klv(c)>=2?'kd':'kt',c)));
   return st}
 function kPick(){const list=KL[S.opt.ks==='k'?'k':'h'],set=list.filter(c=>!kp(c)).slice(0,3);
   const old=shuf(list.filter(c=>kp(c)&&klv(c)<5)).sort((a,b)=>klv(a)-klv(b));
   for(const c of [...old,...shuf(list.filter(c=>kp(c)))]){if(set.length>=5)break;if(!set.includes(c))set.push(c)}
   return set}
-function startK(chs,single){readStop();auStop();K={chs,single,steps:kBuild(chs,single),i:0,sel:null,chk:false,ok:false,good:0,miss:0,strokes:[],msg:'',sub:'',start:Object.fromEntries(chs.map(c=>[c,klv(c)])),end:null};$('#ov').hidden=false;rK();kEnter()}
+function startK(chs,single){readStop();auStop();K={chs,single,steps:kBuild(chs,single),i:0,sel:null,chk:false,ok:false,good:0,miss:0,strokes:[],msg:'',sub:'',start:Object.fromEntries(chs.map(c=>[c,klv(c)])),capd:{},end:null};$('#ov').hidden=false;rK();kEnter()}
 function kEnter(){const s=K.steps[K.i];if(s.k==='kl'||(s.k==='ki'&&S.opt.auto))ksay(s.ch)}
 function kSign(ch){const c=KC[ch];return `<div class="sign">${canSpeak()?`<button class="say" data-act="ksay" data-v="${ch}" aria-label="Vorlesen">${I.spk(22)}</button>`:''}<div class="kch jp">${ch}</div><div class="sg-r">${c.ro}</div><div class="sg-b">${kname(c.s)} · ${strk(KS[ch])}</div>${KH[ch]?`<p class="note">${esc(KH[ch])}</p>`:''}</div>`}
 const pad=(ch,g)=>`<div class="kpad${K.chk?(K.ok?' ok':' bad'):''}"><div class="kgd jp ${g}" aria-hidden="true">${ch}</div><canvas id="kcv" role="img" aria-label="Zeichenfläche: hier mit Finger oder Maus zeichnen"></canvas></div><div class="ktools"><button class="btn ghost" data-act="kundo" ${K.chk?'disabled':''}>Rückgängig</button><button class="btn ghost" data-act="kclr" ${K.chk?'disabled':''}>Löschen</button>${K.detail?`<button class="chip" data-act="kguide" aria-pressed="${K.guide}">Vorlage</button>`:''}</div>`;
@@ -1626,8 +1672,9 @@ function kStep(s){const c=KC[s.ch];
   if(s.k==='kr')return `<p class="q">Wie liest man dieses Zeichen?</p><div class="kbig jp">${s.ch}</div><div class="opts">${s.opts.map((o,i)=>kop(s,o,i,false)).join('')}</div>`;
   if(s.k==='kc')return `<p class="q">Welches Zeichen ist das?</p><div class="big">${c.ro}</div><div class="opts">${s.opts.map((o,i)=>kop(s,o,i,true)).join('')}</div>`;
   if(s.k==='kl')return `<p class="q">Welches Zeichen hörst du?</p><button class="play" data-act="ksay" data-v="${s.ch}" aria-label="Nochmal anhören">${I.spk(56)}</button><div class="opts">${s.opts.map((o,i)=>kop(s,o,i,true)).join('')}</div>`;
-  if(s.k==='kt')return `<p class="q">Zeichne nach: ${c.ro}</p><p class="muted">Fahre die graue Vorlage nach. ${kname(c.s)} · ${strk(KS[s.ch])}</p>${pad(s.ch,'')}`;
-  return `<p class="q">Zeichne „${c.ro}“ aus dem Kopf</p><p class="muted">${kname(c.s)} · ${strk(KS[s.ch])}${K.chk?' · Die Vorlage liegt jetzt zum Vergleich darunter.':''}</p>${pad(s.ch,K.chk?'show':'off')}`}
+  if(s.k==='kw')return `<p class="q">Welches Zeichen fehlt?</p><div class="kword jp">${kGap(s.w,s.ch,K.chk)}</div><p class="kwr">${esc(s.w.ro)} · ${esc(s.w.de)}</p><div class="opts">${s.opts.map((o,i)=>kop(s,o,i,true)).join('')}</div>`;
+  if(s.k==='kt')return `<p class="q">Zeichne nach: ${c.ro}</p><p class="muted">${kname(c.s)} · ${strk(KS[s.ch])}</p>${pad(s.ch,'')}`;
+  return `<p class="q">Zeichne „${c.ro}“ aus dem Kopf</p><p class="muted">${kname(c.s)} · ${strk(KS[s.ch])}</p>${pad(s.ch,K.chk?'show':'off')}`}
 function vdK(){if(!K.chk)return '';const s=K.steps[K.i],c=KC[s.ch];
   return `<div class="vd ${K.ok?'ok':'bad'}" role="status"><span class="ic">${K.ok?I.check:I.x}</span><div><b>${esc(K.msg)}</b><span class="vs">${K.ok?'':'Richtig: '}<span class="jp">${s.ch}</span> · ${c.ro}</span>${K.sub?`<span>${esc(K.sub)}</span>`:''}</div></div>`}
 function kFoot(){const s=K.steps[K.i],c=KC[s.ch],draw=s.k==='kt'||s.k==='kd';let cls='',inner;
@@ -1640,9 +1687,9 @@ function rK(){const ov=$('#ov');if(K.detail)return rKD();if(K.end)return rKEnd()
 const chev=d=>`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${d?'M9 5l7 7-7 7':'M15 5l-7 7 7 7'}"/></svg>`;
 function rKD(){const ch=K.detail,c=KC[ch],l=klv(ch);
   $('#ov').innerHTML=`<div class="lt"><button class="ib" data-act="close" aria-label="Schließen">${I.x}</button><b style="flex:1">${kname(c.s)}</b><button class="ib" data-act="kmv" data-v="-1" aria-label="Vorheriges Zeichen">${chev(0)}</button><button class="ib" data-act="kmv" data-v="1" aria-label="Nächstes Zeichen">${chev(1)}</button></div>
-  <div class="lb" id="ovb"><div class="kd2"><div>${kSign(ch)}<div class="klev"><b>Stufe ${l} von 5</b><i class="kb"><i style="width:${kpct(ch)}%"></i></i><small>${l>=5?'Gemeistert. Üben hält es frisch.':`Noch ${KLV[l+1]-kp(ch)} ${KLV[l+1]-kp(ch)===1?'Punkt':'Punkte'} bis Stufe ${l+1}. Richtig gezeichnet aus dem Kopf zählt doppelt.`}</small></div></div>
-  <div style="display:grid;gap:12px"><div><b>Freies Zeichnen</b><p class="muted">Fahre die Vorlage nach oder blende sie aus. Hier wird nichts bewertet.</p></div>${pad(ch,K.guide?'':'off')}</div></div></div>
-  <div class="lf" id="ovf"><div><div class="fb muted">Lesen, hören, nachzeichnen und aus dem Kopf zeichnen.</div><button class="btn" data-act="klvl" data-v="${ch}">Zeichen leveln</button></div></div>`;padInit()}
+  <div class="lb" id="ovb"><div class="kd2"><div>${kSign(ch)}<div class="klev"><b>Stufe ${l} von 5</b><i class="kb"><i style="width:${kpct(ch)}%"></i></i><small>${l>=5?'Gemeistert. Üben hält es frisch.':`Noch ${KLV[l+1]-kp(ch)} ${KLV[l+1]-kp(ch)===1?'Punkt':'Punkte'} bis Stufe ${l+1}${kFull(ch)?' · heute voll':''}`}</small></div></div>
+  <div style="display:grid;gap:12px"><div><b>Freies Zeichnen</b></div>${pad(ch,K.guide?'':'off')}</div></div></div>
+  <div class="lf" id="ovf"><div><div class="fb"></div><button class="btn" data-act="klvl" data-v="${ch}">Zeichen leveln</button></div></div>`;padInit()}
 function rKEnd(){const e=K.end;
   $('#ov').innerHTML=topBar(1,'Geschafft',false)+`<div class="lb"><div class="end">${endSign('Zeichen geübt')}<div class="tiles"><div><b>+${e.xp}</b><span>XP</span></div><div><b>${e.acc}%</b><span>Genauigkeit</span></div><div><b>${K.chs.length}</b><span>Zeichen</span></div></div>
   <div class="klist">${K.chs.map(ch=>{const l=klv(ch),up=l>K.start[ch];return `<div class="kli${up?' up':''}"><span class="jp">${ch}</span><small>${KC[ch].ro}</small><b>${up?'Neu: ':''}Stufe ${l}</b><i class="kb"><i style="width:${kpct(ch)}%"></i></i></div>`}).join('')}</div></div></div>
@@ -1693,9 +1740,9 @@ async function kCheck(){if(!K||K.detail||K.end)return;const s=K.steps[K.i];if(K.
   else{if(!K.sel)return;ok=K.sel===s.ch}
   K.chk=true;K.ok=ok;K.msg=ok?pick(['Richtig!','Sehr gut!','Genau!','Klasse!','Schön gezeichnet!'].slice(0,draw?5:4)):draw?'Noch nicht ganz':'Leider falsch';
   sfx(ok?(near?'near':'ok'):'bad');
-  if(ok){K.good++;const b=klv(s.ch);S.kana[s.ch]=kp(s.ch)+gain;const a=klv(s.ch);if(a>b)K.sub=(K.sub?K.sub+' ':'')+`${s.ch} ist jetzt Stufe ${a}.`;save()}
-  else{K.miss++;K.steps.push(kmk(s.k==='kd'?'kt':s.k,s.ch))}
-  if(S.opt.auto)ksay(s.ch);rK()}
+  if(ok){K.good++;const b=klv(s.ch);S.kana[s.ch]=kp(s.ch)+(kp(s.ch)?kGain(s.ch,gain):(kGain(s.ch,1),1));const a=klv(s.ch);if(a>b)K.sub=(K.sub?K.sub+' ':'')+`${s.ch} ist jetzt Stufe ${a}.`;else if(kFull(s.ch)&&!K.capd[s.ch]){K.capd[s.ch]=1;K.sub=(K.sub?K.sub+' ':'')+`${s.ch}: für heute voll.`}save()}
+  else{K.miss++;if(kp(s.ch)>1&&kp(s.ch)>KLV[klv(s.ch)])S.kana[s.ch]=kp(s.ch)-1;save();K.steps.push(kmk(s.k==='kd'?'kt':s.k,s.ch))}
+  if(S.opt.auto)s.k==='kw'?speak([[s.w.kana,'ja-JP',rateOf(false)]]):ksay(s.ch);rK()}
 function kNext(){const s=K.steps[K.i];if(!K.chk&&s.k!=='ki')return;K.i++;K.sel=null;K.chk=false;K.strokes=[];K.sub='';
   if(K.i>=K.steps.length){const xp=Math.max(2,K.good);addXp(xp);K.end={xp,acc:Math.round(100*K.good/Math.max(1,K.good+K.miss))};sfx('done');rK();render();return}
   rK();kEnter()}
@@ -1711,7 +1758,8 @@ function rD(){$('#dlg').innerHTML=`<div class="dbox" role="dialog" aria-modal="t
   <div><p style="margin:8px 0"><b>Tempo</b></p><div class="chips"><button class="chip" data-act="tempo" data-v="n" aria-pressed="${S.opt.rate!=='s'}">Normal</button><button class="chip" data-act="tempo" data-v="s" aria-pressed="${S.opt.rate==='s'}">Langsam</button></div><button class="lnk" data-act="probe">Probe hören</button></div>`:''}
   ${sw('sfx','Töne','Kurzer Ton bei richtigen und falschen Antworten')}
   <div><p style="margin:8px 0"><b>Tagesziel</b></p><div class="chips">${[10,20,30,50].map(g=>`<button class="chip" data-act="goal" data-v="${g}" aria-pressed="${S.goal===g}">${g} XP</button>`).join('')}</div></div>
-  <p class="muted" style="font-size:14px">Dein Fortschritt wird nur in diesem Browser gespeichert.</p>
+  ${sw('ytok','YouTube-Videos laden','Überträgt beim Abspielen Daten an YouTube (Google)')}
+  <p class="muted" style="font-size:14px">Dein Fortschritt wird nur in diesem Browser gespeichert. <a href="datenschutz.html">Datenschutz</a> · <a href="impressum.html">Impressum</a></p>
   <button class="btn ${rs?'bad':'ghost'} wide" data-act="reset">${rs?'Wirklich alles löschen? Nochmal tippen':'Fortschritt zurücksetzen'}</button></div>`}
 function openDlg(){rs=false;rD();$('#dlg').hidden=false;const b=$('#dlg .ib');if(b)b.focus()}
 function closeDlg(){$('#dlg').hidden=true;rs=false}
@@ -1749,7 +1797,7 @@ const A={
   quit:()=>{if(K||C||!L||L.end)return closeOv();L.quit=true;rL()},
   stay:()=>{L.quit=false;rL()},leave:()=>closeOv(),close:()=>closeOv(),
   cards:v=>startCards(v),
-  vidgo:v=>{if(S.vt&&S.vt.id!==v)vidBack();if(!S.vt){S.vt={id:v,t0:Date.now()};save()}setTimeout(()=>{if(tab==='learn'&&!L&&!C&&!K&&!KA)render()},50)},
+  vidgo:v=>{if(S.vt&&S.vt.id!==v)vidBack();if(!S.vt){S.vt={id:v,t0:Date.now()};save()}setTimeout(()=>{if(tab==='vids'&&!L&&!C&&!K&&!KA)render()},50)},
   vidback:()=>vidBack(),
   sgsel:v=>selSong(v),
   sglearn:()=>songLesson(SG),
@@ -1810,7 +1858,9 @@ const A={
   swm:v=>{S.opt.sw=v==='1';save();render()},
   filter:v=>{wf=v;render()},
   set:()=>openDlg(),dclose:()=>closeDlg(),
-  opt:v=>{S.opt[v]=!S.opt[v];save();rD();render()},
+  opt:v=>{S.opt[v]=!S.opt[v];save();if(v==='ytok'&&!S.opt[v]&&YTP){location.reload();return}rD();render()},
+  ytok:()=>{S.opt.ytok=true;save();if(KA&&!auBlob){KA.load=true;rKA();kaYT();return}ytInit();ytSecUI()},
+  micok:()=>{S.opt.micok=true;save();if(L){L.micAsk=false;listen()}},
   goal:v=>{S.goal=+v;save();rD();render()},
   reset:()=>{if(!rs){rs=true;rD();return}try{localStorage.removeItem(KEY)}catch(e){}S=fresh();save();closeDlg();render();toast('Fortschritt zurückgesetzt.')}
 };
@@ -1865,7 +1915,7 @@ document.addEventListener('keydown',e=>{
     if(C.flip&&!C.sw&&/^[1-4]$/.test(e.key)){rate(+e.key-1);return}
     if(C.flip&&e.key==='Enter'){e.preventDefault();C.sw?fly(2):rate(2)}}
 });
-const start=d=>{if(d&&['learn','train','cards','kana','song','words'].includes(d.tab))tab=d.tab;render()};
+const start=d=>{if(d&&['learn','train','cards','kana','song','vids','words'].includes(d.tab))tab=d.tab;render()};
 try{window.claude?.hot?.snapshot?.(()=>({tab}))}catch(e){}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }

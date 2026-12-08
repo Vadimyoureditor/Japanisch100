@@ -9,15 +9,15 @@ Eine Lern-App für japanische Alltagswörter und Karaoke-Songs, als einzelne HTM
 - **Lernpfad:** 110 Alltagswörter in 11 Einheiten, darunter eine Einheit mit Karaoke-Wörtern. Jede Einheit hat Lektionen und eine Wiederholung, dazwischen liegen Song-Pausen.
 - **Übungen:** Neue Wörter vorstellen, Bedeutung wählen (Japanisch → Deutsch und umgekehrt), Hören, Romaji oder Kana tippen, die deutsche Bedeutung tippen, einsprechen und Paare finden. Falsche Antworten kommen am Ende als Fehlerrunde zurück. Ob die Antwort richtig war, steht direkt unter der Eingabe.
 - **Schreibvarianten:** Andere Formen desselben Worts zählen als richtig, zum Beispiel ほんとに für ほんと. Die App zeigt dann, wie man das Wort noch schreiben kann. Eine zu lockere Form ist falsch, wenn die höfliche Form gefragt ist.
-- **Vokabeltrainer und Karteikarten:** Freies Üben ohne gesperrte Lektionen. Karteikarten nach dem Leitner-System, auch im Wisch-Modus.
+- **Vokabeltrainer und Karteikarten:** Freies Üben ohne gesperrte Lektionen. Karteikarten nach dem Leitner-System, auch im Wisch-Modus, und auf Wunsch mit allen gelernten Wörtern oder nur den Song-Wörtern.
 - **Beispielsätze:** Mit Romaji, Übersetzung und einer Aufschlüsselung Wort für Wort. Bei leicht verwechselbaren Wörtern erklärt ein Hinweis den Unterschied.
-- **Schrift:** Alle Hiragana und Katakana, mit Lesen, Hören, Nachzeichnen und Zeichnen aus dem Kopf.
+- **Schrift:** Alle Hiragana und Katakana, mit Lesen, Hören, Nachzeichnen, Zeichnen aus dem Kopf und dem Zeichen in echten Wörtern („Welches Zeichen fehlt?“). Pro Zeichen zählen höchstens 5 Punkte am Tag, Stufe 5 braucht also mindestens neun Übungstage.
 - **Songs:** Sieben Songs, auszuwählen per Cover: Baka Mitai, Last Summer Whisper, Mayonaka no Door, Remember Summer Days, Night Dancer, Bunny Girl und Kawaikute Gomen. Zu jedem Song gibt es Vokabeln und Lektionen.
 - **Video mit eigenen Untertiteln:** Das YouTube-Video läuft eingebettet im Song-Tab. Darunter erscheinen die eigenen Untertitel: die aktuelle Zeile mit Romaji und Übersetzung, dazu die nächste Zeile. Die Zeiten setzt man selbst: Video abspielen und bei jedem Zeilenanfang tippen oder Enter drücken. Beim Wechsel in einen anderen Tab läuft das Video klein unten rechts weiter.
 - **Karaoke-Modus:** Großer Liedtext, der mitläuft, und eine Zeile lässt sich in Schleife üben.
   - **Mit eigener Song-Datei:** Zwischen „Mit Gesang“, „Gesang leise“ und „Instrumental“ lässt sich ohne Stocken umschalten. Fehlt eine Instrumental-Datei, filtert die App die Stimme heraus.
   - **Mit YouTube:** Video und Liedtext laufen zusammen. Ist zusätzlich eine Karaoke-Version eingetragen, wechselt die App beim Umschalten zwischen den beiden Videos.
-- **Videos für Anfänger:** Ausgewählte YouTube-Lernvideos. XP gibt es nur fürs echte Anschauen; pro 15 Minuten dürfen 2 Minuten fehlen, etwa für Werbung.
+- **Videos:** Eigener Tab mit ausgewählten YouTube-Lernvideos und empfehlenswerten Kanälen. XP gibt es nur fürs echte Anschauen; pro 15 Minuten dürfen 2 Minuten fehlen, etwa für Werbung.
 - **Vorlesen, Töne, Lernserie, Tagesziel, heller und dunkler Modus und Tastatursteuerung.**
 
 ## Liedtext und Untertitel
@@ -37,6 +37,14 @@ Für alle sieben Songs ist ein YouTube-Video vorgeschlagen, für sechs davon auc
 Der eingebettete Player läuft nur, wenn die App als Webseite geöffnet ist, etwa über GitHub Pages. In eingebetteten Vorschauen, die fremde Videos sperren, zeigt die App stattdessen einen Link.
 
 Songs, Cover und Liedtexte sind nicht Teil dieses Repositorys. Eigene Song- und Cover-Dateien wählt man in der App, sie bleiben nur im Browser.
+
+## Datenschutz und Rechtliches
+
+- Die Schriften liegen in `fonts/` und werden nicht von Google geladen.
+- YouTube lädt erst nach einem Klick auf „Video laden“, über `youtube-nocookie.com`. Die Wahl lässt sich in den Einstellungen widerrufen.
+- Vor der ersten Spracheingabe weist die App darauf hin, dass der Browser die Aufnahme an seinen Anbieter schickt.
+- `impressum.html` und `datenschutz.html` sind in der App verlinkt. **Im Impressum und in Punkt 1 der Datenschutzerklärung müssen Name, Anschrift und E-Mail noch eingetragen werden** (gelb markierte Stellen).
+- Eine Content-Security-Policy erlaubt nur eigene Dateien und YouTube.
 
 ## GitHub Pages einschalten
 
