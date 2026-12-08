@@ -2,7 +2,7 @@
 
 Eine Lern-App für japanische Alltagswörter und Karaoke-Songs, als einzelne HTML-Datei. Es gibt keinen Build-Schritt und keinen Server. Der Lernstand bleibt im Browser (`localStorage`, eigene Dateien in IndexedDB) und verlässt das Gerät nicht.
 
-**Online:** https://vadimyoureditor.github.io/japanisch100/ (sobald GitHub Pages eingeschaltet ist, siehe unten). Lokal genügt es, `index.html` im Browser zu öffnen.
+**Online:** https://vadimyoureditor.github.io/Japanisch100/ (sobald GitHub Pages eingeschaltet ist, siehe unten). Lokal genügt es, `index.html` im Browser zu öffnen.
 
 ## Funktionen
 
