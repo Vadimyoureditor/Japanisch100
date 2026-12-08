@@ -697,7 +697,7 @@ const UNITS=[
 {t:'Karaoke',jp:'カラオケ',w:[
 ['かんぱい','乾杯','kanpai','Prost!','Vor dem ersten Schluck stoßen alle zusammen an.'],
 ['マイク','','maiku','Mikrofon','„Maiku dōzo!“ – Hier, das Mikro für dich.'],
-['じょうず','上手','jōzu','Gut (in etwas)','„Jōzu desu ne!“ ist das typische Lob nach einem Lied. Bescheiden antworten: „Iie, mada mada desu.“'],
+['じょうず','上手','jōzu','Gut (in etwas)','„Jōzu desu ne!“ (Das kannst du gut!) ist das typische Lob nach einem Lied. Bescheiden antworten: „Iie, mada mada desu.“ (Ach was, ich muss noch viel lernen.)'],
 ['おはこ','十八番','ohako','Lieblingslied / Paradestück','Das Lied, das man immer singt und am besten kann. Auch „jūhachiban“ gelesen.'],
 ['いっしょにうたおう','一緒に歌おう','issho ni utaō','Lass uns zusammen singen','Locker unter Freunden. Höflich: „Issho ni utaimashō.“'],
 ['えんちょう','延長','enchō','Verlängern (Zeit)','Kurz vor Ende ruft das Personal an: „Enchō shimasu ka?“ Nein danke: „Daijōbu desu.“'],
@@ -1318,13 +1318,13 @@ function vSong(){const sg=curS(),ids=SW[SG],baka=SG==='baka',sl=ids.filter(id=>S
   return `<div class="wrap sgl"><div class="intro"><h1>Songs</h1></div><div class="covs" id="covs">${SONGS.map(covTile).join('')}</div>
   <details class="how etq"><summary>Karaoke in Japan: so läuft ein Abend</summary><ul>
    <li>Man singt in einem eigenen Raum (<span class="jp">カラオケボックス</span>, „karaoke bokkusu“) nur mit der eigenen Gruppe. Bezahlt wird pro Person und Zeit, Getränke bestellt man über das Telefon an der Wand oder das Tablet.</li>
-   <li>Lieder wählt man am Tablet aus: „kyoku o ireru“ heißt ein Lied eintragen.</li>
-   <li>Reihum singen und das Mikro weitergeben: „Maiku dōzo!“ Wer das Mikro nicht hergibt, macht sich unbeliebt.</li>
-   <li>Bei den anderen mitklatschen, mitsingen und loben: „Jōzu!“ oder „Saikō!“. Auf Lob antwortet man bescheiden: „Iie, mada mada desu.“</li>
+   <li>Lieder wählt man am Tablet aus: <span class="jp">曲を入れる</span> „kyoku o ireru“ (ein Lied eintragen).</li>
+   <li>Reihum singen und das Mikro weitergeben: <span class="jp">マイクどうぞ！</span> „Maiku dōzo!“ (Bitte, das Mikro!) Wer das Mikro nicht hergibt, macht sich unbeliebt.</li>
+   <li>Bei den anderen mitklatschen, mitsingen und loben: <span class="jp">じょうず！</span> „Jōzu!“ (Gut gesungen!) oder <span class="jp">さいこう！</span> „Saikō!“ (Klasse!). Auf Lob antwortet man bescheiden: <span class="jp">いいえ、まだまだです。</span> „Iie, mada mada desu.“ (Ach was, ich muss noch viel lernen.)</li>
    <li>Nicht aufs Handy schauen, während jemand singt. Mitfeiern gehört dazu.</li>
-   <li>Lieber kurze, bekannte Lieder als lange Balladen, vor allem mit Kollegen. Der Refrain (<span class="jp">サビ</span>) zum Mitsingen kommt immer gut an.</li>
-   <li>Kurz vor Ende ruft das Personal an: „Enchō shimasu ka?“ Verlängern mit „Hai, onegai shimasu“, ablehnen mit „Daijōbu desu“.</li>
-   <li>Zum Anstoßen gibt es „Kanpai!“. Die Wörter dazu übst du in der Einheit „Karaoke“ im Lernpfad.</li></ul></details></div>
+   <li>Lieber kurze, bekannte Lieder als lange Balladen, vor allem mit Kollegen. Der Refrain (<span class="jp">サビ</span>, „sabi“) zum Mitsingen kommt immer gut an.</li>
+   <li>Kurz vor Ende ruft das Personal an: <span class="jp">延長しますか？</span> „Enchō shimasu ka?“ (Möchten Sie verlängern?) Verlängern mit <span class="jp">はい、お願いします</span> „Hai, onegai shimasu“ (Ja, bitte), ablehnen mit <span class="jp">大丈夫です</span> „Daijōbu desu“ (Nein danke, passt schon).</li>
+   <li>Zum Anstoßen gibt es <span class="jp">乾杯！</span> „Kanpai!“ (Prost!). Die Wörter dazu übst du in der Einheit „Karaoke“ im Lernpfad.</li></ul></details></div>
   <div class="sband" id="sgd" data-sg="${SG}"><div class="sh"><div class="ti2"><h1>${esc(sg.t)}</h1><p class="sgm"><span class="jp">${esc(sg.jp)}</span> · ${esc(sg.ar)}${sg.yr?' · '+sg.yr:''}</p><p>${esc(sg.info)}</p></div>
   <div class="pic">${baka?scr:`<div class="cbig">${covArt(sg)}</div>`}${playerHTML()}<div class="apx cvx"><button class="lnk" data-act="cvpick">Eigenes Cover-Bild</button>${COVU[SG]?'<button class="lnk" data-act="cvclr">Cover zurücksetzen</button>':''}<input id="cvf" type="file" accept="image/*" hidden></div></div>
   <div class="ctl"><p><b>${sl} von ${ids.length}</b> Song-Wörtern gelernt</p>${baka?`<button class="btn song wide" data-act="song">${ns.t==='song'?esc(ns.name)+' starten':'Song-Mix üben'}</button>`:`<button class="btn song wide" data-act="sglearn">${ids.some(id=>!S.cards[id])?'Neue Song-Wörter lernen':'Song-Mix üben'}</button>`}<button class="btn ghost wide" data-act="cards" data-v="song" ${sl?'':'disabled'}>Song-Karten wiederholen</button><button class="btn ghost wide" data-act="kara">Karaoke-Modus</button><button class="btn ghost wide" data-act="readSong">Alle Song-Wörter vorlesen</button><p class="muted" style="font-size:15px">Tipp: ${esc(sg.tip)}</p></div></div></div>
