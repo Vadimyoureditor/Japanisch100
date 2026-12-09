@@ -515,6 +515,11 @@ a.lnk{display:inline-flex;align-items:center;text-decoration:none}
 .etq{margin-top:16px}
 .etq ul{margin:10px 0 0;padding-left:20px;display:grid;gap:6px}
 /* YouTube */
+.aum{position:fixed;left:16px;bottom:16px;z-index:31;display:flex;align-items:center;gap:8px;max-width:min(420px,calc(100vw - 32px));padding:6px 6px 6px 8px;background:var(--card);border:2px solid var(--line);border-radius:16px;box-shadow:0 10px 30px #0004}
+.aum b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+@media(max-width:700px){.aum{left:8px;right:8px;bottom:84px;max-width:none}}
+body:has(#aum:not([hidden])) #view{scroll-padding-bottom:90px}
+body:has(#aum:not([hidden])) #view>*:last-child{margin-bottom:90px}
 /* Video-Quiz */
 .vqb{margin-top:10px;min-height:0;padding:8px 16px;font-size:15px;justify-self:start}
 .vqtp{margin:0 0 6px;font-weight:700}
@@ -638,6 +643,7 @@ a.lnk{display:inline-flex;align-items:center;text-decoration:none}
 <div id="ov" class="ov" hidden></div>
 <div id="dlg" class="ov dlg" hidden></div>
 <div id="rd" role="region" aria-label="Vorlesen" hidden></div>
+<div id="aum" class="aum" hidden></div>
 <div id="toast" role="status" hidden></div>
 <script>
 {
@@ -1017,7 +1023,7 @@ function header(){
   document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-current',b.dataset.v===tab?'page':'false'));
 }
 const footHTML=()=>`<footer class="foot"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="https://github.com/Vadimyoureditor/Japanisch100" target="_blank" rel="noopener">Quellcode</a></footer>`;
-function render(){header();const v=$('#view');v.innerHTML=(tab==='learn'?vLearn():tab==='train'?vTrain():tab==='cards'?vCards():tab==='song'?vSong():tab==='kana'?vKana():tab==='vids'?vidHTML():vWords())+footHTML();if(tab==='song'){animK();lyScroll();ytInit();ytSync();if((S.lyra||{})[SG])lrRoFill(SG);if(KR.sang===SG&&!KR.sc&&S.opt.krs){KR.sang='';krStart(Math.random()<.6?KSC.find(x=>x.id==='jozu'):krPick('post'))}}if(tab==='vids')vidMount();ytPlace()}
+function render(){header();const v=$('#view');v.innerHTML=(tab==='learn'?vLearn():tab==='train'?vTrain():tab==='cards'?vCards():tab==='song'?vSong():tab==='kana'?vKana():tab==='vids'?vidHTML():vWords())+footHTML();if(tab==='song'){animK();lyScroll();ytInit();ytSync();if((S.lyra||{})[SG])lrRoFill(SG);if(KR.sang===SG&&!KR.sc&&S.opt.krs){KR.sang='';krStart(Math.random()<.6?KSC.find(x=>x.id==='jozu'):krPick('post'))}}if(tab==='vids')vidMount();ytPlace();aumUI()}
 
 function stop(n,i,ci){
   const op=open(i),dn=!!S.done[n.id],cu=i===ci,sg=isSong(n);
@@ -1463,7 +1469,7 @@ function vSong(){const sg=curS(),ids=SW[SG],baka=SG==='baka',sl=ids.filter(id=>S
    <li>Kurz vor Ende ruft das Personal an: <span class="jp">延長しますか？</span> „Enchō shimasu ka?“ (Möchten Sie verlängern?) Verlängern mit <span class="jp">はい、お願いします</span> „Hai, onegai shimasu“ (Ja, bitte), ablehnen mit <span class="jp">大丈夫です</span> „Daijōbu desu“ (Nein danke, passt schon).</li>
    <li>Zum Anstoßen gibt es <span class="jp">乾杯！</span> „Kanpai!“ (Prost!). Die Wörter dazu übst du in der Einheit „Karaoke“ im Lernpfad.</li></ul></details></div>
   <div class="sband" id="sgd" data-sg="${SG}"><div class="sh"><div class="ti2"><h1>${esc(sg.t)}</h1><p class="sgm"><span class="jp">${esc(sg.jp)}</span> · ${esc(sg.ar)}${sg.yr?' · '+sg.yr:''}</p><p>${esc(sg.info)}</p></div>
-  <div class="pic">${baka?scr:`<div class="cbig">${covArt(sg)}</div>`}${playerHTML()}<div class="apx cvx"><button class="lnk" data-act="cvpick">Eigenes Cover-Bild</button>${COVU[SG]?'<button class="lnk" data-act="cvclr">Cover zurücksetzen</button>':''}<input id="cvf" type="file" accept="image/*" hidden></div></div>
+  <div class="pic">${baka?scr:`<div class="cbig">${covArt(sg)}</div>`}${playerHTML()}<div class="apx cvx"><button class="lnk" data-act="cvpick" title="Oder ein Bild mit Strg+V einfügen oder hierher ziehen">Eigenes Cover-Bild</button>${navigator.clipboard&&navigator.clipboard.read?'<button class="lnk" data-act="cvpaste">Bild einfügen</button>':''}${COVU[SG]?'<button class="lnk" data-act="cvclr">Cover zurücksetzen</button>':''}<input id="cvf" type="file" accept="image/*" hidden></div></div>
   <div class="ctl"><p><b>${sl} von ${ids.length}</b> Song-Wörtern gelernt</p>${baka?`<button class="btn song wide" data-act="song">${ns.t==='song'?esc(ns.name)+' starten':'Song-Mix üben'}</button>`:`<button class="btn song wide" data-act="sglearn">${ids.some(id=>!S.cards[id])?'Neue Song-Wörter lernen':'Song-Mix üben'}</button>`}<button class="btn ghost wide" data-act="cards" data-v="song" ${sl?'':'disabled'}>Song-Karten wiederholen</button>${kabHTML()}<button class="btn ghost wide" data-act="readSong">Alle Song-Wörter vorlesen</button><p class="muted" style="font-size:15px">Tipp: ${esc(sg.tip)}</p></div></div></div>
   ${ytSecHTML()}<div class="wrap">${lySection()}<h2>Alle Song-Wörter</h2><div class="mg">${cards}</div></div>`}
 let kRaf=0;
@@ -2026,7 +2032,17 @@ function playerHTML(){const d=isFinite(AU.duration)?AU.duration:0,c=AU.currentTi
   return `<div class="apl" id="apl"><input id="auf" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac" hidden>${auURL?`<div class="aprow"><button class="apb" data-act="aplay" aria-label="${AU.paused?'Song abspielen':'Song pausieren'}">${AU.paused?IC_PLAY:IC_PAUSE}</button><div class="apm"><b class="apn" title="${esc(auName)}">${esc(auName)}</b><input id="aus" class="aus" type="range" min="0" max="${d.toFixed(1)}" step="0.1" value="${c.toFixed(1)}" aria-label="Position im Song" style="--p:${d?(c/d*100).toFixed(1):0}%"><span class="aut" id="aut">${fmtT(c)} / ${fmtT(d)}</span></div></div>
   <div class="apx"><button class="lnk" data-act="apick">Andere Datei</button><button class="lnk" data-act="aclr">Entfernen</button><a class="lnk" href="${ytU()}" target="_blank" rel="noopener">Auf YouTube suchen</a></div>${auBlob?lrPanel():''}`
   :`<div class="apx first"><a class="btn song" href="${ytU()}" target="_blank" rel="noopener">Song auf YouTube anhören</a><button class="btn ghost" data-act="apick">Eigene Song-Datei abspielen</button></div><p class="muted apt">© ${SG==='baka'?'SEGA':'Rechteinhaber'}</p>`}</div>`}
-function apUI(){const el=$('#apl');if(el)el.outerHTML=playerHTML();lrPlace();lrUI()}
+function apUI(){const el=$('#apl');if(el)el.outerHTML=playerHTML();lrPlace();lrUI();aumUI()}
+// Kleiner Player für die eigene Song-Datei, wenn sie in einem anderen Tab weiterläuft
+let aumOff=false,aumOn=false;window.__au=()=>AU;
+function aumUI(){const m=$('#aum');if(!m)return;if(!AU.paused){aumOn=true;aumOff=false}const show=tab!=='song'&&!!auURL&&aumOn&&!aumOff;m.hidden=!show;if(!show)return;
+  m.innerHTML=`<button class="ib" data-act="aumplay" aria-label="${AU.paused?'Abspielen':'Pausieren'}">${AU.paused?IC_PLAY:IC_PAUSE}</button><b>${esc(auName)}</b><button class="lnk" data-act="aumgo">Zum Song</button><button class="ib" data-act="aumx" aria-label="Schließen">${I.x}</button>`}
+// Bild oder Song einfügen (Strg+V) oder hineinziehen: landet im passenden Dateifeld
+function sgDrop(f){if(!f||tab!=='song'||L||C||K||KA)return false;const id=/^image\//.test(f.type)?'cvf':/^audio\//.test(f.type)||/\.(mp3|m4a|wav|ogg|oga|aac|flac|webm)$/i.test(f.name)?'auf':'';const i=id&&$('#'+id);if(!i)return false;
+  try{const dt=new DataTransfer();dt.items.add(f);i.files=dt.files}catch(e){return false}i.dispatchEvent(new Event('change',{bubbles:true}));return true}
+document.addEventListener('paste',e=>{if(/^(INPUT|TEXTAREA)$/.test(e.target.tagName))return;const f=[...((e.clipboardData||{}).files||[])][0];if(f&&sgDrop(f))e.preventDefault()});
+document.addEventListener('dragover',e=>{if(tab==='song'&&e.dataTransfer&&[...e.dataTransfer.types].includes('Files'))e.preventDefault()});
+document.addEventListener('drop',e=>{if(tab!=='song'||!e.dataTransfer)return;const f=e.dataTransfer.files[0];if(f){e.preventDefault();if(!sgDrop(f))toast('Bitte ein Bild oder eine Audiodatei.')}});
 // Die Zeile „Erst einmal genießen“ steht am Player, wenn es eine eigene Datei gibt, sonst beim Video
 function lrPlace(){const y=$('#ytsec');if(!y)return;const e=y.querySelector('#lrp');if(auBlob){if(e)e.remove()}else if(!e){const m=y.querySelector('h2');if(m&&m.nextElementSibling)m.nextElementSibling.insertAdjacentHTML('afterend','<div id="lrp" hidden></div>')}}
 function apTime(){lyFollow();const r=$('#aus'),t=$('#aut');if(!r||!t)return;const d=isFinite(AU.duration)?AU.duration:0;
@@ -2236,7 +2252,7 @@ function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeou
 
 // ---------- Aktionen ----------
 const A={
-  tab:v=>{readStop();pvStop();if(v!=='song')auStop();if(L||C||K)closeOv();tab=v;render();$('#view').scrollTop=0;uiSet()},
+  tab:v=>{readStop();pvStop();if(L||C||K)closeOv();tab=v;render();$('#view').scrollTop=0;uiSet()},
   node:v=>{const i=NODES.findIndex(n=>n.id===v);if(!open(i)){toast('Schließe zuerst die Lektion davor ab.');return}startNode(NODES[i])},
   go:v=>{const n=NODES.find(x=>x.id===v);L=null;startNode(n)},
   cont:()=>{const i=curIdx();if(i<0)toast('Alle Lektionen geschafft. Bleib mit den Karteikarten dran!');else startNode(NODES[i])},
@@ -2269,6 +2285,8 @@ const A={
   vidback:()=>vidBack(),
   sgsel:v=>selSong(v),
   sglearn:()=>songLesson(SG),
+  cvpaste:async()=>{try{for(const it of await navigator.clipboard.read()){const t=it.types.find(x=>/^image\//.test(x));if(t){const b=await it.getType(t);sgDrop(new File([b],'cover.'+(t.split('/')[1]||'png'),{type:t}));return}}toast('In der Zwischenablage ist kein Bild.')}catch(e){toast('Einfügen geht hier nicht. Drück Strg+V oder wähle ein Bild.')}},
+  aumplay:()=>{if(!auURL)return;if(AU.paused){ytPause();AU.play().catch(()=>{})}else AU.pause()},aumgo:()=>A.tab('song'),aumx:()=>{aumOff=true;AU.pause();aumUI()},
   cvpick:()=>{const i=$('#cvf');if(i){i.value='';i.click()}},
   cvclr:()=>{idbSet('cov:'+SG,null);if(COVU[SG])URL.revokeObjectURL(COVU[SG]);delete COVU[SG];render()},
   kara:()=>{if(!heard(SG))return toast('Hör den Song erst einmal ganz an.');if(S.opt.krs&&!KR.sc&&Math.random()<.6&&$('#kroom'))return krStart(krPick('pre'),startKA);startKA()},
