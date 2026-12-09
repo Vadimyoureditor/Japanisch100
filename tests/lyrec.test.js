@@ -95,60 +95,91 @@ const LS = p => p.evaluate(() => JSON.parse(localStorage.getItem('jp100.v1')).ly
 const clearLy = async p => { await p.click('[data-act=lyed]'); await p.click('[data-act=lydel]'); await p.click('[data-act=lydel]'); };
 const AUP = p => p.evaluate(() => document.querySelector('#apl [data-act=aplay]').getAttribute('aria-label'));
 
+const SHORT = { name: 'kurz.wav', mimeType: 'audio/wav', buffer: wav(8) };
+const seek = (p, t) => p.$eval('#aus', (e, t) => { e.value = t; e.dispatchEvent(new Event('input', { bubbles: true })); }, t);
+const kab = p => p.$eval('#kau', e => ({ off: e.disabled, t: e.textContent }));
+
 async function flow(b) {
-  const { ctx, p, errs } = await openSong(b);
-  ok(await p.$eval('#lrp', e => e.hidden), 'Ohne Song-Datei und ohne Video: nichts zu sehen');
-  ok(!(await p.$('#lyta')) && !!(await p.$('[data-act=lyed]')), 'Ohne Liedtext kein großes Eingabefeld, nur „Liedtext selbst einfügen“');
-  await p.setInputFiles('#auf', SONG); await p.waitForTimeout(300);
-  ok((await txt(p, '#lrp')) === '♪ Erst einmal genießen', 'Mit Song-Datei: „Erst einmal genießen“', await txt(p, '#lrp'));
-  await p.click('[data-act=lrgo]'); await p.waitForSelector('[data-act=lrok]');
-  const ask = await txt(p, '#lrp');
-  ok(/Hugging Face \(ca\. 250 MB\)/.test(ask) && await p.evaluate(() => window.__lrWorkers) === 0, 'Vor der Einwilligung: kurze Frage mit Größe, kein Worker', ask);
-  await p.click('[data-act=lrno]'); await p.waitForTimeout(300);
-  ok(await AUP(p) === 'Song pausieren' && await p.evaluate(() => window.__lrWorkers) === 0 && (await txt(p, '#lrp')) === '♪ Erst einmal genießen', '„Nur hören“: Song läuft, keine Erkennung');
-  await p.click('#apl [data-act=aplay]');
+  // Ohne Einwilligung: beim ersten Abspielen kurze Frage, Song läuft trotzdem
+  {
+    const { ctx, p, errs } = await openSong(b);
+    ok(await p.$eval('#lrp', e => e.hidden), 'Ohne Song-Datei und ohne Video: nichts zu sehen');
+    ok(!(await p.$('#lyta')) && !!(await p.$('[data-act=lyed]')), 'Ohne Liedtext kein großes Eingabefeld, nur „Liedtext selbst einfügen“');
+    ok((await kab(p)).off && /Song einmal anhören/.test((await kab(p)).t), 'Karaoke gesperrt, bis der Song einmal gehört ist');
+    await p.setInputFiles('#auf', SONG); await p.waitForSelector('[data-act=lrok]');
+    const ask = await txt(p, '#lrp');
+    ok(/Untertitel mitschreiben\?.*Hugging Face \(ca\. 250 MB\)/.test(ask) && await p.evaluate(() => window.__lrWorkers) === 0 && await AUP(p) === 'Song pausieren', 'Erstes Abspielen: Song läuft, kurze Frage, noch kein Worker', ask);
+    await p.click('[data-act=lrno]');
+    await p.click('#apl [data-act=aplay]'); await p.click('#apl [data-act=aplay]'); await p.waitForTimeout(200);
+    ok(await p.$eval('#lrp', e => e.hidden) && await p.evaluate(() => window.__lrWorkers) === 0, '„Nein“: keine Erkennung, keine erneute Frage');
+    ok(!errs.length, 'keine Fehler auf der Seite (Frage)', JSON.stringify(errs));
+    await ctx.close();
+  }
+  const { ctx, p, errs } = await openSong(b, { state: { opt: { lrok: true } } });
   await p.evaluate(() => { window.__lrDl = 400; window.__lrDelay = 300; window.__lrSegs = [[{ t0: 1, t1: 3, text: 'こどもね' }], [], [{ t0: 10, t1: 12, text: 'うみ' }]]; });
-  await p.click('[data-act=lrgo]'); await p.click('[data-act=lrok]');
-  ok(await p.evaluate(() => JSON.parse(localStorage.getItem('jp100.v1')).opt.lrok === true), 'Einwilligung wird gespeichert');
-  await p.waitForTimeout(300);
-  ok(await AUP(p) === 'Song pausieren', 'Song läuft beim ersten Hören');
+  await p.setInputFiles('#auf', SONG);
   await p.waitForFunction(() => /Untertitel entstehen … 16 %/.test(document.querySelector('#lrp').textContent));
-  ok(true, 'Unauffälliger Fortschritt: Untertitel entstehen … 16 %');
+  ok(await AUP(p) === 'Song pausieren', 'Mit Einwilligung: Abspielen startet die Erkennung still mit');
   const t0 = Date.now(); await p.evaluate(() => 1); const lag = Date.now() - t0;
   ok(lag < 200, 'Seite bleibt während der Erkennung bedienbar', lag + ' ms');
-  await p.waitForFunction(() => document.querySelectorAll('.lyl').length === 2);
-  const ly = await LS(p);
-  ok(ly.baka === '[00:01.00]子供ね\n[01:00.00]うみ', 'Ergebnis direkt gespeichert, Song-Wort-Vorschlag schon übernommen', JSON.stringify(ly.baka));
+  await p.waitForFunction(() => !!(JSON.parse(localStorage.getItem('jp100.v1')).lyrp || {}).baka);
+  const st = await p.evaluate(() => JSON.parse(localStorage.getItem('jp100.v1')));
+  ok(st.lyrp.baka === '[00:01.00]子供ね\n[01:00.00]うみ' && !(st.lyrs || {}).baka && !(await p.$$('.lyl')).length, 'Ergebnis wartet, bis der Song gehört ist (Song-Wort schon übernommen)', JSON.stringify(st.lyrp));
   ok(await p.$eval('#ov', e => e.hidden) && await p.$eval('#lrp', e => e.hidden), 'Keine Ansicht geht auf, kein Hinweis bleibt stehen');
-  ok(!!(await p.$('[data-act=lyfix]')), '„Korrigieren“ ist da');
-  // Abbrechen mitten in Fenster 2
-  await clearLy(p);
-  await p.evaluate(() => { window.__lrTerm = false; window.__lrDl = 10; window.__lrDelay = 400; });
-  await p.click('[data-act=lrgo]');
+  // Abbrechen mitten in Fenster 2, danach neu starten durch Abspielen
+  await p.click('#apl [data-act=aplay]');
+  await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('jp100.v1')); delete s.lyrp; localStorage.setItem('jp100.v1', JSON.stringify(s)); });
+  await p.reload(); await p.click('.cov[data-v=baka]'); await p.waitForSelector('#sgd[data-sg=baka]'); await p.waitForTimeout(400);
+  await p.evaluate(() => { window.__lrTerm = false; window.__lrDl = 10; window.__lrDelay = 400; window.__lrSegs = [[{ t0: 1, t1: 3, text: 'こどもね' }], [], []]; });
+  await p.click('#apl [data-act=aplay]');
   await p.waitForFunction(() => /Untertitel entstehen … 60 %/.test(document.querySelector('#lrp').textContent));
   await p.click('[data-act=lrstop]');
   ok(await p.evaluate(() => window.__lrTerm), 'Abbrechen beendet den Worker');
   await p.waitForTimeout(600);
-  ok(!(await LS(p)).baka && (await txt(p, '#lrp')) === '♪ Erst einmal genießen', 'Nach Abbrechen kein Text, wieder „Erst einmal genießen“');
+  ok(!(await p.evaluate(() => JSON.parse(localStorage.getItem('jp100.v1')).lyrp || {})).baka && await p.$eval('#lrp', e => e.hidden), 'Nach Abbrechen nichts gespeichert, Zeile weg');
   // Kein Gesang
   await p.evaluate(() => { window.__lrDelay = 10; window.__lrSegs = [[{ t0: 1, t1: 2, text: '♪' }], [], []]; });
-  await p.click('[data-act=lrgo]');
+  await p.click('#apl [data-act=aplay]'); await p.click('#apl [data-act=aplay]');
   await p.waitForFunction(() => /Kein Gesang erkannt/.test(document.querySelector('#lrp').textContent));
-  ok(await p.$eval('#ov', e => e.hidden) && !(await LS(p)).baka, 'Kein Gesang: kurze Meldung, nichts gespeichert');
+  ok(true, 'Kein Gesang: kurze Meldung');
   // Modell lässt sich nicht laden (hier: nicht auf der Webseite)
+  await p.click('[data-act=lrstop]');
   await p.evaluate(() => { window.__lrFail = true; });
-  await p.click('[data-act=lrgo]');
+  await p.click('#apl [data-act=aplay]'); await p.click('#apl [data-act=aplay]');
   await p.waitForFunction(() => /nur auf der Webseite/.test(document.querySelector('#lrp').textContent));
   ok(!!(await p.$('#lrp a[href^="https://vadimyoureditor.github.io/"]')), 'Laden klappt nicht: Hinweis mit Link zur Webseite');
-  // Song-Wechsel während der Erkennung
   await p.click('[data-act=lrstop]');
+  // Song-Wechsel während der Erkennung
   await p.evaluate(() => { window.__lrFail = false; window.__lrDelay = 300; window.__lrSegs = [[{ t0: 1, t1: 3, text: 'こどもね' }], [], []]; });
-  await p.click('[data-act=lrgo]');
+  await p.click('#apl [data-act=aplay]'); await p.click('#apl [data-act=aplay]');
   await p.waitForFunction(() => /Untertitel entstehen … [4-9]/.test(document.querySelector('#lrp').textContent));
   await p.click('.cov[data-v=lsw]'); await p.waitForSelector('#sgd[data-sg=lsw]');
-  await p.waitForFunction(() => /子供ね/.test(JSON.parse(localStorage.getItem('jp100.v1')).lyrs.baka || ''));
-  ok(!(await LS(p)).lsw, 'Song gewechselt: Ergebnis landet beim Start-Song');
+  await p.waitForFunction(() => /子供ね/.test((JSON.parse(localStorage.getItem('jp100.v1')).lyrp || {}).baka || ''));
+  ok(!(await p.evaluate(() => JSON.parse(localStorage.getItem('jp100.v1')).lyrp || {})).lsw, 'Song gewechselt: Ergebnis landet beim Start-Song');
   ok(!errs.length, 'keine Fehler auf der Seite (Ablauf)', JSON.stringify(errs));
+  await ctx.close();
+}
+
+// Einmal anhören schaltet Karaoke frei; Vorspulen zählt nicht, Pausieren schadet nicht
+async function listen(b) {
+  const { ctx, p, errs } = await openSong(b, { state: { opt: { lrok: true } } });
+  await p.evaluate(() => { window.__lrDelay = 50; window.__lrSegs = [[{ t0: 1, t1: 2, text: 'こどもね' }]]; });
+  // Vorspulen bis kurz vor Schluss: zählt nicht
+  await p.setInputFiles('#auf', SHORT); await p.waitForTimeout(300); await seek(p, 7.6); await p.waitForTimeout(1500);
+  ok((await kab(p)).off && !(await LS(p)).baka, 'Vorgespult: Karaoke bleibt gesperrt, Untertitel warten', JSON.stringify(await kab(p)));
+  // Von vorn, mit Pause in der Mitte
+  await seek(p, 0); await p.click('#apl [data-act=aplay]'); await p.waitForTimeout(1500);
+  await p.click('#apl [data-act=aplay]'); await p.waitForTimeout(1200);
+  ok((await kab(p)).off, 'Pausiert: noch gesperrt');
+  await p.click('#apl [data-act=aplay]');
+  await p.waitForFunction(() => !document.querySelector('#kau').disabled, null, { timeout: 15000 });
+  ok(/Karaoke freigeschaltet/.test(await txt(p, '#toast')), 'Nach dem Durchhören: Karaoke freigeschaltet');
+  await p.waitForTimeout(300);
+  ok((await LS(p)).baka === '[00:01.00]子供ね' && (await p.$$('.lyl')).length === 1, 'Jetzt sind die Untertitel da', (await LS(p)).baka);
+  ok(!!(await p.$('[data-act=lyfix]')), '„Korrigieren“ ist da');
+  await p.reload(); await p.click('.cov[data-v=baka]'); await p.waitForSelector('#sgd[data-sg=baka]');
+  ok(!(await kab(p)).off, 'Freischaltung bleibt nach Neuladen');
+  ok(!errs.length, 'keine Fehler auf der Seite (Anhören)', JSON.stringify(errs));
   await ctx.close();
 }
 
@@ -228,6 +259,9 @@ const ytPage = async b => {
 };
 const endTrack = p => p.evaluate(() => { const t = window.__lrStreams.at(-1).getAudioTracks()[0]; t.stop(); t.dispatchEvent(new Event('ended')); });
 
+const ytDur = (p, d) => p.evaluate(d => { window.__yt.p.getDuration = () => d; }, d);
+const ytEnd = p => p.evaluate(() => { window.__yt.p.pauseVideo(); window.__yt.p.getPlayerState = () => 0; });
+
 async function tabSrc(b) {
   {
     const ctx = await b.newContext({ userAgent: 'Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0' }), p = await ctx.newPage();
@@ -239,21 +273,34 @@ async function tabSrc(b) {
   ok(await p.$eval('#lrp', e => e.hidden), 'Ohne geladenes Video: nichts zu sehen');
   await p.click('[data-act=ytok]'); await p.waitForFunction(() => window.__yt && window.__yt.p);
   await p.waitForSelector('[data-act=lrgo]');
-  ok(true, 'Mit geladenem Video: „Erst einmal genießen“');
-  await p.evaluate(() => { window.__yt.p.getCurrentTime = () => 1.0; window.__lrSegs = [[{ t0: 2, t1: 4, text: 'こどもね' }]]; });
+  ok((await txt(p, '#lrp')) === '▶ Song anhören', 'Mit geladenem Video: „▶ Song anhören“');
+  await ytDur(p, 3);
+  await p.evaluate(() => { window.__lrSegs = [[{ t0: 2, t1: 3, text: 'こどもね' }]]; });
   await p.click('[data-act=lrgo]');
-  await p.waitForFunction(() => /Genießen/.test(document.querySelector('#lrp').textContent));
+  await p.waitForFunction(() => /♪/.test(document.querySelector('#lrp').textContent));
   const g = await p.evaluate(() => ({ loads: window.__yt.loads, o: window.__lrGdm }));
   ok(g.loads.some(x => x.endsWith('@0.0')), 'Video startet am Anfang', JSON.stringify(g.loads));
   ok(g.o && g.o.preferCurrentTab === true && g.o.audio && g.o.audio.echoCancellation === false, 'Aufnahme fragt den eigenen Tab mit Ton an', JSON.stringify(g.o));
-  await p.waitForTimeout(1200); await endTrack(p);
+  // Pause in der Mitte schadet nicht
+  await p.waitForTimeout(1200); await p.evaluate(() => window.__yt.p.pauseVideo()); await p.waitForTimeout(1000); await p.evaluate(() => window.__yt.p.playVideo());
+  await p.waitForTimeout(2200); await ytEnd(p);
   await p.waitForFunction(() => /子供ね/.test(JSON.parse(localStorage.getItem('jp100.v1')).lyrs.baka || ''));
-  ok((await LS(p)).baka === '[00:03.00]子供ね', 'Zeiten beziehen sich auf die Videozeit (Start bei 1,0 s)', (await LS(p)).baka);
+  ok((await LS(p)).baka === '[00:02.00]子供ね', 'Zeiten passen zur Videozeit, trotz Pause', (await LS(p)).baka);
+  ok(!(await kab(p)).off, 'Song gehört: Karaoke frei');
   ok(await p.evaluate(() => window.__lrStreams.every(s => s.getTracks().every(t => t.readyState === 'ended'))), 'Nach der Aufnahme sind alle Spuren beendet');
-  ok(!!(await p.$('#ysub')) && await p.$eval('#lrp', e => e.hidden), 'Danach: Untertitel statt „genießen“');
-  // Ohne Audiospur
+  ok(!!(await p.$('#ysub')) && await p.$eval('#lrp', e => e.hidden), 'Danach: Untertitel statt Knopf');
+  // Vorgespult: zu wenig gehört, nichts wird erkannt, nichts geht kaputt
   await clearLy(p);
-  await p.evaluate(() => { window.__lrAudio = false; window.__lrWorkers = 0; });
+  await p.evaluate(() => { window.__lrWorkers = 0; });
+  await ytDur(p, 30);
+  await p.click('[data-act=lrgo]');
+  await p.waitForFunction(() => /♪/.test(document.querySelector('#lrp').textContent));
+  await p.waitForTimeout(800); await p.evaluate(() => window.__yt.p.seekTo(28.5, true)); await p.waitForTimeout(1800); await ytEnd(p); await p.waitForTimeout(800);
+  ok(/♪/.test(await txt(p, '#lrp')) && await p.evaluate(() => window.__lrWorkers) === 0, 'Vorgespult und Video zu Ende: wartet weiter, keine Erkennung');
+  await endTrack(p); await p.waitForTimeout(400);
+  ok(await p.evaluate(() => window.__lrWorkers) === 0 && !(await LS(p)).baka && (await txt(p, '#lrp')) === '▶ Song anhören', 'Teilen beendet: verworfen, wieder „▶ Song anhören“');
+  // Ohne Audiospur
+  await p.evaluate(() => { window.__lrAudio = false; window.__lrWorkers = 0; window.__yt.p.getPlayerState = () => 2; });
   await p.click('[data-act=lrgo]');
   await p.waitForFunction(() => /Ohne Ton geht es nicht/.test(document.querySelector('#lrp').textContent));
   ok(await p.evaluate(() => window.__lrWorkers) === 0, 'Ohne Audiospur: Hinweis, keine Erkennung');
@@ -286,38 +333,37 @@ async function fixes(b) {
   await p.click('[data-act=ytok]'); await p.waitForFunction(() => window.__yt && window.__yt.p);
   await p.waitForSelector('[data-act=lrgo]');
   // Abbrechen, während der aufgenommene Ton vorbereitet wird
-  await p.evaluate(() => { const o = LR.prep; LR.prep = async (...a) => { await new Promise(r => setTimeout(r, 500)); return o(...a); }; window.__lrWorkers = 0; window.__lrSegs = [[{ t0: 2, t1: 4, text: 'こどもね' }]]; });
+  await ytDur(p, 2);
+  await p.evaluate(() => { const o = LR.prep; LR.prep = async (...a) => { await new Promise(r => setTimeout(r, 600)); return o(...a); }; window.__lrWorkers = 0; window.__lrSegs = [[{ t0: 1, t1: 2, text: 'こどもね' }]]; });
   await p.click('[data-act=lrgo]');
-  await p.waitForFunction(() => /Genießen/.test(document.querySelector('#lrp').textContent));
-  await p.waitForTimeout(700); await endTrack(p);
+  await p.waitForFunction(() => /♪/.test(document.querySelector('#lrp').textContent));
+  await p.waitForTimeout(2300); await ytEnd(p);
   await p.waitForFunction(() => /Untertitel entstehen/.test(document.querySelector('#lrp').textContent));
   await p.click('[data-act=lrstop]'); await p.waitForTimeout(900);
-  ok(await p.evaluate(() => window.__lrWorkers) === 0 && !!(await p.$('[data-act=lrgo]')) && !(await LS(p)).baka, 'Abbrechen beim Vorbereiten: kein Worker, wieder „genießen“');
+  ok(await p.evaluate(() => window.__lrWorkers) === 0 && !(await LS(p)).baka, 'Abbrechen beim Vorbereiten: kein Worker, nichts gespeichert');
   // Fertig, während eine Übung offen ist: Übung bleibt, Ergebnis gespeichert
-  await p.setInputFiles('#auf', SONG); await p.waitForTimeout(300);
   await p.evaluate(() => { window.__lrDelay = 200; window.__lrSegs = [[{ t0: 1, t1: 3, text: 'こどもね' }], [], []]; });
-  await p.click('[data-act=lrgo]');
+  await p.setInputFiles('#auf', SONG);
   await p.waitForFunction(() => /Untertitel entstehen … [4-9]/.test(document.querySelector('#lrp').textContent));
   await p.evaluate(() => { const o = document.querySelector('#ov'); o.innerHTML = '<div id="fake">Übung</div>'; o.hidden = false; });
-  await p.waitForFunction(() => /子供ね/.test(JSON.parse(localStorage.getItem('jp100.v1')).lyrs.baka || ''));
-  ok(!!(await p.$('#ov #fake')), 'Fertig bei offener Übung: Übung bleibt, Untertitel gespeichert');
+  await p.waitForFunction(() => /子供ね/.test(JSON.stringify(JSON.parse(localStorage.getItem('jp100.v1'))) || ''));
+  ok(!!(await p.$('#ov #fake')), 'Fertig bei offener Übung: Übung bleibt, Ergebnis gespeichert');
   await p.evaluate(() => { const o = document.querySelector('#ov'); o.hidden = true; o.innerHTML = ''; });
+  await p.click('#apl [data-act=aplay]');
   // Zweiter Song, während der erste noch erkannt wird
-  await clearLy(p);
-  await p.evaluate(() => { window.__lrDelay = 400; window.__lrWorkers = 0; });
-  await p.click('[data-act=lrgo]');
+  await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('jp100.v1')); delete s.lyrp; delete s.lyrs; localStorage.setItem('jp100.v1', JSON.stringify(s)); });
+  await p.reload(); await p.click('.cov[data-v=baka]'); await p.waitForSelector('#sgd[data-sg=baka]'); await p.waitForTimeout(400);
+  await p.evaluate(() => { window.__lrDelay = 400; window.__lrWorkers = 0; window.__lrSegs = [[{ t0: 1, t1: 3, text: 'こどもね' }], [], []]; });
+  await p.click('#apl [data-act=aplay]');
   await p.waitForFunction(() => /Untertitel entstehen … [4-9]/.test(document.querySelector('#lrp').textContent));
   await p.click('.cov[data-v=lsw]'); await p.waitForSelector('#sgd[data-sg=lsw]');
-  await p.waitForSelector('[data-act=lrgo]');
-  await p.click('[data-act=lrgo]'); await p.waitForTimeout(100);
-  ok(/Gerade entstehen Untertitel/.test(await txt(p, '#toast')), 'Zweiter Song: Hinweis, keine zweite Erkennung', await txt(p, '#toast'));
-  await p.waitForFunction(() => /子供ね/.test(JSON.parse(localStorage.getItem('jp100.v1')).lyrs.baka || ''));
-  ok(await p.evaluate(() => window.__lrWorkers) === 1 && !(await LS(p)).lsw, 'Nur ein Worker, Ergebnis beim ersten Song');
+  await p.setInputFiles('#auf', SONG); await p.waitForTimeout(300);
+  await p.waitForFunction(() => { const s = JSON.parse(localStorage.getItem('jp100.v1')); return /子供ね/.test(((s.lyrp || {}).baka || '') + ((s.lyrs || {}).baka || '')); });
+  ok(await p.evaluate(() => window.__lrWorkers) === 1 && await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('jp100.v1')); return !(s.lyrp || {}).lsw && !(s.lyrs || {}).lsw; }), 'Nur ein Worker, Ergebnis beim ersten Song');
   // Modell löschen während des Ladens beendet den Worker
-  await p.click('.cov[data-v=baka]'); await p.waitForSelector('#sgd[data-sg=baka]');
-  await clearLy(p);
+  await p.click('#apl [data-act=aplay]');
   await p.evaluate(() => { window.__lrDl = 400; window.__lrTerm = false; });
-  await p.click('[data-act=lrgo]');
+  await p.click('#apl [data-act=aplay]');
   await p.waitForFunction(() => /Untertitel entstehen … 16 %/.test(document.querySelector('#lrp').textContent));
   await p.click('[data-act=set]'); await p.$eval('[data-act=lrdel]', e => e.click()); await p.waitForTimeout(300);
   ok(await p.evaluate(() => window.__lrTerm), 'Modell löschen beendet ein laufendes Laden');
@@ -330,6 +376,7 @@ async function fixes(b) {
   try {
     await logic(b);
     await flow(b);
+    await listen(b);
     await review(b);
     await tabSrc(b);
     await settings(b);

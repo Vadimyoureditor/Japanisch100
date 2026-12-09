@@ -1380,7 +1380,7 @@ function vSong(){const sg=curS(),ids=SW[SG],baka=SG==='baka',sl=ids.filter(id=>S
    <li>Zum Anstoßen gibt es <span class="jp">乾杯！</span> „Kanpai!“ (Prost!). Die Wörter dazu übst du in der Einheit „Karaoke“ im Lernpfad.</li></ul></details></div>
   <div class="sband" id="sgd" data-sg="${SG}"><div class="sh"><div class="ti2"><h1>${esc(sg.t)}</h1><p class="sgm"><span class="jp">${esc(sg.jp)}</span> · ${esc(sg.ar)}${sg.yr?' · '+sg.yr:''}</p><p>${esc(sg.info)}</p></div>
   <div class="pic">${baka?scr:`<div class="cbig">${covArt(sg)}</div>`}${playerHTML()}<div class="apx cvx"><button class="lnk" data-act="cvpick">Eigenes Cover-Bild</button>${COVU[SG]?'<button class="lnk" data-act="cvclr">Cover zurücksetzen</button>':''}<input id="cvf" type="file" accept="image/*" hidden></div></div>
-  <div class="ctl"><p><b>${sl} von ${ids.length}</b> Song-Wörtern gelernt</p>${baka?`<button class="btn song wide" data-act="song">${ns.t==='song'?esc(ns.name)+' starten':'Song-Mix üben'}</button>`:`<button class="btn song wide" data-act="sglearn">${ids.some(id=>!S.cards[id])?'Neue Song-Wörter lernen':'Song-Mix üben'}</button>`}<button class="btn ghost wide" data-act="cards" data-v="song" ${sl?'':'disabled'}>Song-Karten wiederholen</button><button class="btn ghost wide" data-act="kara">Karaoke-Modus</button><button class="btn ghost wide" data-act="readSong">Alle Song-Wörter vorlesen</button><p class="muted" style="font-size:15px">Tipp: ${esc(sg.tip)}</p></div></div></div>
+  <div class="ctl"><p><b>${sl} von ${ids.length}</b> Song-Wörtern gelernt</p>${baka?`<button class="btn song wide" data-act="song">${ns.t==='song'?esc(ns.name)+' starten':'Song-Mix üben'}</button>`:`<button class="btn song wide" data-act="sglearn">${ids.some(id=>!S.cards[id])?'Neue Song-Wörter lernen':'Song-Mix üben'}</button>`}<button class="btn ghost wide" data-act="cards" data-v="song" ${sl?'':'disabled'}>Song-Karten wiederholen</button>${kabHTML()}<button class="btn ghost wide" data-act="readSong">Alle Song-Wörter vorlesen</button><p class="muted" style="font-size:15px">Tipp: ${esc(sg.tip)}</p></div></div></div>
   ${ytSecHTML()}<div class="wrap">${lySection()}<h2>Alle Song-Wörter</h2><div class="mg">${cards}</div></div>`}
 let kRaf=0;
 // ---------- Karaoke ----------
@@ -1538,26 +1538,47 @@ async function lrPick(){let g=false;try{g=!!(navigator.gpu&&await navigator.gpu.
   return g?{id:'onnx-community/whisper-large-v3-turbo',device:'webgpu',dtype:{encoder_model:'q4',decoder_model_merged:'q4'},mb:LR_MB.big}
     :{id:'onnx-community/whisper-small',device:'wasm',dtype:'q8',mb:LR_MB.small}}
 function lrCan(){return !!auBlob||(lrCanTab()&&ytSt===2&&!!YTP&&!!ytVid(SG)&&!!S.opt.ytok)}
+const lrDecl={};
+const lrNeed=(sid=SG)=>!lyrOf(sid).trim()&&!(S.lyrp||{})[sid];
 function lrPanel(){const x=LRS&&LRS.sid===SG?LRS:null,no='<button class="lnk lrx" data-act="lrstop" aria-label="Abbrechen">×</button>';
-  if(!x)return !lyrOf().trim()&&lrCan()?'<div id="lrp" class="lrq"><button class="lnk lrgo" data-act="lrgo">♪ Erst einmal genießen</button></div>':'<div id="lrp" hidden></div>';
+  if(!x)return lrNeed()&&!auBlob&&!lrDecl[SG]&&lrCanTab()&&ytSt===2&&!!YTP&&!!ytVid(SG)&&!!S.opt.ytok?'<div id="lrp" class="lrq"><button class="lnk lrgo" data-act="lrgo">▶ Song anhören</button></div>':'<div id="lrp" hidden></div>';
   let in_='';
-  if(x.phase==='ask')in_=`<span>Dabei Untertitel erstellen? Dein Browser lädt dafür einmalig ein Sprachmodell von Hugging Face (ca. ${x.m.mb} MB).</span><button class="lnk" data-act="lrok">Ja</button><button class="lnk" data-act="lrno">Nur hören</button><a class="lnk" href="datenschutz.html#erkennen" target="_blank" rel="noopener">Datenschutz</a>`;
-  else if(x.phase==='err')in_=x.msg==='web'?`<span>Untertitel entstehen nur auf der <a href="${PAGES}" target="_blank" rel="noopener">Webseite</a>.</span>${no}`:`<span>${esc(x.msg)}</span><button class="lnk" data-act="lrgo">Nochmal</button>${no}`;
+  if(x.phase==='ask')in_=`<span>Untertitel mitschreiben? Dein Browser lädt dafür einmalig ein Sprachmodell von Hugging Face (ca. ${x.m.mb} MB).</span><button class="lnk" data-act="lrok">Ja</button><button class="lnk" data-act="lrno">Nein</button><a class="lnk" href="datenschutz.html#erkennen" target="_blank" rel="noopener">Datenschutz</a>`;
+  else if(x.phase==='err')in_=x.msg==='web'?`<span>Untertitel entstehen nur auf der <a href="${PAGES}" target="_blank" rel="noopener">Webseite</a>.</span>${no}`:`<span>${esc(x.msg)}</span>${no}`;
+  else if(x.phase==='rec')in_=`<span role="status">♪</span>${no}`;
   else{const pc=x.phase==='dl'?Math.round((x.pct||0)*.4):x.phase==='run'?Math.round(40+(x.i-1)/x.n*60):0;
-    in_=`<span role="status">${x.phase==='rec'?'♪ Genießen …':'Untertitel entstehen …'+(pc?` ${pc} %`:'')}</span>${no}`}
+    in_=`<span role="status">Untertitel entstehen …${pc?` ${pc} %`:''}</span>${no}`}
   return `<div id="lrp" class="lrq">${in_}</div>`}
 function lrUI(){const e=$('#lrp');if(e)e.outerHTML=lrPanel()}
 function lrSet(o){Object.assign(LRS,o);lrUI()}
 const lrSetX=(x,o)=>{Object.assign(x,o);if(LRS===x)lrUI()};
+// Einmal ganz angehört? Gezählt werden nur wirklich gelaufene Sekunden (Vorspulen zählt nicht), 85 % reichen.
+const heard=sid=>!!(S.heard||{})[sid]||(!!lyrOf(sid).trim()&&!(S.lyra||{})[sid]);
+const HC={};let hcLast=null;
+function hcTick(){let sid='',t=0,d=0,k='';
+  if(auURL&&!AU.paused){sid=SG;t=AU.currentTime;d=AU.duration;k=sid+':f'}
+  else if(ytS()===1&&ytOn.kind==='v'){sid=ytOn.sid;t=ytTimeM();try{d=YTP.getDuration()}catch(e){}k=sid+':v'}
+  if(!sid||!isFinite(d)||d<=0){hcLast=null;return}
+  if(hcLast&&hcLast.k===k&&t>=hcLast.t&&t-hcLast.t<=1.6){const h=HC[k]=HC[k]||new Set();for(let x=Math.floor(hcLast.t);x<=Math.floor(t);x++)h.add(x);
+    if(!heard(sid)&&h.size>=Math.floor(d*.85))hcDone(sid)}
+  hcLast={k,t}}
+setInterval(hcTick,500);
+function hcDone(sid){S.heard=S.heard||{};S.heard[sid]=1;const p=(S.lyrp||{})[sid];
+  if(p&&!lyrOf(sid).trim()){S.lyrs[sid]=p;S.lyra=S.lyra||{};S.lyra[sid]=1;if(sid===SG){LY=null;lyCur=-1}}if(S.lyrp)delete S.lyrp[sid];save();
+  toast('Karaoke freigeschaltet.');if(p&&sid===SG&&tab==='song'&&!L&&!C&&!K&&!KA)render();else kabUI()}
+const kabHTML=()=>heard(SG)?'<button class="btn ghost wide" id="kau" data-act="kara">Karaoke-Modus</button>':'<button class="btn ghost wide" id="kau" disabled>🔒 Karaoke · Song einmal anhören</button>';
+function kabUI(){const e=$('#kau');if(e)e.outerHTML=kabHTML()}
 const lrBusy=x=>!!x&&/^(dl|run|prep|rec|ask)$/.test(x.phase);
 function lrListen(src,sid=SG){if(src==='file'){if(sid!==SG||!auURL)return;try{AU.currentTime=0}catch(e){}if(AU.paused)A.aplay()}
   else{const y=$('#ytsec');if(y)y.scrollIntoView({behavior:'smooth',block:'center'});ytLoad(sid,'v',0,true)}}
-function lrGo(x){if(x.src==='file')lrListen('file',x.sid);else{const y=$('#ytsec');if(y)y.scrollIntoView({behavior:'smooth',block:'center'})}lrStart(x.src)}
+function lrGo(x){if(x.src==='tab'){const y=$('#ytsec');if(y)y.scrollIntoView({behavior:'smooth',block:'center'})}lrStart(x.src)}
+// Eigene Datei: beim ersten Abspielen eines Songs ohne Liedtext still im Hintergrund mitschreiben
+function lrAutoFile(){if(!auBlob||LRS||!lrNeed()||lrDecl[SG])return;A.lrgo()}
 // Ergebnis direkt übernehmen: Vorschläge aus den Song-Wörtern anwenden, als LRC speichern
 function lrAuto(x,lines){const ws=SW[x.sid]||[];
   const out=lines.map(l=>{let t=l.txt;for(const m of LR.match(t,ws).reverse())t=t.slice(0,m.a)+m.to+t.slice(m.b);return {t:l.t,txt:t}});
   LRS=null;if(lyrOf(x.sid).trim()){lrUI();return toast('Es gibt schon einen Liedtext, die neuen Untertitel wurden nicht übernommen.')}
-  S.lyrs[x.sid]=LR.lrc(out);S.lyra=S.lyra||{};S.lyra[x.sid]=1;if(x.sid===SG){LY=null;lyCur=-1}save();
+  if(heard(x.sid)){S.lyrs[x.sid]=LR.lrc(out);S.lyra=S.lyra||{};S.lyra[x.sid]=1;if(x.sid===SG){LY=null;lyCur=-1}}else{S.lyrp=S.lyrp||{};S.lyrp[x.sid]=LR.lrc(out)}save();
   if(tab==='song'&&!L&&!C&&!K&&!KA)render();else lrUI()}
 const lrParse=txt=>txt.split(/\r?\n/).map(r=>r.match(/^\[(\d+):(\d+(?:\.\d+)?)\](.*)$/)).filter(Boolean).map(m=>({t:+m[1]*60+ +m[2],txt:m[3]}));
 async function lrStart(src){if(!LRS)LRS={sid:SG};const x=LRS,run=++lrSeq;lrSetX(x,{src,phase:'prep',msg:''});x.m=x.m||await lrPick();if(run!==lrSeq)return;
@@ -1567,22 +1588,28 @@ async function lrStart(src){if(!LRS)LRS={sid:SG};const x=LRS,run=++lrSeq;lrSetX(
     if(run===lrSeq)lrRun(audio,0,run,x)}else lrStartTab(run)}
 // Ton im Browser: nimmt den Ton dieses Tabs auf, während das Video im Song-Tab von vorn läuft (nur Chrome und Edge am Computer)
 const lrCanTab=()=>{const ua=navigator.userAgent;return !!(navigator.mediaDevices&&navigator.mediaDevices.getDisplayMedia)&&/Chrome\//.test(ua)&&!/Mobi|Android|iPhone|iPad/.test(ua)};
+// Ton im Browser: nimmt den Ton dieses Tabs auf und legt jedes Stück an seine Stelle im Video.
+// Pausen, Vor- und Zurückspulen schaden nicht; erkannt wird erst, wenn mindestens 85 % des Songs gelaufen sind.
 async function lrStartTab(run){const x=LRS,sid=x.sid;let st;
   try{st=await navigator.mediaDevices.getDisplayMedia({video:true,audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},preferCurrentTab:true,selfBrowserSurface:'include',systemAudio:'exclude'})}
-  catch(e){if(run===lrSeq&&LRS===x){LRS=null;lrUI()}return}
+  catch(e){if(run===lrSeq&&LRS===x){LRS=null;lrDecl[sid]=1;lrUI();lrListen('tab',sid)}return}
   st.getVideoTracks().forEach(t=>t.stop());
   if(run!==lrSeq){st.getTracks().forEach(t=>t.stop());return}
   if(!st.getAudioTracks().length){st.getTracks().forEach(t=>t.stop());return lrSetX(x,{phase:'err',msg:'Ohne Ton geht es nicht. Bitte ‚Tab-Audio teilen‘ anhaken.'})}
-  const ac=new AudioContext(),sn=ac.createMediaStreamSource(st),sp=ac.createScriptProcessor(4096,1,1),mute=ac.createGain(),parts=[];let n=0,off=null;
+  const ac=new AudioContext(),sn=ac.createMediaStreamSource(st),sp=ac.createScriptProcessor(4096,1,1),mute=ac.createGain(),parts=[],cov=new Set();let dur=0;
   mute.gain.value=0;sn.connect(sp);sp.connect(mute);mute.connect(ac.destination);ac.resume().catch(()=>{});
-  sp.onaudioprocess=e=>{if(!ytPlaying())return;if(off==null)off=ytTimeM();const d=e.inputBuffer.getChannelData(0);parts.push(new Float32Array(d));n+=d.length};
-  ytLoad(sid,'v',0,true);lrSetX(x,{phase:'rec',sec:0});
-  await new Promise(res=>{x.recDone=res;st.getAudioTracks()[0].addEventListener('ended',()=>res());const iv=setInterval(()=>{if(run!==lrSeq||(off!=null&&ytS()===0)){clearInterval(iv);return res()}},500);x.recIv=iv});
+  sp.onaudioprocess=e=>{if(ytOn.sid!==sid||ytOn.kind!=='v'||ytS()!==1)return;const d=e.inputBuffer.getChannelData(0),vt=ytTimeM()-d.length/ac.sampleRate;if(vt<0)return;
+    parts.push({vt,d:new Float32Array(d)});cov.add(Math.floor(vt));try{dur=YTP.getDuration()||dur}catch(e){}};
+  const full=()=>dur>0&&cov.size>=Math.floor(dur*.85);
+  ytLoad(sid,'v',0,true);lrSetX(x,{phase:'rec'});
+  await new Promise(res=>{x.recDone=res;st.getAudioTracks()[0].addEventListener('ended',()=>res());
+    const iv=setInterval(()=>{if(run!==lrSeq||ytOn.sid!==sid||(ytS()===0&&full())){clearInterval(iv);res()}},500);x.recIv=iv});
   clearInterval(x.recIv);x.recDone=null;st.getTracks().forEach(t=>t.stop());sp.disconnect();const sr=ac.sampleRate;ac.close().catch(()=>{});
-  if(run!==lrSeq)return;ytPause();
-  if(!n)return lrSetX(x,{phase:'err',msg:'Es wurde kein Ton aufgenommen.'});
-  const buf=new AudioBuffer({length:n,numberOfChannels:1,sampleRate:sr}),ch=buf.getChannelData(0);let o=0;for(const q of parts){ch.set(q,o);o+=q.length}
-  lrSetX(x,{phase:'prep'});const a=await LR.prep(buf,true);if(run===lrSeq)lrRun(a,off||0,run,x)}
+  if(run!==lrSeq)return;
+  if(!full()){if(LRS===x){LRS=null;lrUI()}return}
+  const n=Math.ceil((dur+1)*sr),buf=new AudioBuffer({length:n,numberOfChannels:1,sampleRate:sr}),ch=buf.getChannelData(0);
+  for(const q of parts){const o=Math.round(q.vt*sr);if(o>=0&&o+q.d.length<=n)ch.set(q.d,o)}
+  lrSetX(x,{phase:'prep'});const a=await LR.prep(buf,true);if(run===lrSeq)lrRun(a,0,run,x)}
 async function lrRun(audio,offset,run,x){if(run!==lrSeq)return;const m=x.m,ws=LR.wins(audio.length,16000),w=new Worker('lyrec-worker.js',{type:'module'});x.w=w;let loaded=false;
   const ask=(msg,tr)=>new Promise((res,rej)=>{w.onmessage=e=>{const d=e.data;if(d.type==='dl'){if(run===lrSeq)lrSetX(x,{pct:d.pct})}else if(d.type==='err')rej(new Error(d.msg));else res(d)};
     w.onerror=e=>{e.preventDefault&&e.preventDefault();rej(new Error(e.message||'worker'))};w.postMessage(msg,tr||[])});
@@ -1742,7 +1769,7 @@ function apUI(){const el=$('#apl');if(el)el.outerHTML=playerHTML();lrPlace();lrU
 function lrPlace(){const y=$('#ytsec');if(!y)return;const e=y.querySelector('#lrp');if(auBlob){if(e)e.remove()}else if(!e){const m=y.querySelector('h2');if(m&&m.nextElementSibling)m.nextElementSibling.insertAdjacentHTML('afterend','<div id="lrp" hidden></div>')}}
 function apTime(){lyFollow();const r=$('#aus'),t=$('#aut');if(!r||!t)return;const d=isFinite(AU.duration)?AU.duration:0;
   if(document.activeElement!==r||!r.matches(':active')){r.max=d.toFixed(1);r.value=AU.currentTime.toFixed(1)}r.style.setProperty('--p',(d?AU.currentTime/d*100:0).toFixed(1)+'%');t.textContent=fmtT(AU.currentTime)+' / '+fmtT(d)}
-AU.addEventListener('play',apUI);AU.addEventListener('pause',apUI);AU.addEventListener('ended',apUI);AU.addEventListener('loadedmetadata',apUI);AU.addEventListener('timeupdate',apTime);
+AU.addEventListener('play',()=>{apUI();lrAutoFile()});AU.addEventListener('pause',apUI);AU.addEventListener('ended',apUI);AU.addEventListener('loadedmetadata',apUI);AU.addEventListener('timeupdate',apTime);
 AU.addEventListener('error',()=>{if(auURL)toast('Diese Datei kann dein Browser nicht abspielen. Versuche eine MP3.')});
 idbGet(fk('song')).then(v=>{if(v&&v.blob&&!auURL)setSong(v.blob,v.name||'Eigene Datei')});
 // Welche Songs schon eine eigene Datei oder ein eigenes Cover haben
@@ -1981,7 +2008,7 @@ const A={
   sglearn:()=>songLesson(SG),
   cvpick:()=>{const i=$('#cvf');if(i){i.value='';i.click()}},
   cvclr:()=>{idbSet('cov:'+SG,null);if(COVU[SG])URL.revokeObjectURL(COVU[SG]);delete COVU[SG];render()},
-  kara:()=>startKA(),
+  kara:()=>{if(!heard(SG))return toast('Hör den Song erst einmal ganz an.');startKA()},
   ythere:()=>{ytLoad(SG,'v',0,true);ytSecUI()},
   ytgo:async()=>{const sid=ytOn.sid;if(L||C||K||KA)return;readStop();if(tab!=='song'){tab='song';if(SG===sid)render()}if(SG!==sid)await selSong(sid);const x=$('#ytsec');if(x)x.scrollIntoView({block:'start'});ytPlace()},
   ytx:()=>{ytPause();ytMiniOff=true;ytPlace()},
@@ -2009,7 +2036,7 @@ const A={
   lrgo:async()=>{if(lrBusy(LRS)){if(LRS.sid!==SG)toast(`Gerade entstehen Untertitel für „${(SGI[LRS.sid]||{}).t||''}“.`);return}
     const x=LRS={sid:SG,src:auBlob?'file':'tab',phase:'prep'};lrSeq++;lrUI();
     if(!S.opt.lrok){x.m=x.m||await lrPick();if(LRS===x)lrSetX(x,{phase:'ask'});return}lrGo(x)},
-  lrno:()=>{const x=LRS;lrSeq++;LRS=null;lrUI();if(x)lrListen(x.src,x.sid)},
+  lrno:()=>{const x=LRS;lrSeq++;LRS=null;if(x){lrDecl[x.sid]=1;if(x.src==='tab')lrListen('tab',x.sid)}lrUI()},
   lyfix:()=>{const ls=lrParse(lyrOf());if(ls.length)rOpen(SG,ls,'fix')},
   lrok:()=>{S.opt.lrok=true;save();if(LRS)lrGo(LRS)},
   lrstop:()=>lrStop(),
