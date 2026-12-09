@@ -1512,14 +1512,14 @@ async function lrPrep(buf,vocal){const ac=new OfflineAudioContext(1,Math.max(1,M
   nd.connect(ac.destination);src.start();return (await ac.startRendering()).getChannelData(0)}
 window.LR={wins:lrWins,merge:lrMerge,clean:lrClean,words:lrWords,match:lrMatch,lrc:lrLrc,prep:lrPrep};
 // Ablauf im Song-Tab: Quelle wählen, einwilligen, Modell laden, Stück für Stück erkennen
-let LRS=null,lrSeq=0;const LR_MB={big:800,small:250};
+let LRS=null,lrSeq=0;const LR_MB={big:760,small:250};
 async function lrPick(){let g=false;try{g=!!(navigator.gpu&&await navigator.gpu.requestAdapter())}catch(e){}
-  return g?{id:'onnx-community/whisper-large-v3-turbo',device:'webgpu',dtype:{encoder_model:'fp16',decoder_model_merged:'q4'},mb:LR_MB.big}
+  return g?{id:'onnx-community/whisper-large-v3-turbo',device:'webgpu',dtype:{encoder_model:'q4',decoder_model_merged:'q4'},mb:LR_MB.big}
     :{id:'onnx-community/whisper-small',device:'wasm',dtype:'q8',mb:LR_MB.small}}
 function lrPanel(){const x=LRS&&LRS.sid===SG?LRS:null;if(!x)return '<div id="lrp" hidden></div>';
   const stop='<button class="btn ghost" data-act="lrstop">Abbrechen</button>';let in_='';
   if(x.phase==='pick')in_=`<div class="lrs"><button class="btn" data-act="lrsrc" data-v="file" ${auBlob?'':'disabled'}>Aus Song-Datei</button>${lrTabBtn()}</div>${auBlob?'':'<small class="muted">Eigene Song-Datei fehlt.</small>'}`;
-  else if(x.phase==='ask')in_=`<p>Für die Erkennung lädt dein Browser einmalig ein Sprachmodell von Hugging Face (USA), etwa ${x.m.mb} MB. Dabei geht deine IP-Adresse dorthin, der Ton bleibt auf deinem Gerät.</p><div class="lrs"><button class="btn" data-act="lrok">Einverstanden</button>${stop}<a class="lnk" href="datenschutz.html">Datenschutz</a></div>`;
+  else if(x.phase==='ask')in_=`<p>Für die Erkennung lädt dein Browser einmalig ein Sprachmodell von Hugging Face (USA), etwa ${x.m.mb} MB. Dabei geht deine IP-Adresse dorthin, der Ton bleibt auf deinem Gerät.</p><div class="lrs"><button class="btn" data-act="lrok">Einverstanden</button>${stop}<a class="lnk" href="datenschutz.html#erkennen">Datenschutz</a></div>`;
   else if(x.phase==='prep')in_=`<p role="status">Ton vorbereiten …</p>${stop}`;
   else if(x.phase==='dl'||x.phase==='run'){const pc=x.phase==='dl'?x.pct:Math.round((x.i-1)/x.n*100);
     in_=`<p role="status">${x.phase==='dl'?`Modell laden ${x.pct} %`:`Erkennen ${x.i} von ${x.n}`}</p><div class="lrb"><i style="width:${pc}%"></i></div>${stop}`}
@@ -1905,6 +1905,7 @@ function rD(){$('#dlg').innerHTML=`<div class="dbox" role="dialog" aria-modal="t
   ${sw('sfx','Töne','Kurzer Ton bei richtigen und falschen Antworten')}
   <div><p style="margin:8px 0"><b>Tagesziel</b></p><div class="chips">${[10,20,30,50].map(g=>`<button class="chip" data-act="goal" data-v="${g}" aria-pressed="${S.goal===g}">${g} XP</button>`).join('')}</div></div>
   ${sw('ytok','YouTube-Videos laden','Überträgt beim Abspielen Daten an YouTube (Google)')}
+  ${S.opt.lrok?'<button class="btn ghost wide" data-act="lrdel">Erkennungsmodell löschen</button>':''}
   <p class="muted" style="font-size:14px">Dein Fortschritt wird nur in diesem Browser gespeichert. <a href="datenschutz.html">Datenschutz</a> · <a href="impressum.html">Impressum</a></p>
   <button class="btn ${rs?'bad':'ghost'} wide" data-act="reset">${rs?'Wirklich alles löschen? Nochmal tippen':'Fortschritt zurücksetzen'}</button></div>`}
 function openDlg(){rs=false;rD();$('#dlg').hidden=false;const b=$('#dlg .ib');if(b)b.focus()}
@@ -1978,6 +1979,7 @@ const A={
   lrsrc:v=>{if(LRS&&LRS.sid!==SG)return;lrStart(v)},
   lrok:()=>{S.opt.lrok=true;save();if(LRS)lrStart(LRS.src)},
   lrstop:()=>{if(LRS&&LRS.phase==='rec'&&LRS.recDone)return LRS.recDone();lrStop()},lrcancel:()=>lrStop(),
+  lrdel:async()=>{try{if('caches' in window)await caches.delete('transformers-cache')}catch(e){}S.opt.lrok=false;save();rD();toast('Erkennungsmodell gelöscht.')},
   rplay:v=>rvPlay(+v),rsh:v=>{const[i,d]=rvI(v);rvShift(i,d)},rsplit:v=>rvSplit(+v),rmerge:v=>rvMerge(+v),rdel:v=>{RV.lines.splice(+v,1);rR()},
   rsug:v=>{const[i,k]=rvI(v);rvSugApply(i,k)},rsave:()=>rvSave(),rclose:()=>{if(!RV.drop){RV.drop=true;RV.ask=false;return rR()}rvClose()},
   lysave:()=>{const t=$('#lyta');S.lyrs[SG]=(t?t.value:'').slice(0,30000);LY=null;lyCur=-1;lyEdit=false;lyDel=false;save();render();toast(lyrOf().trim()?(lyLines().some(l=>lyRanges(l.txt,SW[SG]).length)?'Liedtext gespeichert.':'Gespeichert. Es wurden noch keine Song-Wörter darin gefunden.'):'Der Liedtext ist leer.')},

@@ -257,6 +257,25 @@ async function tabSrc(b) {
   await ctx.close();
 }
 
+// Einstellungen: Erkennungsmodell löschen widerruft die Einwilligung und leert den Modell-Cache
+async function settings(b) {
+  const ctx = await b.newContext(), p = await ctx.newPage(), errs = [];
+  p.on('pageerror', e => errs.push(e.message));
+  await p.addInitScript(() => { if (!sessionStorage.getItem('__i')) { localStorage.setItem('jp100.v1', JSON.stringify({ opt: { lrok: true } })); sessionStorage.setItem('__i', 1); } });
+  await p.goto(URL);
+  const hasCache = await p.evaluate(() => 'caches' in window);
+  if (hasCache) await p.evaluate(async () => { const c = await caches.open('transformers-cache'); await c.put(new Request('https://huggingface.co/x'), new Response('x')); });
+  await p.click('[data-act=set]');
+  ok(!!(await p.$('[data-act=lrdel]')), 'Einstellungen: „Erkennungsmodell löschen“ sichtbar bei Einwilligung');
+  await p.click('[data-act=lrdel]'); await p.waitForTimeout(300);
+  ok(await p.evaluate(() => JSON.parse(localStorage.getItem('jp100.v1')).opt.lrok) === false, 'Einwilligung widerrufen');
+  if (hasCache) ok(!(await p.evaluate(() => caches.has('transformers-cache'))), 'Modell-Cache geleert');
+  else console.log('INFO Cache-API hier nicht verfügbar (file://), Cache-Prüfung ausgelassen');
+  ok(!(await p.$('[data-act=lrdel]')), 'Knopf danach weg');
+  ok(!errs.length, 'keine Fehler auf der Seite (Einstellungen)', JSON.stringify(errs));
+  await ctx.close();
+}
+
 (async () => {
   const b = await chromium.launch();
   try {
@@ -264,6 +283,7 @@ async function tabSrc(b) {
     await flow(b);
     await review(b);
     await tabSrc(b);
+    await settings(b);
   } finally { await b.close(); }
   process.exit(fail);
 })();
