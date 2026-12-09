@@ -276,6 +276,65 @@ async function settings(b) {
   await ctx.close();
 }
 
+// Nachbesserungen aus der Prüfung: Abbrechen beim Vorbereiten, zweiter Song, offene Übung, Spur beendet, Löschen während des Ladens
+async function fixes(b) {
+  const ctx = await b.newContext({ viewport: { width: 1200, height: 900 } }), p = await ctx.newPage(), errs = [];
+  p.on('pageerror', e => errs.push(e.message));
+  await ctx.route(/youtube\.com\/iframe_api/, r => r.fulfill({ status: 200, contentType: 'text/javascript', body: YTMOCK }));
+  await p.addInitScript(MOCKW); await p.addInitScript(MOCKGDM);
+  await p.addInitScript(() => { if (!sessionStorage.getItem('__i')) { localStorage.setItem('jp100.v1', JSON.stringify({ opt: { lrok: true } })); sessionStorage.setItem('__i', 1); } });
+  await p.goto(URL); await p.click('.tab[data-v=song]'); await p.click('.cov[data-v=baka]'); await p.waitForSelector('#sgd[data-sg=baka]');
+  await p.click('[data-act=ytok]'); await p.waitForFunction(() => window.__yt && window.__yt.p);
+  await p.click('[data-act=lrec]');
+  await p.waitForFunction(() => { const e = document.querySelector('[data-act=lrsrc][data-v=tab]'); return e && !e.disabled; });
+  // 1. Abbrechen, während der aufgenommene Ton vorbereitet wird
+  await p.evaluate(() => { const o = LR.prep; LR.prep = async (...a) => { await new Promise(r => setTimeout(r, 500)); return o(...a); }; window.__lrWorkers = 0; window.__lrSegs = [[{ t0: 2, t1: 4, text: 'こどもね' }]]; });
+  await p.click('[data-act=lrsrc][data-v=tab]');
+  await p.waitForFunction(() => /Aufnahme/.test(document.querySelector('#lrp').textContent));
+  await p.waitForTimeout(700); await p.click('[data-act=lrstop]');
+  await p.waitForFunction(() => /Ton vorbereiten/.test(document.querySelector('#lrp').textContent));
+  await p.click('[data-act=lrstop]'); await p.waitForTimeout(900);
+  ok(await p.evaluate(() => window.__lrWorkers) === 0 && !!(await p.$('[data-act=lrsrc][data-v=file]')) && await p.$eval('#ov', e => e.hidden), 'Abbrechen beim Vorbereiten: kein Worker, wieder Quellenwahl');
+  // 6. Teilen über die Browserleiste beendet: Aufnahme endet und wird erkannt
+  await p.click('[data-act=lrsrc][data-v=tab]');
+  await p.waitForFunction(() => /Aufnahme/.test(document.querySelector('#lrp').textContent));
+  await p.waitForTimeout(700);
+  await p.evaluate(() => { const t = window.__lrStreams.at(-1).getAudioTracks()[0]; t.stop(); t.dispatchEvent(new Event('ended')); });
+  await p.waitForSelector('#ov:not([hidden]) .rvl', { timeout: 5000 }).catch(() => {});
+  ok(!(await p.$eval('#ov', e => e.hidden)), 'Teilen beendet: Aufnahme endet und wird erkannt');
+  await p.click('[data-act=rclose]'); await p.click('[data-act=rclose]');
+  // 3. Fertig, während eine Übung offen ist: Ergebnis wartet, Übung bleibt
+  await p.setInputFiles('#auf', SONG); await p.waitForTimeout(300);
+  await p.evaluate(() => { window.__lrDelay = 200; window.__lrSegs = [[{ t0: 1, t1: 3, text: 'こどもね' }], [], []]; });
+  await p.click('[data-act=lrec]'); await p.click('[data-act=lrsrc][data-v=file]');
+  await p.waitForFunction(() => /Erkennen 1 von 3/.test(document.querySelector('#lrp').textContent));
+  await p.evaluate(() => { const o = document.querySelector('#ov'); o.innerHTML = '<div id="fake">Übung</div>'; o.hidden = false; });
+  await p.waitForFunction(() => /Prüfen/.test(document.querySelector('#lrp').textContent));
+  ok(!!(await p.$('#ov #fake')), 'Fertig bei offener Übung: Übung bleibt, Ergebnis wartet');
+  await p.evaluate(() => { const o = document.querySelector('#ov'); o.hidden = true; o.innerHTML = ''; });
+  await p.click('[data-act=lrshow]'); await p.waitForSelector('#ov:not([hidden]) .rvl');
+  ok((await p.$$('#ov .rvl')).length === 1, '„Prüfen“ öffnet die Korrekturansicht');
+  await p.click('[data-act=rclose]'); await p.click('[data-act=rclose]');
+  // 2. Zweiter Song, während der erste noch erkannt wird
+  await p.evaluate(() => { window.__lrDelay = 400; window.__lrWorkers = 0; });
+  await p.click('[data-act=lrec]'); await p.click('[data-act=lrsrc][data-v=file]');
+  await p.waitForFunction(() => /Erkennen 1 von 3/.test(document.querySelector('#lrp').textContent));
+  await p.click('.cov[data-v=lsw]'); await p.waitForSelector('#sgd[data-sg=lsw]');
+  await p.click('[data-act=lrec]'); await p.waitForTimeout(100);
+  ok(/läuft noch/.test(await txt(p, '#toast')) && !(await p.$('#lrp:not([hidden])')), 'Zweiter Song: Hinweis, keine zweite Erkennung', await txt(p, '#toast'));
+  await p.click('.cov[data-v=baka]'); await p.waitForSelector('#ov:not([hidden]) .rvl');
+  await p.click('[data-act=rclose]'); await p.click('[data-act=rclose]');
+  ok(await p.evaluate(() => window.__lrWorkers) === 1, 'Nur ein Worker');
+  // 5. Modell löschen während des Ladens beendet den Worker
+  await p.evaluate(() => { window.__lrDl = 400; window.__lrTerm = false; });
+  await p.click('[data-act=lrec]'); await p.click('[data-act=lrsrc][data-v=file]');
+  await p.waitForFunction(() => /Modell laden/.test(document.querySelector('#lrp').textContent));
+  await p.click('[data-act=set]'); await p.click('[data-act=lrdel]'); await p.waitForTimeout(300);
+  ok(await p.evaluate(() => window.__lrTerm), 'Modell löschen beendet ein laufendes Laden');
+  ok(!errs.length, 'keine Fehler auf der Seite (Nachbesserungen)', JSON.stringify(errs));
+  await ctx.close();
+}
+
 (async () => {
   const b = await chromium.launch();
   try {
@@ -284,6 +343,7 @@ async function settings(b) {
     await review(b);
     await tabSrc(b);
     await settings(b);
+    await fixes(b);
   } finally { await b.close(); }
   process.exit(fail);
 })();

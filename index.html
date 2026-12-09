@@ -1523,16 +1523,21 @@ function lrPanel(){const x=LRS&&LRS.sid===SG?LRS:null;if(!x)return '<div id="lrp
   else if(x.phase==='prep')in_=`<p role="status">Ton vorbereiten …</p>${stop}`;
   else if(x.phase==='dl'||x.phase==='run'){const pc=x.phase==='dl'?x.pct:Math.round((x.i-1)/x.n*100);
     in_=`<p role="status">${x.phase==='dl'?`Modell laden ${x.pct} %`:`Erkennen ${x.i} von ${x.n}`}</p><div class="lrb"><i style="width:${pc}%"></i></div>${stop}`}
+  else if(x.phase==='done')in_=`<p role="status">${x.lines.length} Zeilen erkannt.</p><div class="lrs"><button class="btn" data-act="lrshow">Prüfen</button><button class="btn ghost" data-act="lrstop">Verwerfen</button></div>`;
   else if(x.phase==='err')in_=x.msg==='web'?`<p>Die Erkennung läuft nur auf der Webseite.</p><a class="btn song" href="${PAGES}" target="_blank" rel="noopener">Zur Webseite</a>`:`<p>${esc(x.msg)}</p><div class="lrs"><button class="btn ghost" data-act="lrsrc" data-v="${x.src}">Nochmal</button></div>`;
   else in_=lrRecHTML(x);
   return `<div id="lrp" class="lrp"><b>Liedtext erkennen</b>${in_}</div>`}
 function lrUI(){const e=$('#lrp');if(e)e.outerHTML=lrPanel()}
 function lrSet(o){Object.assign(LRS,o);lrUI()}
-async function lrStart(src){if(!LRS)LRS={sid:SG};const run=++lrSeq;lrSet({src,phase:'prep',msg:''});LRS.m=LRS.m||await lrPick();if(run!==lrSeq)return;
-  if(!S.opt.lrok)return lrSet({phase:'ask'});
+const lrSetX=(x,o)=>{Object.assign(x,o);if(LRS===x)lrUI()};
+const lrBusy=x=>!!x&&/^(dl|run|prep|rec|done)$/.test(x.phase);
+const lrOvBusy=()=>!$('#ov').hidden||!!(L||C||K||KA);
+function lrShow(){if(!LRS||LRS.phase!=='done'||LRS.sid!==SG)return;if(lrOvBusy())return toast('Erst die offene Übung beenden.');const{sid,lines,src}=LRS;LRS=null;lrUI();rOpen(sid,lines,src)}
+async function lrStart(src){if(!LRS)LRS={sid:SG};const x=LRS,run=++lrSeq;lrSetX(x,{src,phase:'prep',msg:''});x.m=x.m||await lrPick();if(run!==lrSeq)return;
+  if(!S.opt.lrok)return lrSetX(x,{phase:'ask'});
   if(src==='file'){let audio;try{const buf=await new OfflineAudioContext(1,1,16000).decodeAudioData(await auBlob.arrayBuffer());audio=await LR.prep(buf,true)}
-    catch(e){if(run===lrSeq)lrSet({phase:'err',msg:'Diese Song-Datei kann dein Browser nicht lesen.'});return}
-    if(run===lrSeq)lrRun(audio,0,run)}else lrStartTab(run)}
+    catch(e){if(run===lrSeq)lrSetX(x,{phase:'err',msg:'Diese Song-Datei kann dein Browser nicht lesen.'});return}
+    if(run===lrSeq)lrRun(audio,0,run,x)}else lrStartTab(run)}
 // Ton im Browser: nimmt den Ton dieses Tabs auf, während das Video im Song-Tab von vorn läuft (nur Chrome und Edge am Computer)
 const lrCanTab=()=>{const ua=navigator.userAgent;return !!(navigator.mediaDevices&&navigator.mediaDevices.getDisplayMedia)&&/Chrome\//.test(ua)&&!/Mobi|Android|iPhone|iPad/.test(ua)};
 const lrTabBtn=()=>{const can=lrCanTab(),yt=ytSt===2&&!!YTP&&!!ytVid(SG);
@@ -1540,34 +1545,36 @@ const lrTabBtn=()=>{const can=lrCanTab(),yt=ytSt===2&&!!YTP&&!!ytVid(SG);
 const lrRecHTML=x=>`<p role="status">Aufnahme ${fmtT(x.sec||0)}</p><small class="muted">Lied einmal ganz durchlaufen lassen, sonst nichts abspielen.</small><div class="lrs"><button class="btn" data-act="lrstop">Stopp</button><button class="btn ghost" data-act="lrcancel">Abbrechen</button></div>`;
 async function lrStartTab(run){const x=LRS,sid=x.sid;let st;
   try{st=await navigator.mediaDevices.getDisplayMedia({video:true,audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},preferCurrentTab:true,selfBrowserSurface:'include',systemAudio:'exclude'})}
-  catch(e){if(run===lrSeq)lrSet({phase:'pick'});return}
+  catch(e){if(run===lrSeq)lrSetX(x,{phase:'pick'});return}
   st.getVideoTracks().forEach(t=>t.stop());
   if(run!==lrSeq){st.getTracks().forEach(t=>t.stop());return}
-  if(!st.getAudioTracks().length){st.getTracks().forEach(t=>t.stop());return lrSet({phase:'err',msg:'Ohne Ton geht es nicht. Bitte ‚Tab-Audio teilen‘ anhaken.'})}
+  if(!st.getAudioTracks().length){st.getTracks().forEach(t=>t.stop());return lrSetX(x,{phase:'err',msg:'Ohne Ton geht es nicht. Bitte ‚Tab-Audio teilen‘ anhaken.'})}
   const ac=new AudioContext(),sn=ac.createMediaStreamSource(st),sp=ac.createScriptProcessor(4096,1,1),mute=ac.createGain(),parts=[];let n=0,off=null;
   mute.gain.value=0;sn.connect(sp);sp.connect(mute);mute.connect(ac.destination);ac.resume().catch(()=>{});
-  sp.onaudioprocess=e=>{if(off==null){if(!ytPlaying())return;off=ytTimeM()}const d=e.inputBuffer.getChannelData(0);parts.push(new Float32Array(d));n+=d.length};
-  ytLoad(sid,'v',0,true);lrSet({phase:'rec',sec:0});
-  await new Promise(res=>{x.recDone=res;const iv=setInterval(()=>{if(run!==lrSeq||(off!=null&&ytS()===0)){clearInterval(iv);return res()}
+  sp.onaudioprocess=e=>{if(!ytPlaying())return;if(off==null)off=ytTimeM();const d=e.inputBuffer.getChannelData(0);parts.push(new Float32Array(d));n+=d.length};
+  ytLoad(sid,'v',0,true);lrSetX(x,{phase:'rec',sec:0});
+  await new Promise(res=>{x.recDone=res;st.getAudioTracks()[0].addEventListener('ended',()=>res());const iv=setInterval(()=>{if(run!==lrSeq||(off!=null&&ytS()===0)){clearInterval(iv);return res()}
     if(LRS===x&&x.phase==='rec'){const p=$('#lrp p[role=status]');x.sec=n/ac.sampleRate;if(p)p.textContent='Aufnahme '+fmtT(x.sec)}},500);x.recIv=iv});
   clearInterval(x.recIv);x.recDone=null;st.getTracks().forEach(t=>t.stop());sp.disconnect();const sr=ac.sampleRate;ac.close().catch(()=>{});
   if(run!==lrSeq)return;ytPause();
-  if(!n)return lrSet({phase:'err',msg:'Es wurde kein Ton aufgenommen.'});
+  if(!n)return lrSetX(x,{phase:'err',msg:'Es wurde kein Ton aufgenommen.'});
   const buf=new AudioBuffer({length:n,numberOfChannels:1,sampleRate:sr}),ch=buf.getChannelData(0);let o=0;for(const q of parts){ch.set(q,o);o+=q.length}
-  lrSet({phase:'prep'});lrRun(await LR.prep(buf,true),off||0,run)}
-async function lrRun(audio,offset,run=lrSeq){const x=LRS,m=x.m,ws=LR.wins(audio.length,16000),w=new Worker('lyrec-worker.js',{type:'module'});x.w=w;let loaded=false;
-  const ask=(msg,tr)=>new Promise((res,rej)=>{w.onmessage=e=>{const d=e.data;if(d.type==='dl'){if(run===lrSeq)lrSet({pct:d.pct})}else if(d.type==='err')rej(new Error(d.msg));else res(d)};
+  lrSetX(x,{phase:'prep'});const a=await LR.prep(buf,true);if(run===lrSeq)lrRun(a,off||0,run,x)}
+async function lrRun(audio,offset,run,x){if(run!==lrSeq)return;const m=x.m,ws=LR.wins(audio.length,16000),w=new Worker('lyrec-worker.js',{type:'module'});x.w=w;let loaded=false;
+  const ask=(msg,tr)=>new Promise((res,rej)=>{w.onmessage=e=>{const d=e.data;if(d.type==='dl'){if(run===lrSeq)lrSetX(x,{pct:d.pct})}else if(d.type==='err')rej(new Error(d.msg));else res(d)};
     w.onerror=e=>{e.preventDefault&&e.preventDefault();rej(new Error(e.message||'worker'))};w.postMessage(msg,tr||[])});
-  try{lrSet({phase:'dl',pct:0});await ask({type:'load',model:m.id,device:m.device,dtype:m.dtype});loaded=true;const res=[];
-    for(let i=0;i<ws.length;i++){if(run!==lrSeq)return;lrSet({phase:'run',i:i+1,n:ws.length});
+  try{lrSetX(x,{phase:'dl',pct:0});await ask({type:'load',model:m.id,device:m.device,dtype:m.dtype});loaded=true;const res=[];
+    for(let i=0;i<ws.length;i++){if(run!==lrSeq)return;lrSetX(x,{phase:'run',i:i+1,n:ws.length});
       const a=audio.slice(Math.round(ws[i].s*16000),Math.round(ws[i].e*16000)),d=await ask({type:'run',i,audio:a},[a.buffer]);res.push({...ws[i],segs:d.segs||[]})}
-    w.terminate();if(run!==lrSeq)return;
+    if(run!==lrSeq)return;
     const lines=LR.clean(LR.merge(res)).map(l=>({t:+(l.t+offset).toFixed(2),txt:l.txt}));
-    if(!lines.length)return lrSet({phase:'err',msg:'Kein Gesang erkannt.'});
-    const sid=x.sid,src=x.src;LRS=null;lrUI();rOpen(sid,lines,src)}
-  catch(e){w.terminate();if(run!==lrSeq||!LRS)return;
-    lrSet({phase:'err',msg:loaded?'Die Erkennung ist fehlgeschlagen.':location.href.startsWith(PAGES)?'Das Sprachmodell ließ sich nicht laden. Prüfe die Internetverbindung.':'web'})}}
-function lrStop(){lrSeq++;if(LRS&&LRS.recDone)LRS.recDone();if(LRS&&LRS.w)LRS.w.terminate();if(LRS){LRS.w=null;lrSet({phase:'pick'})}}
+    if(!lines.length)return lrSetX(x,{phase:'err',msg:'Kein Gesang erkannt.'});
+    if(lrOvBusy()){lrSetX(x,{phase:'done',lines});return toast(`Liedtext für „${(SGI[x.sid]||{}).t||''}“ erkannt. Im Song-Tab auf „Prüfen“ tippen.`)}
+    LRS=null;lrUI();rOpen(x.sid,lines,x.src)}
+  catch(e){if(run!==lrSeq)return;
+    lrSetX(x,{phase:'err',msg:loaded?'Die Erkennung ist fehlgeschlagen.':location.href.startsWith(PAGES)?'Das Sprachmodell ließ sich nicht laden. Prüfe die Internetverbindung.':'web'})}
+  finally{w.terminate();if(x.w===w)x.w=null}}
+function lrStop(){lrSeq++;if(LRS&&LRS.recDone)LRS.recDone();if(LRS&&LRS.w)LRS.w.terminate();if(LRS){LRS.w=null;LRS.lines=null;lrSet({phase:'pick'})}}
 // Korrekturansicht: alle erkannten Zeilen untereinander, Vorschläge aus den Song-Wörtern, gespeichert wird erst mit „Speichern“
 let RV=null,rvT=0;
 const rvFmt=t=>{const d=Math.round(t*10),m=Math.floor(d/600),s=d%600;return `${m}:${String(Math.floor(s/10)).padStart(2,'0')}.${s%10}`};
@@ -1584,7 +1591,7 @@ function rR(){const b=$('#ovb'),y=b?b.scrollTop:0,n=RV.lines.length;
   <div class="lf" id="ovf"><div><div class="fb"></div><button class="btn" data-act="rsave" ${n?'':'disabled'}>${RV.ask?'Ersetzen?':'Speichern'}</button></div></div>`;
   const nb=$('#ovb');if(nb)nb.scrollTop=y}
 const rvI=v=>String(v).split(':').map(Number);
-function rvPlay(i){const l=RV.lines[i];if(!l)return;const end=RV.lines[i+1]?RV.lines[i+1].t:l.t+5;clearTimeout(rvT);
+function rvPlay(i){const l=RV.lines[i];if(!l)return;if(RV.sid!==SG)return toast(`Zum Anhören erst „${(SGI[RV.sid]||{}).t||''}“ wählen.`);const end=RV.lines[i+1]?RV.lines[i+1].t:l.t+5;clearTimeout(rvT);
   if(auURL){AU.currentTime=l.t;AU.play().catch(()=>{});rvT=setTimeout(auStop,Math.max(.4,end-l.t)*1000)}
   else if(ytSt===2&&YTP){YTP.seekTo(l.t,true);YTP.playVideo();rvT=setTimeout(ytPause,Math.max(.4,end-l.t)*1000)}
   else toast('Zum Anhören die Song-Datei oder das Video laden.')}
@@ -1975,11 +1982,13 @@ const A={
   lyl:v=>{const i=+v,l=lyLines()[i];lyCur=i;if(l&&l.t!=null&&auURL){AU.currentTime=l.t;apTime()}document.querySelectorAll('.lyl.cur').forEach(e=>e.classList.remove('cur'));document.querySelectorAll(`.lyl[data-v="${i}"]`).forEach(e=>e.classList.add('cur'))},
   lyed:()=>{lyEdit=true;lyDel=false;render();const t=$('#lyta');if(t)t.focus()},
   lycancel:()=>{lyEdit=false;lyDel=false;render()},
-  lrec:()=>{if(LRS&&LRS.sid===SG&&/^(dl|run|prep|rec)$/.test(LRS.phase))return;LRS=LRS&&LRS.sid===SG?null:{sid:SG,phase:'pick'};if(!LRS)lrSeq++;lrUI()},
+  lrec:()=>{if(LRS&&LRS.sid===SG){if(LRS.phase==='done')return lrShow();if(lrBusy(LRS))return}
+    else if(lrBusy(LRS))return toast(`${LRS.phase==='done'?'Ein erkannter Liedtext wartet noch':'Die Erkennung läuft noch'} bei „${(SGI[LRS.sid]||{}).t||''}“.`);
+    LRS=LRS&&LRS.sid===SG?null:{sid:SG,phase:'pick'};lrSeq++;lrUI()},lrshow:()=>lrShow(),
   lrsrc:v=>{if(LRS&&LRS.sid!==SG)return;lrStart(v)},
   lrok:()=>{S.opt.lrok=true;save();if(LRS)lrStart(LRS.src)},
   lrstop:()=>{if(LRS&&LRS.phase==='rec'&&LRS.recDone)return LRS.recDone();lrStop()},lrcancel:()=>lrStop(),
-  lrdel:async()=>{try{if('caches' in window)await caches.delete('transformers-cache')}catch(e){}S.opt.lrok=false;save();rD();toast('Erkennungsmodell gelöscht.')},
+  lrdel:async()=>{if(LRS)lrStop();try{if('caches' in window)await caches.delete('transformers-cache')}catch(e){}S.opt.lrok=false;save();rD();toast('Erkennungsmodell gelöscht.')},
   rplay:v=>rvPlay(+v),rsh:v=>{const[i,d]=rvI(v);rvShift(i,d)},rsplit:v=>rvSplit(+v),rmerge:v=>rvMerge(+v),rdel:v=>{RV.lines.splice(+v,1);rR()},
   rsug:v=>{const[i,k]=rvI(v);rvSugApply(i,k)},rsave:()=>rvSave(),rclose:()=>{if(!RV.drop){RV.drop=true;RV.ask=false;return rR()}rvClose()},
   lysave:()=>{const t=$('#lyta');S.lyrs[SG]=(t?t.value:'').slice(0,30000);LY=null;lyCur=-1;lyEdit=false;lyDel=false;save();render();toast(lyrOf().trim()?(lyLines().some(l=>lyRanges(l.txt,SW[SG]).length)?'Liedtext gespeichert.':'Gespeichert. Es wurden noch keine Song-Wörter darin gefunden.'):'Der Liedtext ist leer.')},
@@ -2016,7 +2025,7 @@ const A={
   ytok:()=>{S.opt.ytok=true;save();if(KA&&!auBlob){KA.load=true;rKA();kaYT();return}ytInit();ytSecUI()},
   micok:()=>{S.opt.micok=true;save();if(L){L.micAsk=false;listen()}},
   goal:v=>{S.goal=+v;save();rD();render()},
-  reset:()=>{if(!rs){rs=true;rD();return}try{localStorage.removeItem(KEY)}catch(e){}S=fresh();save();closeDlg();render();toast('Fortschritt zurückgesetzt.')}
+  reset:()=>{if(!rs){rs=true;rD();return}if(LRS)lrStop();LRS=null;try{localStorage.removeItem(KEY)}catch(e){}try{if('caches' in window)caches.delete('transformers-cache').catch(()=>{})}catch(e){}S=fresh();save();closeDlg();render();toast('Fortschritt zurückgesetzt.')}
 };
 document.addEventListener('click',e=>{if(e.target.id==='dlg'){closeDlg();return}const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=A[b.dataset.act];if(f)f(b.dataset.v,b)});
 document.addEventListener('change',e=>{
