@@ -533,6 +533,9 @@ a.lnk{display:inline-flex;align-items:center;text-decoration:none}
 .ys3{font-weight:700}
 .ysn{color:var(--mut);font-size:15px;margin-top:6px!important}
 .ysh{color:var(--mut);font-size:15px}
+.rv{display:grid;gap:14px;max-width:760px;margin:0 auto;width:100%}.rvl{display:grid;gap:8px;padding:12px 14px;border:2px solid var(--line);border-radius:14px}
+.rvt{display:flex;align-items:center;gap:8px}.rvt b{font-variant-numeric:tabular-nums;min-width:4.2em;text-align:center}.rvi{font-size:20px}.rvs{display:flex;gap:6px;flex-wrap:wrap}.rvs:empty{display:none}
+.rsg{border-color:var(--song)}.rva{display:flex;gap:16px;flex-wrap:wrap;font-size:14px}.rvh{flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rvx{min-width:6em;text-align:left}
 .lyhb{display:flex;gap:14px;flex-wrap:wrap}
 .lrp{border:2px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:10px;margin:10px 0}.lrp p{margin:0}
 .lrs{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.lrb{height:8px;background:var(--line);border-radius:9px;overflow:hidden}.lrb i{display:block;height:100%;background:var(--song);transition:width .3s}
@@ -1545,10 +1548,34 @@ async function lrRun(audio,offset,run=lrSeq){const x=LRS,m=x.m,ws=LR.wins(audio.
   catch(e){w.terminate();if(run!==lrSeq||!LRS)return;
     lrSet({phase:'err',msg:loaded?'Die Erkennung ist fehlgeschlagen.':location.href.startsWith(PAGES)?'Das Sprachmodell ließ sich nicht laden. Prüfe die Internetverbindung.':'web'})}}
 function lrStop(){lrSeq++;if(LRS&&LRS.w)LRS.w.terminate();if(LRS){LRS.w=null;lrSet({phase:'pick'})}}
-// Korrekturansicht (wird in der nächsten Runde ausgebaut)
-let RV=null;
-function rOpen(sid,lines,src){RV={sid,src,lines,ask:false,drop:false};$('#ov').hidden=false;rR()}
-function rR(){$('#ov').innerHTML=`<div class="lb"><div>${RV.lines.map(l=>`<p class="rvl">${esc(l.txt)}</p>`).join('')}</div></div>`}
+// Korrekturansicht: alle erkannten Zeilen untereinander, Vorschläge aus den Song-Wörtern, gespeichert wird erst mit „Speichern“
+let RV=null,rvT=0;
+const rvFmt=t=>{const d=Math.round(t*10),m=Math.floor(d/600),s=d%600;return `${m}:${String(Math.floor(s/10)).padStart(2,'0')}.${s%10}`};
+function rOpen(sid,lines,src){RV={sid,src,lines:lines.map(l=>({t:l.t,txt:l.txt})),ask:false,drop:false};$('#ov').hidden=false;rR()}
+function rvSug(i){const l=RV.lines[i];return LR.match(l.txt,SW[RV.sid]||[]).map((m,k)=>`<button class="chip rsg" data-act="rsug" data-v="${i}:${k}">${esc(l.txt.slice(m.a,m.b))} → <span class="jp">${esc(m.to)}</span></button>`).join('')}
+function rvRow(l,i,n){return `<div class="rvl"><div class="rvt"><button class="ib rvp" data-act="rplay" data-v="${i}" aria-label="Zeile ${i+1} anhören">${I.spk(22)}</button>
+  <button class="ofb" data-act="rsh" data-v="${i}:-1" aria-label="0,2 Sekunden früher">−</button><b>${rvFmt(l.t)}</b><button class="ofb" data-act="rsh" data-v="${i}:1" aria-label="0,2 Sekunden später">+</button></div>
+  <input class="in jp rvi" data-ri="${i}" value="${esc(l.txt)}" aria-label="Zeile ${i+1}" autocomplete="off" spellcheck="false">
+  <div class="rvs" id="rvs${i}">${rvSug(i)}</div>
+  <div class="rva"><button class="lnk" data-act="rsplit" data-v="${i}">Teilen</button>${i<n-1?`<button class="lnk" data-act="rmerge" data-v="${i}">Mit nächster verbinden</button>`:''}<button class="lnk" data-act="rdel" data-v="${i}">Löschen</button></div></div>`}
+function rR(){const b=$('#ovb'),y=b?b.scrollTop:0,n=RV.lines.length;
+  $('#ov').innerHTML=`<div class="lt"><button class="lnk rvx" data-act="rclose">${RV.drop?'Verwerfen?':'Schließen'}</button><b class="rvh">Liedtext prüfen · ${esc((SGI[RV.sid]||curS()).t)}</b><span class="muted">${n} Zeilen</span></div>
+  <div class="lb" id="ovb"><div class="rv">${RV.lines.map((l,i)=>rvRow(l,i,n)).join('')}</div></div>
+  <div class="lf" id="ovf"><div><div class="fb"></div><button class="btn" data-act="rsave" ${n?'':'disabled'}>${RV.ask?'Ersetzen?':'Speichern'}</button></div></div>`;
+  const nb=$('#ovb');if(nb)nb.scrollTop=y}
+const rvI=v=>String(v).split(':').map(Number);
+function rvPlay(i){const l=RV.lines[i];if(!l)return;const end=RV.lines[i+1]?RV.lines[i+1].t:l.t+5;clearTimeout(rvT);
+  if(auURL){AU.currentTime=l.t;AU.play().catch(()=>{});rvT=setTimeout(auStop,Math.max(.4,end-l.t)*1000)}
+  else if(ytSt===2&&YTP){YTP.seekTo(l.t,true);YTP.playVideo();rvT=setTimeout(ytPause,Math.max(.4,end-l.t)*1000)}
+  else toast('Zum Anhören die Song-Datei oder das Video laden.')}
+function rvShift(i,d){const ls=RV.lines,l=ls[i],lo=i?ls[i-1].t:0,hi=ls[i+1]?ls[i+1].t:Infinity;l.t=Math.round(Math.min(hi,Math.max(lo,l.t+d*.2))*100)/100;rR()}
+function rvSplit(i){const ls=RV.lines,l=ls[i],e=$(`[data-ri="${i}"]`),c=e?e.selectionStart:0;if(!c||c>=l.txt.length)return toast('Setz den Cursor an die Stelle, an der geteilt werden soll.');
+  const nt=ls[i+1]?ls[i+1].t:l.t+4;ls.splice(i+1,0,{t:Math.round((l.t+(nt-l.t)/2)*100)/100,txt:l.txt.slice(c).trim()});l.txt=l.txt.slice(0,c).trim();rR()}
+function rvMerge(i){const ls=RV.lines;if(!ls[i+1])return;ls[i].txt=ls[i].txt+ls[i+1].txt;ls.splice(i+1,1);rR()}
+function rvSugApply(i,k){const l=RV.lines[i],m=LR.match(l.txt,SW[RV.sid]||[])[k];if(!m)return;l.txt=l.txt.slice(0,m.a)+m.to+l.txt.slice(m.b);rR()}
+function rvSave(){if(lyrOf(RV.sid).trim()&&!RV.ask){RV.ask=true;RV.drop=false;return rR()}
+  S.lyrs[RV.sid]=LR.lrc(RV.lines.filter(l=>l.txt.trim()));LY=null;lyCur=-1;lyEdit=false;lyDel=false;save();rvClose();render();toast('Liedtext gespeichert.')}
+function rvClose(){clearTimeout(rvT);RV=null;$('#ov').hidden=true;$('#ov').innerHTML=''}
 // ---------- YouTube-Player mit eigenen Untertiteln ----------
 // Läuft nur, wenn die App als Webseite geöffnet ist. In der Artifact-Vorschau sind eingebettete Player gesperrt.
 // Der Player ist immer sichtbar, so verlangt es YouTube: im Song-Tab, im Karaoke-Modus oder klein unten rechts.
@@ -1931,6 +1958,8 @@ const A={
   lrsrc:v=>{if(LRS&&LRS.sid!==SG)return;lrStart(v)},
   lrok:()=>{S.opt.lrok=true;save();if(LRS)lrStart(LRS.src)},
   lrstop:()=>lrStop(),
+  rplay:v=>rvPlay(+v),rsh:v=>{const[i,d]=rvI(v);rvShift(i,d)},rsplit:v=>rvSplit(+v),rmerge:v=>rvMerge(+v),rdel:v=>{RV.lines.splice(+v,1);rR()},
+  rsug:v=>{const[i,k]=rvI(v);rvSugApply(i,k)},rsave:()=>rvSave(),rclose:()=>{if(!RV.drop){RV.drop=true;RV.ask=false;return rR()}rvClose()},
   lysave:()=>{const t=$('#lyta');S.lyrs[SG]=(t?t.value:'').slice(0,30000);LY=null;lyCur=-1;lyEdit=false;lyDel=false;save();render();toast(lyrOf().trim()?(lyLines().some(l=>lyRanges(l.txt,SW[SG]).length)?'Liedtext gespeichert.':'Gespeichert. Es wurden noch keine Song-Wörter darin gefunden.'):'Der Liedtext ist leer.')},
   lydel:()=>{if(!lyDel){lyDel=true;render();return}delete S.lyrs[SG];LY=null;lyCur=-1;lyDel=false;lyEdit=false;save();render();toast('Liedtext gelöscht.')},
   aplay:()=>{if(!auURL)return;pvStop();if(AU.paused){readStop();ytPause();try{speechSynthesis.cancel()}catch(e){}AU.play().catch(()=>toast('Abspielen nicht möglich. Tippe nochmal auf Abspielen.'))}else AU.pause()},
@@ -1982,7 +2011,7 @@ document.addEventListener('change',e=>{
     if(!/^audio\//.test(f.type)&&!/\.(mp3|m4a|wav|ogg|oga|aac|flac|webm)$/i.test(f.name)){toast('Das ist keine Audiodatei. Wähle zum Beispiel eine MP3.');return}
     HASF[SG]=f.name;setSong(f,f.name);idbSet(fk('song'),{blob:f,name:f.name}).then(ok=>{if(!ok)toast('Die Datei spielt jetzt, wird aber nicht dauerhaft gespeichert.')});readStop();AU.play().catch(()=>{});return}
   if(e.target.id==='vsel'){S.opt.voice=e.target.value;save();findVoice();rD();speak([['こんにちは','ja-JP',rateOf(false)]])}});
-document.addEventListener('input',e=>{
+document.addEventListener('input',e=>{if(RV&&e.target.dataset&&e.target.dataset.ri!=null){const i=+e.target.dataset.ri;if(RV.lines[i]){RV.lines[i].txt=e.target.value;const c=$('#rvs'+i);if(c)c.innerHTML=rvSug(i)}return}
   if(e.target.id==='kas'){kaSeek(+e.target.value);return}
   if(e.target.id==='aus'){AU.currentTime=+e.target.value;apTime();return}
   if(e.target.id==='ti'&&L){L.typed=e.target.value;L.spoken=false;S.opt.inp='tip';$('#ovf').outerHTML=footL()}
@@ -1990,6 +2019,7 @@ document.addEventListener('input',e=>{
 // Im Karaoke-Modus steuert die Leertaste immer Abspielen/Pause, nicht den zuletzt angetippten Knopf
 document.addEventListener('keyup',e=>{if(KA&&e.key===' '&&e.target.tagName==='BUTTON')e.preventDefault()});
 document.addEventListener('keydown',e=>{
+  if(RV&&$('#dlg').hidden){if(e.key==='Escape')A.rclose();return}
   if(ySync&&tab==='song'&&!L&&!C&&!K&&!KA&&e.key==='Enter'&&!/^(INPUT|TEXTAREA|BUTTON|SUMMARY|A|SELECT)$/.test(e.target.tagName)){e.preventDefault();A.ystamp();return}
   if(!$('#dlg').hidden){if(e.key==='Escape')closeDlg();return}
   if(KA){if(e.key==='Escape'){closeOv();return}if(e.target.tagName==='INPUT'&&e.target.type!=='range')return;if(e.target.tagName==='BUTTON'&&e.key==='Enter')return;

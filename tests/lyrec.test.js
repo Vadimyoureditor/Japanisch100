@@ -137,11 +137,67 @@ async function flow(b) {
   await ctx.close();
 }
 
+// Korrekturansicht: mit nachgebildetem Ergebnis aus erfundenen Zeilen
+async function review(b) {
+  const st = { opt: { lrok: true }, lyrs: { baka: 'alter Text' } };
+  const { ctx, p, errs } = await openSong(b, { state: st });
+  await p.setInputFiles('#auf', SONG); await p.waitForTimeout(300);
+  await p.evaluate(() => { window.__lrSegs = [[{ t0: 1, t1: 3, text: 'こどもね' }, { t0: 5, t1: 5.1, text: 'あいうえお' }, { t0: 5.1, t1: 8, text: 'そらへ' }], [], []]; });
+  await p.click('[data-act=lrec]'); await p.click('[data-act=lrsrc][data-v=file]');
+  await p.waitForSelector('#ov:not([hidden]) .rvl');
+  const rows = async () => p.$$eval('#ov [data-ri]', a => a.map(e => e.value));
+  const times = async () => p.$$eval('#ov .rvl b', a => a.map(e => e.textContent));
+  ok((await p.textContent('#rvs0')).includes('→ 子供'), 'Vorschlag „→ 子供“ unter der Zeile');
+  await p.click('[data-act=rsug][data-v="0:0"]');
+  ok((await rows())[0] === '子供ね' && !(await p.textContent('#rvs0')).includes('→'), 'Vorschlag übernommen, Chip weg', JSON.stringify(await rows()));
+  await p.click('[data-act=rsh][data-v="0:1"]');
+  ok((await times())[0] === '0:01.2', 'Zeit +0,2 s', (await times())[0]);
+  await p.click('[data-act=rsh][data-v="1:1"]');
+  ok((await times())[1] === '0:05.1', 'Zeit nicht über die nächste Zeile hinaus', (await times())[1]);
+  await p.$eval('[data-ri="1"]', e => { e.focus(); e.setSelectionRange(2, 2); });
+  await p.click('[data-act=rsplit][data-v="1"]');
+  ok(JSON.stringify(await rows()) === JSON.stringify(['子供ね', 'あい', 'うえお', 'そらへ']), 'Teilen an der Cursorposition', JSON.stringify(await rows()));
+  await p.click('[data-act=rmerge][data-v="1"]');
+  ok(JSON.stringify(await rows()) === JSON.stringify(['子供ね', 'あいうえお', 'そらへ']), 'Verbinden mit der nächsten Zeile');
+  await p.fill('[data-ri="1"]', 'あいう');
+  await p.click('[data-act=rdel][data-v="2"]');
+  ok(JSON.stringify(await rows()) === JSON.stringify(['子供ね', 'あいう']), 'Löschen; Eingaben bleiben erhalten', JSON.stringify(await rows()));
+  await p.click('[data-act=rplay][data-v="1"]'); await p.waitForTimeout(400);
+  const pl = await p.evaluate(() => ({ lab: document.querySelector('#apl [data-act=aplay]').getAttribute('aria-label'), t: document.querySelector('#aut').textContent }));
+  ok(pl.lab === 'Song pausieren' && pl.t.startsWith('0:05'), 'Stelle anhören spielt die Song-Datei ab dieser Zeile', JSON.stringify(pl));
+  await p.click('[data-act=rclose]');
+  ok(!(await p.$eval('#ov', e => e.hidden)) && (await txt(p, '[data-act=rclose]')) === 'Verwerfen?', 'Schließen fragt erst nach');
+  await p.click('[data-act=rsave]');
+  ok(await p.evaluate(() => JSON.parse(localStorage.getItem('jp100.v1')).lyrs.baka) === 'alter Text' && (await txt(p, '[data-act=rsave]')) === 'Ersetzen?', 'Vorhandener Text: erst „Ersetzen?“');
+  await p.click('[data-act=rsave]');
+  const saved = await p.evaluate(() => JSON.parse(localStorage.getItem('jp100.v1')).lyrs.baka);
+  ok(saved === '[00:01.20]子供ね\n[00:05.10]あいう', 'Gespeichert als LRC', JSON.stringify(saved));
+  ok(await p.$eval('#ov', e => e.hidden) && (await p.$$('.lyl')).length === 2, 'Ansicht zu, Liedtext im Song-Tab mit Zeiten');
+  // Zweimal Schließen verwirft
+  await p.click('[data-act=lrec]'); await p.click('[data-act=lrsrc][data-v=file]'); await p.waitForSelector('#ov:not([hidden]) .rvl');
+  await p.keyboard.press('Escape');
+  ok(!(await p.$eval('#ov', e => e.hidden)) && (await txt(p, '[data-act=rclose]')) === 'Verwerfen?', 'Escape fragt ebenfalls erst nach');
+  await p.keyboard.press('Escape');
+  ok(await p.$eval('#ov', e => e.hidden) && await p.evaluate(() => JSON.parse(localStorage.getItem('jp100.v1')).lyrs.baka) === saved, 'Zweimal Schließen verwirft ohne Speichern');
+  // Song-Wechsel während der Erkennung
+  await p.evaluate(() => { window.__lrDelay = 300; });
+  await p.click('[data-act=lrec]'); await p.click('[data-act=lrsrc][data-v=file]');
+  await p.waitForFunction(() => /Erkennen 1 von 3/.test(document.querySelector('#lrp').textContent));
+  await p.click('.cov[data-v=lsw]'); await p.waitForSelector('#sgd[data-sg=lsw]');
+  await p.waitForSelector('#ov:not([hidden]) .rvl');
+  await p.click('[data-act=rsave]'); await p.click('[data-act=rsave]').catch(() => {});
+  const ly = await p.evaluate(() => JSON.parse(localStorage.getItem('jp100.v1')).lyrs);
+  ok(/子供ね|こどもね/.test(ly.baka) && !ly.lsw, 'Song gewechselt: Ergebnis landet beim Start-Song', JSON.stringify(ly));
+  ok(!errs.length, 'keine Fehler auf der Seite (Korrektur)', JSON.stringify(errs));
+  await ctx.close();
+}
+
 (async () => {
   const b = await chromium.launch();
   try {
     await logic(b);
     await flow(b);
+    await review(b);
   } finally { await b.close(); }
   process.exit(fail);
 })();
