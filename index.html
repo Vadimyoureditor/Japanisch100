@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Japanisch 100 – Japanisch lernen mit Vokabeln, Kana und Karaoke</title>
-<meta name="description" content="Kostenlos Japanisch lernen: 110 Alltagswörter in kurzen Lektionen, Karteikarten, Hiragana und Katakana zeichnen, Lernvideos und Karaoke mit eigenen Untertiteln. Ohne Anmeldung, der Lernstand bleibt im Browser.">
+<meta name="description" content="Kostenlos Japanisch lernen: über 1000 Alltagswörter in drei Stufen und kurzen Lektionen, Karteikarten, Hiragana und Katakana zeichnen, Lernvideos und Karaoke mit eigenen Untertiteln. Ohne Anmeldung, der Lernstand bleibt im Browser.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.youtube.com https://s.ytimg.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://huggingface.co https://*.hf.co; frame-src https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="index,follow">
@@ -15,14 +15,14 @@
 <meta property="og:locale" content="de_DE">
 <meta property="og:site_name" content="Japanisch 100">
 <meta property="og:title" content="Japanisch 100 – Japanisch lernen mit Vokabeln, Kana und Karaoke">
-<meta property="og:description" content="Kostenlos Japanisch lernen: 110 Alltagswörter in kurzen Lektionen, Karteikarten, Hiragana und Katakana zeichnen, Lernvideos und Karaoke mit eigenen Untertiteln. Ohne Anmeldung, der Lernstand bleibt im Browser.">
+<meta property="og:description" content="Kostenlos Japanisch lernen: über 1000 Alltagswörter in drei Stufen und kurzen Lektionen, Karteikarten, Hiragana und Katakana zeichnen, Lernvideos und Karaoke mit eigenen Untertiteln. Ohne Anmeldung, der Lernstand bleibt im Browser.">
 <meta property="og:url" content="https://vadimyoureditor.github.io/Japanisch100/">
 <meta property="og:image" content="https://vadimyoureditor.github.io/Japanisch100/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Japanisch 100: Lernpfad mit japanischen Wörtern auf Bahnhofsschildern">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Japanisch 100","url":"https://vadimyoureditor.github.io/Japanisch100/","inLanguage":"de","applicationCategory":"EducationalApplication","operatingSystem":"Web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Kostenlos Japanisch lernen: 110 Alltagswörter in kurzen Lektionen, Karteikarten, Hiragana und Katakana zeichnen, Lernvideos und Karaoke mit eigenen Untertiteln. Ohne Anmeldung, der Lernstand bleibt im Browser.","teaches":"Japanisch für Anfänger: Alltagswörter, Hiragana, Katakana"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Japanisch 100","url":"https://vadimyoureditor.github.io/Japanisch100/","inLanguage":"de","applicationCategory":"EducationalApplication","operatingSystem":"Web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Kostenlos Japanisch lernen: über 1000 Alltagswörter in drei Stufen und kurzen Lektionen, Karteikarten, Hiragana und Katakana zeichnen, Lernvideos und Karaoke mit eigenen Untertiteln. Ohne Anmeldung, der Lernstand bleibt im Browser.","teaches":"Japanisch für Anfänger: Alltagswörter, Hiragana, Katakana"}</script>
 <meta name="claude:search" content="Lern-App für die 100 wichtigsten japanischen Alltagswörter mit Karteikarten (Leitner-System) und kurzen Lektionen im Stil von Duolingo: Multiple Choice, Hören, Tippen und Paare finden. Antworten lassen sich eintippen oder einsprechen. Karteikarten im Wisch-Modus: umdrehen, links falsch, rechts richtig. Jedes Wort hat einen Beispielsatz und Hinweise zu Unterschieden. Ein Schrift-Bereich lehrt Hiragana und Katakana mit Stufen pro Zeichen, Nachzeichnen und Zeichnen aus dem Kopf. Kurze Töne für richtig und falsch. Wörter und ganze Listen lassen sich vorlesen, auch langsam. Ein freier Vokabeltrainer fragt beliebige Einheiten ab. Die Lernstrecke ist als Bahnlinie mit Haltestellen gezeichnet, Wörter erscheinen auf Bahnhofsschildern. Zwischendurch gibt es Song-Pausen mit Vokabeln aus dem Karaoke-Meme-Song Baka Mitai aus der Yakuza-Spielreihe.">
 <link rel="preload" href="fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -520,6 +520,18 @@ a.lnk{display:inline-flex;align-items:center;text-decoration:none}
 @media(max-width:700px){.aum{left:8px;right:8px;bottom:84px;max-width:none}}
 body:has(#aum:not([hidden])) #view{scroll-padding-bottom:90px}
 body:has(#aum:not([hidden])) #view>*:last-child{margin-bottom:90px}
+/* Lange Wörter: Vorlese-Knöpfe nicht über dem Text */
+.sign:has(.slow) .sg-j{padding-inline:120px}
+@media(max-width:600px){.sign:has(.slow){padding-top:46px}.sign:has(.slow) .sg-j,.sign:has(.slow) .sg-k{padding-inline:12px}}
+/* Stufen */
+.wtier{font-size:20px;margin:22px 0 4px}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.tier{display:grid;gap:2px;text-align:left;padding:10px 12px;border:2px solid var(--line);border-bottom-width:4px;border-radius:14px;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer;min-width:0}
+.tier small{color:var(--mut);font-weight:700;font-size:12px}
+.tier b{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tier[aria-selected=true]{border-color:var(--ai);color:var(--ai)}
+.tpg{display:block;height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:6px}.tpg i{display:block;height:100%;background:var(--ok)}
+.trt{margin:0 0 10px}
 /* Video-Quiz */
 .vqb{margin-top:10px;min-height:0;padding:8px 16px;font-size:15px;justify-self:start}
 .vqtp{margin:0 0 6px;font-weight:700}
@@ -769,7 +781,997 @@ const UNITS=[
 ['もりあがる','盛り上がる','moriagaru','In Stimmung kommen','„Moriagatta ne!“ – Das war eine super Stimmung!'],
 ['はくしゅ','拍手','hakushu','Applaus','Nach jedem Lied wird geklatscht, egal wie es klang.'],
 ['つぎ','次','tsugi','Als Nächstes / der Nächste','„Tsugi, dare?“ – Wer ist als Nächstes dran?'],
-['デュエット','','dyuetto','Duett','Zu zweit singen, beliebt unter Freunden und Kollegen.']]}];
+['デュエット','','dyuetto','Duett','Zu zweit singen, beliebt unter Freunden und Kollegen.']]},
+{t:'Familie',jp:'かぞく',s:0,w:[
+['かぞく','家族','kazoku','Familie',''],
+['おかあさん','お母さん','okāsan','Mutter','Über die eigene Mutter zu anderen: „haha“.'],
+['おとうさん','お父さん','otōsan','Vater','Über den eigenen Vater zu anderen: „chichi“.'],
+['あに','兄','ani','(mein) älterer Bruder','Fremder älterer Bruder: „onīsan“.'],
+['あね','姉','ane','(meine) ältere Schwester','Fremde ältere Schwester: „onēsan“.'],
+['おとうと','弟','otōto','jüngerer Bruder',''],
+['いもうと','妹','imōto','jüngere Schwester',''],
+['こども','子供','kodomo','Kind',''],
+['おっと','夫','otto','(mein) Ehemann',''],
+['つま','妻','tsuma','(meine) Ehefrau','']]},
+{t:'Große Zahlen',jp:'おおきいかず',s:0,w:[
+['ひゃく','百','hyaku','hundert','300 = sanbyaku, 600 = roppyaku, 800 = happyaku.'],
+['せん','千','sen','tausend','3000 = sanzen, 8000 = hassen.'],
+['まん','万','man','zehntausend','Gezählt wird in Zehntausendern: 50.000 = go-man.'],
+['ゼロ','','zero','null','Auch „rei“.'],
+['はん','半','han','halb','„Sanji han“ – halb vier.'],
+['ひとつ','一つ','hitotsu','eins (Stück)','Zum Bestellen praktisch: „Hitotsu kudasai“.'],
+['ふたつ','二つ','futatsu','zwei (Stück)',''],
+['みっつ','三つ','mittsu','drei (Stück)',''],
+['ひとり','一人','hitori','eine Person / allein','„Hitori desu“ – Ich bin allein (z. B. im Restaurant).'],
+['ふたり','二人','futari','zwei Personen','']]},
+{t:'Wochentage',jp:'ようび',s:0,w:[
+['げつようび','月曜日','getsuyōbi','Montag',''],
+['かようび','火曜日','kayōbi','Dienstag',''],
+['すいようび','水曜日','suiyōbi','Mittwoch',''],
+['もくようび','木曜日','mokuyōbi','Donnerstag',''],
+['きんようび','金曜日','kin\'yōbi','Freitag',''],
+['どようび','土曜日','doyōbi','Samstag',''],
+['にちようび','日曜日','nichiyōbi','Sonntag',''],
+['しゅうまつ','週末','shūmatsu','Wochenende',''],
+['こんしゅう','今週','konshū','diese Woche',''],
+['らいしゅう','来週','raishū','nächste Woche','']]},
+{t:'Monate & Datum',jp:'ひづけ',s:0,w:[
+['いちがつ','一月','ichigatsu','Januar','Monate sind einfach Zahl + „gatsu“.'],
+['しがつ','四月','shigatsu','April','Nicht „yon-gatsu“.'],
+['しちがつ','七月','shichigatsu','Juli','Nicht „nana-gatsu“.'],
+['くがつ','九月','kugatsu','September','Nicht „kyū-gatsu“.'],
+['じゅうにがつ','十二月','jūnigatsu','Dezember',''],
+['ついたち','一日','tsuitachi','der Erste (des Monats)',''],
+['たんじょうび','誕生日','tanjōbi','Geburtstag','„O-tanjōbi omedetō!“ – Alles Gute zum Geburtstag!'],
+['ことし','今年','kotoshi','dieses Jahr',''],
+['らいねん','来年','rainen','nächstes Jahr',''],
+['きょねん','去年','kyonen','letztes Jahr','']]},
+{t:'Tageszeiten',jp:'いちにち',s:0,w:[
+['ひる','昼','hiru','Mittag / tagsüber',''],
+['ゆうがた','夕方','yūgata','früher Abend',''],
+['ごぜん','午前','gozen','vormittags (a. m.)',''],
+['ごご','午後','gogo','nachmittags (p. m.)','„Gogo niji“ – 14 Uhr.'],
+['よなか','夜中','yonaka','mitten in der Nacht',''],
+['あさごはん','朝ご飯','asagohan','Frühstück',''],
+['ひるごはん','昼ご飯','hirugohan','Mittagessen',''],
+['ばんごはん','晩ご飯','bangohan','Abendessen',''],
+['はやい','早い','hayai','früh / schnell',''],
+['おそい','遅い','osoi','spät / langsam','']]},
+{t:'Im Restaurant',jp:'レストラン',s:0,w:[
+['いらっしゃいませ','','irasshaimase','Willkommen!','Das rufen Angestellte beim Betreten. Man muss nicht antworten.'],
+['なんめいさまですか','何名様ですか','nanmei-sama desu ka','Wie viele Personen?','Antwort mit Fingern oder „futari desu“.'],
+['ちゅうもん','注文','chūmon','Bestellung',''],
+['おすすめ','','osusume','Empfehlung','„Osusume wa nan desu ka?“ – Was empfehlen Sie?'],
+['よやく','予約','yoyaku','Reservierung',''],
+['おかわり','','okawari','Nachschlag / noch eins',''],
+['はし','箸','hashi','Essstäbchen','Nicht senkrecht in den Reis stecken.'],
+['スプーン','','supūn','Löffel',''],
+['からい','辛い','karai','scharf',''],
+['べつべつ','別々','betsubetsu','getrennt (zahlen)','„Betsubetsu de onegai shimasu.“']]},
+{t:'Lebensmittel',jp:'しょくひん',s:0,w:[
+['にく','肉','niku','Fleisch',''],
+['とりにく','鶏肉','toriniku','Hähnchen',''],
+['ぶたにく','豚肉','butaniku','Schweinefleisch',''],
+['ぎゅうにく','牛肉','gyūniku','Rindfleisch',''],
+['やさい','野菜','yasai','Gemüse',''],
+['くだもの','果物','kudamono','Obst',''],
+['たまご','卵','tamago','Ei',''],
+['パン','','pan','Brot',''],
+['ぎゅうにゅう','牛乳','gyūnyū','Milch',''],
+['しお','塩','shio','Salz','']]},
+{t:'Getränke & Café',jp:'のみもの',s:0,w:[
+['コーヒー','','kōhī','Kaffee',''],
+['こうちゃ','紅茶','kōcha','schwarzer Tee',''],
+['ジュース','','jūsu','Saft / Limo',''],
+['おさけ','お酒','osake','Alkohol / Reiswein','Allgemein für alkoholische Getränke.'],
+['こおり','氷','kōri','Eis(würfel)','„Kōri nashi“ – ohne Eis.'],
+['つめたい','冷たい','tsumetai','kalt (zum Anfassen)','Für Getränke und Dinge, nicht fürs Wetter.'],
+['あたたかい','温かい','atatakai','warm',''],
+['さとう','砂糖','satō','Zucker',''],
+['テイクアウト','','teikuauto','zum Mitnehmen','Auch: „mochikaeri“.'],
+['てんないで','店内で','tennai de','hier essen / trinken','„Tennai de“ – zum Hieressen.']]},
+{t:'Farben',jp:'いろ',s:0,w:[
+['いろ','色','iro','Farbe',''],
+['あか','赤','aka','Rot','Als Adjektiv: „akai“.'],
+['あお','青','ao','Blau','Die Ampel heißt auf Japanisch auch „ao“, obwohl sie grün ist.'],
+['しろ','白','shiro','Weiß',''],
+['くろ','黒','kuro','Schwarz',''],
+['きいろ','黄色','kiiro','Gelb',''],
+['みどり','緑','midori','Grün',''],
+['ちゃいろ','茶色','chairo','Braun','Wörtlich „Teefarbe“.'],
+['ピンク','','pinku','Rosa',''],
+['むらさき','紫','murasaki','Lila','']]},
+{t:'Körper',jp:'からだ',s:0,w:[
+['からだ','体','karada','Körper',''],
+['あたま','頭','atama','Kopf',''],
+['め','目','me','Auge',''],
+['みみ','耳','mimi','Ohr',''],
+['くち','口','kuchi','Mund',''],
+['て','手','te','Hand',''],
+['あし','足','ashi','Fuß / Bein',''],
+['おなか','','onaka','Bauch','„Onaka ga suita“ – Ich habe Hunger.'],
+['は','歯','ha','Zahn',''],
+['かお','顔','kao','Gesicht','']]},
+{t:'Wetter',jp:'てんき',s:0,w:[
+['てんき','天気','tenki','Wetter','„Ii tenki desu ne“ – Schönes Wetter, oder?'],
+['はれ','晴れ','hare','sonnig',''],
+['あめ','雨','ame','Regen',''],
+['ゆき','雪','yuki','Schnee',''],
+['くもり','曇り','kumori','bewölkt',''],
+['かぜ','風','kaze','Wind','Gleich klingt „kaze“ (風邪) für Erkältung.'],
+['かさ','傘','kasa','Regenschirm',''],
+['あたたかいひ','暖かい日','atatakai hi','warmer Tag',''],
+['すずしい','涼しい','suzushii','angenehm kühl',''],
+['たいふう','台風','taifū','Taifun','']]},
+{t:'Verben: Tun',jp:'どうし１',s:0,w:[
+['たべる','食べる','taberu','essen','Höflich: „tabemasu“.'],
+['のむ','飲む','nomu','trinken','Höflich: „nomimasu“.'],
+['いく','行く','iku','gehen / fahren (hin)','Höflich: „ikimasu“.'],
+['くる','来る','kuru','kommen','Höflich: „kimasu“.'],
+['みる','見る','miru','sehen / schauen','Höflich: „mimasu“.'],
+['きく','聞く','kiku','hören / fragen','Höflich: „kikimasu“.'],
+['はなす','話す','hanasu','sprechen','Höflich: „hanashimasu“.'],
+['かう','買う','kau','kaufen','Höflich: „kaimasu“.'],
+['する','','suru','machen / tun','Höflich: „shimasu“.'],
+['ねる','寝る','neru','schlafen','Höflich: „nemasu“.']]},
+{t:'Verben: Alltag',jp:'どうし２',s:0,w:[
+['おきる','起きる','okiru','aufstehen','Höflich: „okimasu“.'],
+['かえる','帰る','kaeru','nach Hause gehen','Höflich: „kaerimasu“.'],
+['まつ','待つ','matsu','warten','„Chotto matte!“ – Warte kurz!'],
+['よむ','読む','yomu','lesen','Höflich: „yomimasu“.'],
+['かく','書く','kaku','schreiben','Höflich: „kakimasu“.'],
+['あう','会う','au','treffen','„Mata aimashō“ – Sehen wir uns wieder.'],
+['わかる','分かる','wakaru','verstehen','Höflich: „wakarimasu“.'],
+['すむ','住む','sumu','wohnen','„Doitsu ni sunde imasu“ – Ich wohne in Deutschland.'],
+['はたらく','働く','hataraku','arbeiten',''],
+['あそぶ','遊ぶ','asobu','spielen / Spaß haben','Auch: mit Freunden ausgehen.']]},
+{t:'Eigenschaften',jp:'けいようし',s:0,w:[
+['あたらしい','新しい','atarashii','neu',''],
+['ふるい','古い','furui','alt (Dinge)','Für Menschen: „toshiue“ (älter).'],
+['たのしい','楽しい','tanoshii','lustig / macht Spaß',''],
+['むずかしい','難しい','muzukashii','schwierig',''],
+['やさしい','優しい','yasashii','nett / freundlich','Gleich klingt 易しい: leicht.'],
+['かわいい','','kawaii','süß / niedlich',''],
+['かっこいい','','kakkoii','cool / gutaussehend',''],
+['ながい','長い','nagai','lang',''],
+['みじかい','短い','mijikai','kurz',''],
+['いそがしい','忙しい','isogashii','beschäftigt','']]},
+{t:'Im Hotel',jp:'ホテルで',s:0,w:[
+['チェックイン','','chekkuin','Check-in',''],
+['チェックアウト','','chekkuauto','Check-out',''],
+['へや','部屋','heya','Zimmer',''],
+['かぎ','鍵','kagi','Schlüssel',''],
+['にもつ','荷物','nimotsu','Gepäck','„Nimotsu o azukete mo ii desu ka?“ – Darf ich das Gepäck abgeben?'],
+['フロント','','furonto','Rezeption',''],
+['おふろ','お風呂','ofuro','Bad (Wanne)',''],
+['タオル','','taoru','Handtuch',''],
+['ワイファイ','','waifai','WLAN','Auch: „Wi-Fi“, gesprochen „waifai“.'],
+['パスワード','','pasuwādo','Passwort','']]},
+{t:'In der Stadt',jp:'まち',s:0,w:[
+['まち','町','machi','Stadt / Viertel',''],
+['ぎんこう','銀行','ginkō','Bank (Geld)',''],
+['コンビニ','','konbini','Supermarkt rund um die Uhr','Hier gibt es fast alles, auch Geldautomaten.'],
+['ゆうびんきょく','郵便局','yūbinkyoku','Post',''],
+['こうえん','公園','kōen','Park',''],
+['おてら','お寺','otera','Tempel',''],
+['じんじゃ','神社','jinja','Schrein',''],
+['がっこう','学校','gakkō','Schule',''],
+['かいしゃ','会社','kaisha','Firma',''],
+['レストラン','','resutoran','Restaurant','']]},
+{t:'Verkehr',jp:'こうつう',s:0,w:[
+['バス','','basu','Bus',''],
+['タクシー','','takushī','Taxi','Die hintere Tür öffnet sich von selbst.'],
+['ちかてつ','地下鉄','chikatetsu','U-Bahn',''],
+['しんかんせん','新幹線','shinkansen','Schnellzug',''],
+['ひこうき','飛行機','hikōki','Flugzeug',''],
+['くうこう','空港','kūkō','Flughafen',''],
+['じてんしゃ','自転車','jitensha','Fahrrad',''],
+['くるま','車','kuruma','Auto',''],
+['のりかえ','乗り換え','norikae','Umsteigen',''],
+['ばんせん','番線','bansen','Gleis','„Sanbansen“ – Gleis 3.']]},
+{t:'Wegbeschreibung',jp:'みち',s:0,w:[
+['みち','道','michi','Weg / Straße',''],
+['ここ','','koko','hier',''],
+['そこ','','soko','da (bei dir)',''],
+['あそこ','','asoko','dort drüben',''],
+['まえ','前','mae','vorne / vor',''],
+['うしろ','後ろ','ushiro','hinten / hinter',''],
+['となり','隣','tonari','neben',''],
+['かど','角','kado','Ecke','„Kado o migi“ – An der Ecke rechts.'],
+['しんごう','信号','shingō','Ampel',''],
+['ちず','地図','chizu','Karte (Stadtplan)','']]},
+{t:'Gefühle',jp:'きもち',s:0,w:[
+['うれしい','嬉しい','ureshii','froh / glücklich',''],
+['かなしい','悲しい','kanashii','traurig',''],
+['こわい','怖い','kowai','unheimlich / Angst',''],
+['つかれた','疲れた','tsukareta','müde / erschöpft',''],
+['おなかがすいた','お腹が空いた','onaka ga suita','Ich habe Hunger',''],
+['のどがかわいた','喉が渇いた','nodo ga kawaita','Ich habe Durst',''],
+['すき','好き','suki','mögen','„Sushi ga suki desu“ – Ich mag Sushi.'],
+['きらい','嫌い','kirai','nicht mögen','Wirkt stark. Sanfter: „amari suki ja nai“.'],
+['たのしみ','楽しみ','tanoshimi','Vorfreude','„Tanoshimi!“ – Ich freu mich drauf!'],
+['びっくり','','bikkuri','überrascht','']]},
+{t:'Small Talk',jp:'せけんばなし',s:0,w:[
+['おげんきですか','お元気ですか','o-genki desu ka','Wie geht es Ihnen?','Wird seltener gefragt als „How are you“.'],
+['げんきです','元気です','genki desu','Mir geht es gut',''],
+['しゅみ','趣味','shumi','Hobby','„Shumi wa nan desu ka?“'],
+['しごと','仕事','shigoto','Arbeit / Beruf',''],
+['どこからきましたか','どこから来ましたか','doko kara kimashita ka','Woher kommen Sie?',''],
+['ドイツ','','doitsu','Deutschland','„Doitsu kara kimashita.“'],
+['にほんはじめて','日本初めて','nihon hajimete','zum ersten Mal in Japan','„Nihon wa hajimete desu.“'],
+['なまえ','名前','namae','Name','„O-namae wa?“ – Wie heißt du?'],
+['はじめまして','初めまして','hajimemashite','Freut mich (beim Kennenlernen)',''],
+['よろしく','','yoroshiku','Auf gute Zusammenarbeit','Kurz für „yoroshiku onegai shimasu“.']]},
+{t:'Reaktionen',jp:'あいづち',s:0,w:[
+['そうですね','','sō desu ne','Stimmt / Tja …','Zum Zustimmen und zum Nachdenken.'],
+['ほんとう','本当','hontō','wirklich?','„Hontō ni?“ – Echt jetzt?'],
+['なるほど','','naruhodo','Ach so, verstehe',''],
+['すごい','','sugoi','toll / krass',''],
+['いいね','','ii ne','schön! / gefällt mir',''],
+['もちろん','','mochiron','natürlich',''],
+['たぶん','多分','tabun','vielleicht',''],
+['ちょっと','','chotto','ein bisschen','Auch als höfliches Nein: „Chotto …“ (Das ist etwas schwierig …).'],
+['えっと','','etto','äh … / mal sehen','Zum Zeitgewinnen beim Nachdenken.'],
+['まあまあ','','māmā','so lala','']]},
+{t:'Zuhause',jp:'いえ',s:0,w:[
+['いえ','家','ie','Haus / Zuhause','Auch „uchi“.'],
+['ドア','','doa','Tür',''],
+['まど','窓','mado','Fenster',''],
+['つくえ','机','tsukue','Tisch / Schreibtisch',''],
+['いす','椅子','isu','Stuhl',''],
+['ベッド','','beddo','Bett',''],
+['だいどころ','台所','daidokoro','Küche',''],
+['れいぞうこ','冷蔵庫','reizōko','Kühlschrank',''],
+['テレビ','','terebi','Fernseher',''],
+['でんき','電気','denki','Licht / Strom','„Denki o keshite“ – Mach das Licht aus.']]},
+{t:'Kleidung',jp:'ふく',s:1,w:[
+['ふく','服','fuku','Kleidung',''],
+['シャツ','','shatsu','Hemd / Shirt',''],
+['ズボン','','zubon','Hose',''],
+['くつ','靴','kutsu','Schuhe','In Wohnungen zieht man sie am Eingang aus.'],
+['くつした','靴下','kutsushita','Socken',''],
+['ぼうし','帽子','bōshi','Mütze / Hut',''],
+['コート','','kōto','Mantel',''],
+['スカート','','sukāto','Rock',''],
+['めがね','眼鏡','megane','Brille',''],
+['しちゃく','試着','shichaku','Anprobieren','„Shichaku shite mo ii desu ka?“ – Darf ich anprobieren?']]},
+{t:'Größe & Menge',jp:'サイズ',s:1,w:[
+['サイズ','','saizu','Größe',''],
+['エム','','emu','M (Größe)',''],
+['もっとおおきい','もっと大きい','motto ōkii','größer',''],
+['もっとちいさい','もっと小さい','motto chiisai','kleiner',''],
+['ぜんぶ','全部','zenbu','alles',''],
+['すこし','少し','sukoshi','ein wenig',''],
+['たくさん','','takusan','viel / viele',''],
+['ひとつずつ','一つずつ','hitotsu zutsu','je eins',''],
+['ちょうど','','chōdo','genau / passend',''],
+['たりない','足りない','tarinai','reicht nicht','']]},
+{t:'Bezahlen',jp:'しはらい',s:1,w:[
+['レジ','','reji','Kasse',''],
+['レシート','','reshīto','Kassenzettel',''],
+['おつり','お釣り','otsuri','Wechselgeld','Man legt Geld in die kleine Schale, nicht in die Hand.'],
+['わりびき','割引','waribiki','Rabatt',''],
+['ぜいこみ','税込','zeikomi','inklusive Steuer',''],
+['めんぜい','免税','menzei','steuerfrei','Für Touristen mit Reisepass.'],
+['ポイントカード','','pointo kādo','Punktekarte','Wird an fast jeder Kasse gefragt. „Nai desu“ – Habe ich nicht.'],
+['ふくろいりますか','袋要りますか','fukuro irimasu ka','Brauchen Sie eine Tüte?',''],
+['いりません','要りません','irimasen','Brauche ich nicht',''],
+['しはらう','支払う','shiharau','bezahlen','']]},
+{t:'Supermarkt',jp:'スーパー',s:1,w:[
+['スーパー','','sūpā','Supermarkt',''],
+['うりば','売り場','uriba','Abteilung',''],
+['かご','','kago','Korb',''],
+['べんとう','弁当','bentō','Lunchbox','„Atatamemasu ka?“ – Soll ich es aufwärmen?'],
+['おにぎり','','onigiri','Reisball',''],
+['あたためる','温める','atatameru','aufwärmen',''],
+['しょうみきげん','賞味期限','shōmi kigen','Mindesthaltbarkeit',''],
+['はんがく','半額','hangaku','halber Preis','Abends gibt es oft Aufkleber mit „hangaku“.'],
+['うりきれ','売り切れ','urikire','ausverkauft',''],
+['にんき','人気','ninki','beliebt','']]},
+{t:'Kochen',jp:'りょうり',s:1,w:[
+['りょうり','料理','ryōri','Kochen / Gericht',''],
+['きる','切る','kiru','schneiden',''],
+['やく','焼く','yaku','braten / grillen',''],
+['にる','煮る','niru','kochen (in Brühe)',''],
+['あらう','洗う','arau','waschen',''],
+['なべ','鍋','nabe','Topf / Eintopf',''],
+['ほうちょう','包丁','hōchō','Küchenmesser',''],
+['しょうゆ','醤油','shōyu','Sojasoße',''],
+['あじ','味','aji','Geschmack',''],
+['あまい','甘い','amai','süß','']]},
+{t:'Japanisches Essen',jp:'わしょく',s:1,w:[
+['すし','寿司','sushi','Sushi',''],
+['ラーメン','','rāmen','Ramen','Schlürfen ist ausdrücklich erlaubt.'],
+['うどん','','udon','dicke Nudeln',''],
+['そば','','soba','Buchweizennudeln',''],
+['てんぷら','天ぷら','tenpura','Tempura',''],
+['みそしる','味噌汁','misoshiru','Misosuppe',''],
+['やきとり','焼き鳥','yakitori','Hähnchenspieße',''],
+['とうふ','豆腐','tōfu','Tofu',''],
+['なっとう','納豆','nattō','fermentierte Sojabohnen','Riecht stark, Japaner fragen gern: „Nattō taberaremasu ka?“'],
+['おこのみやき','お好み焼き','okonomiyaki','japanischer Pfannkuchen','']]},
+{t:'Arbeit',jp:'しごと',s:1,w:[
+['かいぎ','会議','kaigi','Besprechung',''],
+['どうりょう','同僚','dōryō','Kollege / Kollegin',''],
+['じょうし','上司','jōshi','Vorgesetzte(r)',''],
+['ざんぎょう','残業','zangyō','Überstunden',''],
+['やすみ','休み','yasumi','Pause / Urlaub / frei',''],
+['きゅうりょう','給料','kyūryō','Gehalt',''],
+['めいし','名刺','meishi','Visitenkarte','Mit beiden Händen überreichen und annehmen.'],
+['メール','','mēru','E-Mail / Nachricht',''],
+['おつかれさまです','お疲れ様です','otsukaresama desu','Gute Arbeit / Danke für die Mühe','Gruß unter Kollegen, morgens wie abends.'],
+['しつれいします','失礼します','shitsurei shimasu','Entschuldigen Sie die Störung','Beim Betreten oder Verlassen eines Raumes.']]},
+{t:'Berufe',jp:'しょくぎょう',s:1,w:[
+['せんせい','先生','sensei','Lehrer(in) / Arzt',''],
+['いしゃ','医者','isha','Arzt / Ärztin',''],
+['がくせい','学生','gakusei','Student(in)',''],
+['かいしゃいん','会社員','kaishain','Angestellte(r)',''],
+['エンジニア','','enjinia','Ingenieur(in)',''],
+['かんごし','看護師','kangoshi','Pflegekraft',''],
+['てんいん','店員','ten\'in','Verkäufer(in)',''],
+['うんてんしゅ','運転手','untenshu','Fahrer(in)',''],
+['シェフ','','shefu','Koch / Köchin',''],
+['べんごし','弁護士','bengoshi','Anwalt / Anwältin','']]},
+{t:'Schule & Lernen',jp:'べんきょう',s:1,w:[
+['べんきょう','勉強','benkyō','Lernen',''],
+['しゅくだい','宿題','shukudai','Hausaufgaben',''],
+['しけん','試験','shiken','Prüfung',''],
+['じゅぎょう','授業','jugyō','Unterricht',''],
+['きょうかしょ','教科書','kyōkasho','Lehrbuch',''],
+['ことば','言葉','kotoba','Wort / Sprache',''],
+['いみ','意味','imi','Bedeutung','„Dō iu imi desu ka?“ – Was bedeutet das?'],
+['れんしゅう','練習','renshū','Übung',''],
+['ぶんぽう','文法','bunpō','Grammatik',''],
+['おぼえる','覚える','oboeru','sich merken','']]},
+{t:'Freizeit',jp:'よか',s:1,w:[
+['えいが','映画','eiga','Film / Kino',''],
+['おんがく','音楽','ongaku','Musik',''],
+['ゲーム','','gēmu','Spiel / Videospiel',''],
+['ほん','本','hon','Buch',''],
+['まんが','漫画','manga','Comic / Manga',''],
+['アニメ','','anime','Anime',''],
+['しゃしん','写真','shashin','Foto',''],
+['さんぽ','散歩','sanpo','Spaziergang',''],
+['りょこう','旅行','ryokō','Reise',''],
+['かいもの','買い物','kaimono','Einkaufen (Shopping)','']]},
+{t:'Sport',jp:'スポーツ',s:1,w:[
+['スポーツ','','supōtsu','Sport',''],
+['サッカー','','sakkā','Fußball',''],
+['やきゅう','野球','yakyū','Baseball','In Japan der beliebteste Sport.'],
+['すいえい','水泳','suiei','Schwimmen',''],
+['はしる','走る','hashiru','laufen / rennen',''],
+['およぐ','泳ぐ','oyogu','schwimmen',''],
+['かつ','勝つ','katsu','gewinnen',''],
+['まける','負ける','makeru','verlieren',''],
+['しあい','試合','shiai','Spiel / Wettkampf',''],
+['チーム','','chīmu','Mannschaft','']]},
+{t:'Natur',jp:'しぜん',s:1,w:[
+['やま','山','yama','Berg',''],
+['うみ','海','umi','Meer',''],
+['かわ','川','kawa','Fluss',''],
+['き','木','ki','Baum',''],
+['はな','花','hana','Blume','Gleich klingt 鼻: Nase.'],
+['そら','空','sora','Himmel',''],
+['もり','森','mori','Wald',''],
+['いし','石','ishi','Stein',''],
+['しま','島','shima','Insel',''],
+['さくら','桜','sakura','Kirschblüte','']]},
+{t:'Tiere',jp:'どうぶつ',s:1,w:[
+['どうぶつ','動物','dōbutsu','Tier',''],
+['いぬ','犬','inu','Hund',''],
+['ねこ','猫','neko','Katze',''],
+['とり','鳥','tori','Vogel',''],
+['うま','馬','uma','Pferd',''],
+['うし','牛','ushi','Kuh',''],
+['くま','熊','kuma','Bär',''],
+['さる','猿','saru','Affe',''],
+['しか','鹿','shika','Hirsch','In Nara laufen sie frei herum.'],
+['むし','虫','mushi','Insekt','']]},
+{t:'Jahreszeiten',jp:'きせつ',s:1,w:[
+['きせつ','季節','kisetsu','Jahreszeit',''],
+['はる','春','haru','Frühling',''],
+['なつ','夏','natsu','Sommer',''],
+['あき','秋','aki','Herbst',''],
+['ふゆ','冬','fuyu','Winter',''],
+['はなみ','花見','hanami','Kirschblütenfest','Picknick unter Kirschbäumen im April.'],
+['まつり','祭り','matsuri','Fest',''],
+['はなび','花火','hanabi','Feuerwerk',''],
+['もみじ','紅葉','momiji','Herbstlaub',''],
+['おしょうがつ','お正月','oshōgatsu','Neujahr','Das wichtigste Fest des Jahres.']]},
+{t:'Gesundheit',jp:'けんこう',s:1,w:[
+['ねつ','熱','netsu','Fieber',''],
+['かぜをひいた','風邪を引いた','kaze o hiita','erkältet sein','Wörtlich „eine Erkältung gezogen“.'],
+['せき','咳','seki','Husten',''],
+['ずつう','頭痛','zutsū','Kopfschmerzen',''],
+['きもちわるい','気持ち悪い','kimochi warui','mir ist übel',''],
+['けが','怪我','kega','Verletzung',''],
+['やっきょく','薬局','yakkyoku','Apotheke',''],
+['しんさつ','診察','shinsatsu','Untersuchung',''],
+['ほけんしょう','保険証','hokenshō','Versichertenkarte',''],
+['おだいじに','お大事に','o-daiji ni','Gute Besserung','']]},
+{t:'Wohnen',jp:'すまい',s:1,w:[
+['アパート','','apāto','Wohnung (Mietshaus)',''],
+['やちん','家賃','yachin','Miete',''],
+['げんかん','玄関','genkan','Eingang','Hier zieht man die Schuhe aus.'],
+['かいだん','階段','kaidan','Treppe',''],
+['エレベーター','','erebētā','Aufzug',''],
+['ごみ','','gomi','Müll','Mülltrennung ist streng, mit festen Tagen.'],
+['せんたく','洗濯','sentaku','Wäsche waschen',''],
+['そうじ','掃除','sōji','Putzen',''],
+['ひっこし','引っ越し','hikkoshi','Umzug',''],
+['となりのひと','隣の人','tonari no hito','Nachbar(in)','']]},
+{t:'Technik',jp:'でんしきき',s:1,w:[
+['スマホ','','sumaho','Smartphone',''],
+['パソコン','','pasokon','Computer',''],
+['じゅうでん','充電','jūden','Aufladen','„Jūden dekimasu ka?“ – Kann ich hier laden?'],
+['アプリ','','apuri','App',''],
+['でんち','電池','denchi','Batterie',''],
+['がめん','画面','gamen','Bildschirm',''],
+['ダウンロード','','daunrōdo','Download',''],
+['こわれた','壊れた','kowareta','kaputt',''],
+['つながらない','繋がらない','tsunagaranai','keine Verbindung',''],
+['しゃしんをとる','写真を撮る','shashin o toru','ein Foto machen','']]},
+{t:'Post & Bank',jp:'ゆうびん',s:1,w:[
+['てがみ','手紙','tegami','Brief',''],
+['きって','切手','kitte','Briefmarke',''],
+['こづつみ','小包','kozutsumi','Paket',''],
+['じゅうしょ','住所','jūsho','Adresse',''],
+['おくる','送る','okuru','schicken',''],
+['おかね','お金','okane','Geld',''],
+['エーティーエム','','ētīemu','Geldautomat','In Konbinis funktionieren meist auch ausländische Karten.'],
+['りょうがえ','両替','ryōgae','Geld wechseln',''],
+['ひきだす','引き出す','hikidasu','abheben',''],
+['つうちょう','通帳','tsūchō','Sparbuch','']]},
+{t:'Bahnhof',jp:'えきで',s:1,w:[
+['かいさつ','改札','kaisatsu','Fahrkartensperre',''],
+['ホーム','','hōmu','Bahnsteig',''],
+['じこくひょう','時刻表','jikokuhyō','Fahrplan',''],
+['していせき','指定席','shiteiseki','reservierter Platz',''],
+['じゆうせき','自由席','jiyūseki','freier Platz',''],
+['しゅうでん','終電','shūden','letzter Zug','Nach dem „shūden“ wird es teuer – Taxi oder Karaoke bis morgens.'],
+['まんいん','満員','man\'in','überfüllt',''],
+['でぐち','出口','deguchi','Ausgang',''],
+['いりぐち','入口','iriguchi','Eingang',''],
+['アイシーカード','','aishī kādo','Prepaid-Fahrkarte','Zum Beispiel Suica oder Pasmo.']]},
+{t:'Reisen',jp:'たび',s:1,w:[
+['パスポート','','pasupōto','Reisepass',''],
+['ビザ','','biza','Visum',''],
+['かんこう','観光','kankō','Sightseeing',''],
+['おみやげ','お土産','omiyage','Mitbringsel','Kollegen erwarten nach einer Reise eine Kleinigkeit.'],
+['りょかん','旅館','ryokan','traditionelles Gasthaus',''],
+['おんせん','温泉','onsen','heiße Quelle','Vor dem Bad gründlich waschen. Tattoos sind oft nicht erlaubt.'],
+['スーツケース','','sūtsukēsu','Koffer',''],
+['あんないじょ','案内所','annaijo','Information',''],
+['ガイド','','gaido','Reiseführer(in)',''],
+['きねん','記念','kinen','Andenken / Erinnerung','']]},
+{t:'Zeit & Häufigkeit',jp:'ひんど',s:1,w:[
+['いつも','','itsumo','immer',''],
+['よく','','yoku','oft',''],
+['ときどき','時々','tokidoki','manchmal',''],
+['あまり','','amari','nicht so (mit Verneinung)','„Amari tabemasen“ – Ich esse das kaum.'],
+['ぜんぜん','全然','zenzen','überhaupt nicht',''],
+['まだ','','mada','noch / noch nicht',''],
+['もう','','mō','schon',''],
+['すぐ','','sugu','sofort / gleich',''],
+['さいきん','最近','saikin','in letzter Zeit',''],
+['はじめて','初めて','hajimete','zum ersten Mal','']]},
+{t:'Wünsche & Pläne',jp:'よてい',s:1,w:[
+['よてい','予定','yotei','Plan / Termin',''],
+['したい','','shitai','möchte (machen)','„Tabetai“ – Ich möchte essen.'],
+['ほしい','欲しい','hoshii','haben wollen',''],
+['つもり','','tsumori','vorhaben','„Iku tsumori desu“ – Ich habe vor hinzugehen.'],
+['やくそく','約束','yakusoku','Verabredung / Versprechen',''],
+['ゆめ','夢','yume','Traum',''],
+['けいかく','計画','keikaku','Plan',''],
+['じゅんび','準備','junbi','Vorbereitung',''],
+['あいている','空いている','aite iru','frei / Zeit haben','„Ashita aite iru?“ – Hast du morgen Zeit?'],
+['だめになった','駄目になった','dame ni natta','ist geplatzt','']]},
+{t:'Einladung',jp:'さそい',s:1,w:[
+['いっしょに','一緒に','issho ni','zusammen',''],
+['いきませんか','行きませんか','ikimasen ka','Wollen wir hingehen?','Höfliche Einladung mit „-masen ka“.'],
+['いきましょう','行きましょう','ikimashō','Gehen wir!','„-mashō“ heißt „lass(t) uns …“.'],
+['いいですね','','ii desu ne','Gute Idee!',''],
+['ざんねん','残念','zannen','schade',''],
+['またこんど','また今度','mata kondo','ein andermal',''],
+['なんじに','何時に','nanji ni','um wie viel Uhr',''],
+['どこで','','doko de','wo (treffen)',''],
+['まちあわせ','待ち合わせ','machiawase','Treffpunkt / Verabredung',''],
+['おくれる','遅れる','okureru','sich verspäten','„Sukoshi okuremasu“ – Ich komme etwas später.']]},
+{t:'Telefon & Nachrichten',jp:'れんらく',s:1,w:[
+['もしもし','','moshi moshi','Hallo? (am Telefon)',''],
+['れんらく','連絡','renraku','Kontakt / Bescheid','„Renraku shimasu“ – Ich melde mich.'],
+['でんわばんごう','電話番号','denwa bangō','Telefonnummer',''],
+['かけなおす','掛け直す','kakenaosu','zurückrufen',''],
+['るすでん','留守電','rusuden','Anrufbeantworter',''],
+['へんじ','返事','henji','Antwort',''],
+['スタンプ','','sutanpu','Sticker (im Chat)',''],
+['きどく','既読','kidoku','gelesen (Chat)',''],
+['ちょっとまってください','ちょっと待ってください','chotto matte kudasai','Einen Moment, bitte',''],
+['きこえません','聞こえません','kikoemasen','Ich höre nichts','']]},
+{t:'Mehr Verben',jp:'どうし３',s:1,w:[
+['あける','開ける','akeru','öffnen',''],
+['しめる','閉める','shimeru','schließen',''],
+['つける','','tsukeru','einschalten',''],
+['けす','消す','kesu','ausschalten / löschen',''],
+['すわる','座る','suwaru','sich setzen',''],
+['たつ','立つ','tatsu','aufstehen / stehen',''],
+['とる','取る','toru','nehmen',''],
+['わすれる','忘れる','wasureru','vergessen',''],
+['さがす','探す','sagasu','suchen',''],
+['みつける','見つける','mitsukeru','finden','']]},
+{t:'Bewegung',jp:'いどうのどうし',s:1,w:[
+['のる','乗る','noru','einsteigen / fahren mit',''],
+['おりる','降りる','oriru','aussteigen',''],
+['あるく','歩く','aruku','zu Fuß gehen',''],
+['わたる','渡る','wataru','überqueren',''],
+['まがる','曲がる','magaru','abbiegen',''],
+['とまる','止まる','tomaru','anhalten',''],
+['はいる','入る','hairu','hineingehen',''],
+['でる','出る','deru','hinausgehen',''],
+['つく','着く','tsuku','ankommen',''],
+['いそぐ','急ぐ','isogu','sich beeilen','']]},
+{t:'Geben & Nehmen',jp:'やりもらい',s:1,w:[
+['あげる','','ageru','geben (ich → andere)',''],
+['もらう','','morau','bekommen',''],
+['くれる','','kureru','geben (andere → mir)',''],
+['かす','貸す','kasu','leihen (verleihen)',''],
+['かりる','借りる','kariru','leihen (ausleihen)',''],
+['かえす','返す','kaesu','zurückgeben',''],
+['プレゼント','','purezento','Geschenk',''],
+['てつだう','手伝う','tetsudau','helfen',''],
+['おしえる','教える','oshieru','beibringen / sagen',''],
+['みせる','見せる','miseru','zeigen','„Misete kudasai“ – Zeigen Sie bitte.']]},
+{t:'Mehr Eigenschaften',jp:'けいようし２',s:1,w:[
+['おもしろい','面白い','omoshiroi','interessant / witzig',''],
+['つまらない','','tsumaranai','langweilig',''],
+['きれい','綺麗','kirei','schön / sauber',''],
+['きたない','汚い','kitanai','schmutzig',''],
+['しずか','静か','shizuka','ruhig / leise',''],
+['うるさい','','urusai','laut / nervig',''],
+['べんり','便利','benri','praktisch',''],
+['ふべん','不便','fuben','unpraktisch',''],
+['ゆうめい','有名','yūmei','berühmt',''],
+['げんき','元気','genki','munter / gesund','']]},
+{t:'Gegenteile',jp:'はんたいご',s:1,w:[
+['おもい','重い','omoi','schwer',''],
+['かるい','軽い','karui','leicht',''],
+['ひろい','広い','hiroi','weit / geräumig',''],
+['せまい','狭い','semai','eng',''],
+['おおい','多い','ōi','viele',''],
+['すくない','少ない','sukunai','wenige',''],
+['あかるい','明るい','akarui','hell',''],
+['くらい','暗い','kurai','dunkel',''],
+['わかい','若い','wakai','jung',''],
+['かんたん','簡単','kantan','einfach','']]},
+{t:'Fragewörter 2',jp:'しつもん２',s:1,w:[
+['どう','','dō','wie',''],
+['どんな','','donna','was für ein',''],
+['どのくらい','','dono kurai','wie lange / wie viel',''],
+['いくつ','','ikutsu','wie viele / wie alt',''],
+['なんにん','何人','nannin','wie viele Personen',''],
+['なんかい','何回','nankai','wie oft',''],
+['どちら','','dochira','welche(r) von beiden / wo (höflich)',''],
+['なんで','何で','nande','warum (locker)',''],
+['どうやって','','dō yatte','auf welche Weise',''],
+['なにいろ','何色','nani iro','welche Farbe','']]},
+{t:'Orte im Gebäude',jp:'たてもの',s:1,w:[
+['かい','階','kai','Stockwerk','„Nikai“ – 2. Stock (= 1. OG).'],
+['ちか','地下','chika','Untergeschoss',''],
+['おくじょう','屋上','okujō','Dach (-terrasse)',''],
+['うけつけ','受付','uketsuke','Empfang',''],
+['ろうか','廊下','rōka','Flur',''],
+['まどぐち','窓口','madoguchi','Schalter',''],
+['ひじょうぐち','非常口','hijōguchi','Notausgang',''],
+['きつえんじょ','喫煙所','kitsuenjo','Raucherbereich',''],
+['おてあらい','お手洗い','o-tearai','Toilette (höflich)',''],
+['なか','中','naka','innen / in','']]},
+{t:'Höflich bitten',jp:'おねがい',s:1,w:[
+['まってください','待ってください','matte kudasai','Bitte warten Sie','„-te kudasai“ heißt „bitte … (tun)“.'],
+['いいですか','','ii desu ka','Darf ich? / Ist das okay?','„Tabete mo ii desu ka?“ – Darf ich essen?'],
+['いけません','','ikemasen','Das darf man nicht',''],
+['きんし','禁止','kinshi','verboten','„Satsuei kinshi“ – Fotografieren verboten.'],
+['だいじょうぶですか','大丈夫ですか','daijōbu desu ka','Ist alles in Ordnung?',''],
+['おさきにどうぞ','お先にどうぞ','o-saki ni dōzo','Bitte, nach Ihnen',''],
+['おまたせしました','お待たせしました','o-matase shimashita','Danke fürs Warten',''],
+['きをつけて','気を付けて','ki o tsukete','Pass auf dich auf',''],
+['えんりょ','遠慮','enryo','Zurückhaltung','„Go-enryo kudasai“ – Bitte unterlassen Sie das.'],
+['かまいません','構いません','kamaimasen','Das macht nichts','']]},
+{t:'Gefühle 2',jp:'きもち２',s:1,w:[
+['さびしい','寂しい','sabishii','einsam',''],
+['はずかしい','恥ずかしい','hazukashii','peinlich / schüchtern',''],
+['しんぱい','心配','shinpai','Sorge',''],
+['あんしん','安心','anshin','beruhigt',''],
+['おこる','怒る','okoru','wütend werden',''],
+['なく','泣く','naku','weinen',''],
+['わらう','笑う','warau','lachen',''],
+['きんちょう','緊張','kinchō','nervös',''],
+['うらやましい','羨ましい','urayamashii','neidisch (positiv)','„Urayamashii!“ – Beneidenswert!'],
+['なつかしい','懐かしい','natsukashii','nostalgisch','Wenn etwas schöne Erinnerungen weckt.']]},
+{t:'Meinung sagen',jp:'いけん',s:2,w:[
+['おもう','思う','omou','denken / meinen','„Ii to omoimasu“ – Ich finde es gut.'],
+['いけん','意見','iken','Meinung',''],
+['さんせい','賛成','sansei','dafür / einverstanden',''],
+['はんたい','反対','hantai','dagegen',''],
+['たしかに','確かに','tashika ni','das stimmt',''],
+['でも','','demo','aber',''],
+['だから','','dakara','deshalb',''],
+['ほんとうは','本当は','hontō wa','eigentlich',''],
+['わたしとしては','私としては','watashi to shite wa','was mich betrifft',''],
+['どうおもう','どう思う','dō omou','Was meinst du?','']]},
+{t:'Erzählen',jp:'はなす',s:2,w:[
+['それから','','sorekara','und dann',''],
+['さいしょに','最初に','saisho ni','zuerst',''],
+['さいごに','最後に','saigo ni','zuletzt',''],
+['そのとき','その時','sono toki','in dem Moment',''],
+['じつは','実は','jitsu wa','ehrlich gesagt / tatsächlich','Leitet oft eine Überraschung ein.'],
+['たとえば','例えば','tatoeba','zum Beispiel',''],
+['とくに','特に','toku ni','besonders',''],
+['けっきょく','結局','kekkyoku','am Ende',''],
+['ところで','','tokorode','übrigens',''],
+['ようするに','要するに','yō suru ni','kurz gesagt','']]},
+{t:'Bindewörter',jp:'せつぞく',s:2,w:[
+['そして','','soshite','und (Satzanfang)',''],
+['しかし','','shikashi','jedoch',''],
+['それとも','','soretomo','oder (in Fragen)',''],
+['だけど','','dakedo','aber (locker)',''],
+['なので','','nanode','daher',''],
+['それに','','soreni','außerdem',''],
+['もし','','moshi','falls',''],
+['あと','','ato','und noch / danach',''],
+['または','','mata wa','oder',''],
+['つまり','','tsumari','das heißt','']]},
+{t:'Vergleichen',jp:'くらべる',s:2,w:[
+['より','','yori','als (Vergleich)','„Kore yori ōkii“ – größer als das.'],
+['いちばん','一番','ichiban','am meisten / Nummer eins',''],
+['おなじ','同じ','onaji','gleich',''],
+['ちがう','違う','chigau','anders / falsch',''],
+['にている','似ている','nite iru','ähnlich',''],
+['ほう','方','hō','(die) Seite / eher','„Kocchi no hō ga ii“ – Das hier ist besser.'],
+['もっと','','motto','mehr',''],
+['ずっと','','zutto','viel (mehr) / die ganze Zeit',''],
+['ぜんぜんちがう','全然違う','zenzen chigau','völlig anders',''],
+['くらべる','比べる','kuraberu','vergleichen','']]},
+{t:'Ausreden & Absagen',jp:'ことわる',s:2,w:[
+['ことわる','断る','kotowaru','ablehnen',''],
+['ちょっとようじが','ちょっと用事が','chotto yōji ga','Ich habe da noch was …','Typische höfliche Absage – den Rest lässt man weg.'],
+['ようじ','用事','yōji','Erledigung',''],
+['つごう','都合','tsugō','Zeit / Umstände','„Tsugō ga warui“ – Es passt mir nicht.'],
+['むり','無理','muri','unmöglich / zu viel',''],
+['きびしい','厳しい','kibishii','schwierig / streng',''],
+['かんがえておきます','考えておきます','kangaete okimasu','Ich denke darüber nach','Oft ein höfliches Nein.'],
+['えんりょします','遠慮します','enryo shimasu','Ich verzichte lieber',''],
+['また','','mata','wieder / nochmal',''],
+['もうしわけない','申し訳ない','mōshiwake nai','es tut mir sehr leid','Höflicher als „gomen nasai“.']]},
+{t:'Entschuldigen & Danken',jp:'おれいとおわび',s:2,w:[
+['おれい','お礼','orei','Dank',''],
+['おわび','お詫び','owabi','Entschuldigung (förmlich)',''],
+['ほんとうにありがとう','本当にありがとう','hontō ni arigatō','Vielen herzlichen Dank',''],
+['おかげさまで','お陰様で','okagesama de','dank Ihnen / gut, danke','Antwort auf „O-genki desu ka?“'],
+['たすかります','助かります','tasukarimasu','Das hilft mir sehr',''],
+['きにしないで','気にしないで','ki ni shinaide','Mach dir nichts draus',''],
+['どういたしまして','','dō itashimashite','Gern geschehen',''],
+['とんでもない','','tonde mo nai','Aber nicht doch!','Bescheidene Antwort auf Lob oder Dank.'],
+['ゆるす','許す','yurusu','verzeihen',''],
+['こちらこそ','','kochira koso','ganz meinerseits','']]},
+{t:'Komplimente',jp:'ほめる',s:2,w:[
+['ほめる','褒める','homeru','loben',''],
+['にあう','似合う','niau','steht dir','„Niatte iru ne!“ – Steht dir gut!'],
+['やさしいね','優しいね','yasashii ne','Du bist lieb',''],
+['さすが','','sasuga','wie erwartet (gut)!',''],
+['えらい','偉い','erai','toll gemacht',''],
+['おしゃれ','','oshare','schick',''],
+['すてき','素敵','suteki','wunderbar',''],
+['てんさい','天才','tensai','Genie',''],
+['うまい','','umai','lecker / gut (locker)',''],
+['かんどう','感動','kandō','gerührt / beeindruckt','']]},
+{t:'Beziehungen',jp:'かんけい',s:2,w:[
+['かれし','彼氏','kareshi','fester Freund',''],
+['かのじょ','彼女','kanojo','feste Freundin / sie',''],
+['けっこん','結婚','kekkon','Heirat',''],
+['デート','','dēto','Date',''],
+['こくはく','告白','kokuhaku','Liebesgeständnis',''],
+['わかれる','別れる','wakareru','sich trennen',''],
+['なかがいい','仲が良い','naka ga ii','sich gut verstehen',''],
+['しりあい','知り合い','shiriai','Bekannte(r)',''],
+['しんゆう','親友','shin\'yū','beste(r) Freund(in)',''],
+['あいする','愛する','aisuru','lieben','Wird im Alltag selten ausgesprochen.']]},
+{t:'Persönlichkeit',jp:'せいかく',s:2,w:[
+['せいかく','性格','seikaku','Charakter',''],
+['あかるいひと','明るい人','akarui hito','fröhlicher Mensch',''],
+['まじめ','真面目','majime','ernsthaft / fleißig',''],
+['しんせつ','親切','shinsetsu','hilfsbereit',''],
+['おとなしい','','otonashii','still / ruhig',''],
+['わがまま','','wagamama','egoistisch',''],
+['やさしいひと','優しい人','yasashii hito','netter Mensch',''],
+['おもしろいひと','面白い人','omoshiroi hito','witziger Mensch',''],
+['がんこ','頑固','ganko','stur',''],
+['ひとみしり','人見知り','hitomishiri','schüchtern bei Fremden','']]},
+{t:'Aussehen',jp:'みため',s:2,w:[
+['せがたかい','背が高い','se ga takai','groß (Person)',''],
+['せがひくい','背が低い','se ga hikui','klein (Person)',''],
+['かみ','髪','kami','Haare',''],
+['ながいかみ','長い髪','nagai kami','lange Haare',''],
+['ふとっている','太っている','futotte iru','dick sein',''],
+['やせている','痩せている','yasete iru','dünn sein',''],
+['かわった','変わった','kawatta','hat sich verändert',''],
+['にあわない','似合わない','niawanai','steht nicht',''],
+['イケメン','','ikemen','gutaussehender Mann',''],
+['びじん','美人','bijin','schöne Frau','']]},
+{t:'Beim Arzt',jp:'びょういんで',s:2,w:[
+['どうしましたか','','dō shimashita ka','Was fehlt Ihnen?',''],
+['ここがいたい','ここが痛い','koko ga itai','Hier tut es weh',''],
+['いつから','','itsu kara','seit wann',''],
+['しょほうせん','処方箋','shohōsen','Rezept',''],
+['ちゅうしゃ','注射','chūsha','Spritze',''],
+['にゅういん','入院','nyūin','Krankenhausaufenthalt',''],
+['けんさ','検査','kensa','Untersuchung / Test',''],
+['よやくする','予約する','yoyaku suru','einen Termin machen',''],
+['はきけ','吐き気','hakike','Übelkeit',''],
+['めまい','','memai','Schwindel','']]},
+{t:'Notfälle 2',jp:'きんきゅう２',s:2,w:[
+['かじ','火事','kaji','Feuer / Brand',''],
+['じしん','地震','jishin','Erdbeben',''],
+['にげる','逃げる','nigeru','fliehen',''],
+['ひなん','避難','hinan','Evakuierung',''],
+['おとした','落とした','otoshita','habe verloren / fallen lassen',''],
+['ぬすまれた','盗まれた','nusumareta','wurde gestohlen',''],
+['こうばん','交番','kōban','Polizeihäuschen','An fast jeder Ecke, auch zum Nach-dem-Weg-Fragen.'],
+['たいしかん','大使館','taishikan','Botschaft',''],
+['じこ','事故','jiko','Unfall',''],
+['きゅうきゅう','救急','kyūkyū','Notfall (Rettung)','Notruf: 119 (Rettung/Feuer), 110 (Polizei).']]},
+{t:'Behörden',jp:'てつづき',s:2,w:[
+['てつづき','手続き','tetsuzuki','Formalität / Antrag',''],
+['しょるい','書類','shorui','Unterlagen',''],
+['サイン','','sain','Unterschrift',''],
+['はんこ','判子','hanko','Namensstempel',''],
+['みぶんしょうめいしょ','身分証明書','mibun shōmeisho','Ausweis',''],
+['かきかた','書き方','kakikata','wie man es ausfüllt',''],
+['きにゅう','記入','kinyū','ausfüllen',''],
+['ばんごうふだ','番号札','bangōfuda','Wartenummer',''],
+['しやくしょ','市役所','shiyakusho','Rathaus',''],
+['ひつよう','必要','hitsuyō','nötig','']]},
+{t:'Wetter & Klima 2',jp:'きこう',s:2,w:[
+['きおん','気温','kion','Temperatur',''],
+['ど','度','do','Grad',''],
+['むしあつい','蒸し暑い','mushiatsui','schwül',''],
+['つゆ','梅雨','tsuyu','Regenzeit','Etwa Juni bis Mitte Juli.'],
+['かみなり','雷','kaminari','Donner / Gewitter',''],
+['きり','霧','kiri','Nebel',''],
+['てんきよほう','天気予報','tenki yohō','Wettervorhersage',''],
+['かさをもっていく','傘を持って行く','kasa o motte iku','Schirm mitnehmen',''],
+['ひやけ','日焼け','hiyake','Sonnenbrand / Bräune',''],
+['ねっちゅうしょう','熱中症','necchūshō','Hitzschlag','Im Sommer gibt es täglich Warnungen.']]},
+{t:'Gefühle ausdrücken',jp:'かんじょう',s:2,w:[
+['さいこう','最高','saikō','super / das Beste',''],
+['さいあく','最悪','saiaku','furchtbar / das Schlimmste',''],
+['やばい','','yabai','krass (gut oder schlecht)','Sehr locker, je nach Ton positiv oder negativ.'],
+['むかつく','','mukatsuku','nervt mich','Sehr locker.'],
+['しかたない','仕方ない','shikata nai','da kann man nichts machen',''],
+['よかった','良かった','yokatta','zum Glück / schön',''],
+['ほっとした','','hotto shita','erleichtert',''],
+['がっかり','','gakkari','enttäuscht',''],
+['どきどき','','dokidoki','Herzklopfen',''],
+['わくわく','','wakuwaku','aufgeregt (vorfreudig)','']]},
+{t:'Lautmalerei',jp:'オノマトペ',s:2,w:[
+['ぺらぺら','','perapera','fließend (sprechen)','„Nihongo perapera!“'],
+['ぐっすり','','gussuri','tief (schlafen)',''],
+['ぴったり','','pittari','genau passend',''],
+['ゆっくりと','','yukkuri to','in aller Ruhe',''],
+['にこにこ','','nikoniko','lächelnd',''],
+['いらいら','','iraira','gereizt',''],
+['ばらばら','','barabara','verstreut / einzeln',''],
+['ぺこぺこ','','pekopeko','sehr hungrig','„Onaka pekopeko!“'],
+['ふわふわ','','fuwafuwa','flauschig',''],
+['きらきら','','kirakira','glitzernd','']]},
+{t:'Stadtleben',jp:'とかい',s:2,w:[
+['こんでいる','混んでいる','konde iru','voll / überfüllt',''],
+['すいている','空いている','suite iru','leer (wenig los)',''],
+['ぎょうれつ','行列','gyōretsu','Warteschlange','Lange Schlangen gelten als Zeichen für gutes Essen.'],
+['ならぶ','並ぶ','narabu','anstehen',''],
+['しょうてんがい','商店街','shōtengai','Einkaufsstraße',''],
+['えきまえ','駅前','ekimae','vor dem Bahnhof',''],
+['ちゅうしゃじょう','駐車場','chūshajō','Parkplatz',''],
+['ひとごみ','人混み','hitogomi','Menschenmenge',''],
+['よみせ','夜店','yomise','Nachtstand',''],
+['にぎやか','賑やか','nigiyaka','belebt','']]},
+{t:'Essen gehen 2',jp:'がいしょく',s:2,w:[
+['いざかや','居酒屋','izakaya','japanische Kneipe',''],
+['のみほうだい','飲み放題','nomihōdai','Getränke-Flatrate',''],
+['たべほうだい','食べ放題','tabehōdai','All-you-can-eat',''],
+['おとおし','お通し','otōshi','kleine Vorspeise (Pflicht)','Wird im Izakaya automatisch gebracht und berechnet.'],
+['ていしょく','定食','teishoku','Tagesmenü',''],
+['おおもり','大盛り','ōmori','große Portion',''],
+['ラストオーダー','','rasuto ōdā','letzte Bestellung',''],
+['わりかん','割り勘','warikan','Rechnung teilen',''],
+['おごる','奢る','ogoru','einladen (bezahlen)','„Kyō wa ogoru yo!“ – Heute zahl ich!'],
+['かんじょう','勘定','kanjō','Rechnung','„O-kanjō onegai shimasu.“']]},
+{t:'Geschmack',jp:'あじ',s:2,w:[
+['しょっぱい','','shoppai','salzig',''],
+['すっぱい','酸っぱい','suppai','sauer',''],
+['にがい','苦い','nigai','bitter',''],
+['あぶらっこい','油っこい','aburakkoi','fettig',''],
+['あっさり','','assari','leicht / mild',''],
+['こってり','','kotteri','reichhaltig / schwer',''],
+['やわらかい','柔らかい','yawarakai','weich / zart',''],
+['かたい','硬い','katai','hart',''],
+['しんせん','新鮮','shinsen','frisch',''],
+['においがする','匂いがする','nioi ga suru','es riecht','']]},
+{t:'Freunde treffen',jp:'あそびにいく',s:2,w:[
+['ひさしぶり','久しぶり','hisashiburi','Lange nicht gesehen!',''],
+['げんきだった','元気だった','genki datta','Wie ging es dir?',''],
+['なにしてた','何してた','nani shiteta','Was hast du so gemacht?',''],
+['じゃあね','','jā ne','Tschüss',''],
+['またね','','mata ne','Bis bald',''],
+['おつかれ','お疲れ','otsukare','Gute Arbeit (locker)','Auch als lockeres „Hey“ nach der Arbeit.'],
+['ひま','暇','hima','frei / Langeweile',''],
+['ごちそうする','ご馳走する','gochisō suru','zum Essen einladen',''],
+['とまりにいく','泊まりに行く','tomari ni iku','bei jemandem übernachten',''],
+['のみかい','飲み会','nomikai','Trinkabend','']]},
+{t:'Arbeit 2',jp:'しごと２',s:2,w:[
+['しゅっちょう','出張','shutchō','Geschäftsreise',''],
+['しめきり','締め切り','shimekiri','Deadline',''],
+['ほうこく','報告','hōkoku','Bericht',''],
+['そうだん','相談','sōdan','Beratung / Rücksprache','„Sōdan ga arimasu“ – Ich müsste etwas besprechen.'],
+['しりょう','資料','shiryō','Unterlagen / Material',''],
+['きかく','企画','kikaku','Projekt / Konzept',''],
+['めんせつ','面接','mensetsu','Vorstellungsgespräch',''],
+['やめる','辞める','yameru','kündigen / aufhören',''],
+['てんしょく','転職','tenshoku','Jobwechsel',''],
+['リモートワーク','','rimōto wāku','Homeoffice','']]},
+{t:'Geld',jp:'おかね',s:2,w:[
+['ちょきん','貯金','chokin','Ersparnisse',''],
+['せつやく','節約','setsuyaku','sparen (Kosten)',''],
+['ねだん','値段','nedan','Preis',''],
+['むりょう','無料','muryō','kostenlos',''],
+['ゆうりょう','有料','yūryō','kostenpflichtig',''],
+['ぜいきん','税金','zeikin','Steuern',''],
+['はらう','払う','harau','zahlen',''],
+['かせぐ','稼ぐ','kasegu','verdienen',''],
+['もったいない','','mottainai','zu schade (zum Verschwenden)',''],
+['やすうり','安売り','yasuuri','Ausverkauf','']]},
+{t:'Medien & Internet',jp:'メディア',s:2,w:[
+['ニュース','','nyūsu','Nachrichten',''],
+['ばんぐみ','番組','bangumi','Sendung',''],
+['どうが','動画','dōga','Video',''],
+['はいしん','配信','haishin','Stream',''],
+['けんさく','検索','kensaku','Suche',''],
+['とうこう','投稿','tōkō','Post (Beitrag)',''],
+['フォロー','','forō','folgen',''],
+['いいねボタン','','ii ne botan','Like-Knopf',''],
+['コメント','','komento','Kommentar',''],
+['えんじょう','炎上','enjō','Shitstorm','Wörtlich „in Flammen aufgehen“.']]},
+{t:'Kultur',jp:'ぶんか',s:2,w:[
+['ぶんか','文化','bunka','Kultur',''],
+['でんとう','伝統','dentō','Tradition',''],
+['きもの','着物','kimono','Kimono',''],
+['ゆかた','浴衣','yukata','Sommerkimono',''],
+['さどう','茶道','sadō','Teezeremonie',''],
+['かぶき','歌舞伎','kabuki','Kabuki-Theater',''],
+['おまもり','お守り','omamori','Glücksbringer',''],
+['おみくじ','','omikuji','Orakelzettel','Schlechte Zettel bindet man am Schrein fest.'],
+['さいせん','賽銭','saisen','Opfergeld',''],
+['れきし','歴史','rekishi','Geschichte','']]},
+{t:'Musik & Karaoke 2',jp:'おんがく２',s:2,w:[
+['メロディー','','merodī','Melodie',''],
+['がっき','楽器','gakki','Instrument',''],
+['かしゅ','歌手','kashu','Sänger(in)',''],
+['バンド','','bando','Band',''],
+['ファン','','fan','Fan',''],
+['にんきのきょく','人気の曲','ninki no kyoku','beliebter Song',''],
+['おんち','音痴','onchi','kann nicht singen','Selbstironisch: „Watashi, onchi desu.“'],
+['こえ','声','koe','Stimme',''],
+['ドラム','','doramu','Schlagzeug',''],
+['ライブ','','raibu','Konzert','']]},
+{t:'Gefallen & Bitten',jp:'たのみごと',s:2,w:[
+['たのむ','頼む','tanomu','bitten / bestellen',''],
+['おねがいがある','お願いがある','onegai ga aru','ich hätte eine Bitte',''],
+['とってもらえますか','撮ってもらえますか','totte moraemasu ka','Könnten Sie (ein Foto) machen?','„-te moraemasu ka“ – könnten Sie … für mich?'],
+['できる','出来る','dekiru','können / möglich sein',''],
+['できない','出来ない','dekinai','nicht können',''],
+['てつだって','手伝って','tetsudatte','hilf mir',''],
+['かしてくれる','貸してくれる','kashite kureru','leihst du mir …?',''],
+['おしえてください','教えてください','oshiete kudasai','Bitte sagen Sie es mir',''],
+['よかったら','良かったら','yokattara','wenn du magst',''],
+['えんりょなく','遠慮なく','enryo naku','ohne Scheu / gern','']]},
+{t:'Hören & Verstehen',jp:'ききとり',s:2,w:[
+['もういちどおねがいします','もう一度お願いします','mō ichido onegai shimasu','Bitte noch einmal',''],
+['ゆっくりおねがいします','ゆっくりお願いします','yukkuri onegai shimasu','Bitte langsamer',''],
+['どういういみ','どういう意味','dō iu imi','Was bedeutet das?',''],
+['にほんごでなんですか','日本語で何ですか','nihongo de nan desu ka','Wie heißt das auf Japanisch?',''],
+['かいてください','書いてください','kaite kudasai','Bitte aufschreiben',''],
+['えいごでいいですか','英語でいいですか','eigo de ii desu ka','Geht auch Englisch?',''],
+['なんていった','何て言った','nante itta','Was hast du gesagt?',''],
+['ききとれない','聞き取れない','kikitorenai','kann es nicht verstehen (akustisch)',''],
+['すこしわかる','少し分かる','sukoshi wakaru','verstehe ein bisschen',''],
+['べんきょうちゅう','勉強中','benkyōchū','bin noch am Lernen','„Nihongo, benkyōchū desu.“']]},
+{t:'Zeitausdrücke 2',jp:'じかん２',s:2,w:[
+['あさって','明後日','asatte','übermorgen',''],
+['おととい','一昨日','ototoi','vorgestern',''],
+['まいしゅう','毎週','maishū','jede Woche',''],
+['まいつき','毎月','maitsuki','jeden Monat',''],
+['まいとし','毎年','maitoshi','jedes Jahr',''],
+['このあいだ','この間','kono aida','neulich',''],
+['これから','','korekara','ab jetzt',''],
+['いまから','今から','ima kara','jetzt gleich',''],
+['あいだ','間','aida','während / zwischen',''],
+['まえに','前に','mae ni','vorher / vor (Zeit)','']]},
+{t:'Hobbys 2',jp:'しゅみ２',s:2,w:[
+['つり','釣り','tsuri','Angeln',''],
+['キャンプ','','kyanpu','Camping',''],
+['とざん','登山','tozan','Bergsteigen',''],
+['ダンス','','dansu','Tanzen',''],
+['え','絵','e','Bild / Malen',''],
+['ギター','','gitā','Gitarre',''],
+['ピアノ','','piano','Klavier',''],
+['どくしょ','読書','dokusho','Lesen',''],
+['コスプレ','','kosupure','Cosplay',''],
+['カフェめぐり','カフェ巡り','kafe meguri','Café-Hopping','']]},
+{t:'Haushalt',jp:'かじ',s:2,w:[
+['いえのしごと','家の仕事','ie no shigoto','Hausarbeit','Kurz auch „kaji“ (家事).'],
+['あらいもの','洗い物','araimono','Abwasch',''],
+['ほす','干す','hosu','aufhängen (Wäsche)',''],
+['たたむ','畳む','tatamu','zusammenlegen',''],
+['かたづける','片付ける','katazukeru','aufräumen',''],
+['すてる','捨てる','suteru','wegwerfen',''],
+['ごみのひ','ゴミの日','gomi no hi','Müllabfuhrtag',''],
+['もえるごみ','燃えるゴミ','moeru gomi','brennbarer Müll',''],
+['しげんごみ','資源ゴミ','shigen gomi','Wertstoffe',''],
+['そうじき','掃除機','sōjiki','Staubsauger','']]},
+{t:'Höflichkeitssprache',jp:'けいご',s:2,w:[
+['いらっしゃる','','irassharu','kommen / sein (respektvoll)',''],
+['めしあがる','召し上がる','meshiagaru','essen (respektvoll)','„Dōzo meshiagatte kudasai.“'],
+['おっしゃる','','ossharu','sagen (respektvoll)',''],
+['ございます','','gozaimasu','es gibt / ist (sehr höflich)',''],
+['まいります','参ります','mairimasu','gehen / kommen (bescheiden)',''],
+['もうします','申します','mōshimasu','heißen (bescheiden)','„Tanaka to mōshimasu.“'],
+['いたします','致します','itashimasu','tun (bescheiden)',''],
+['しょうしょう','少々','shōshō','ein wenig (höflich)','„Shōshō o-machi kudasai.“'],
+['かしこまりました','','kashikomarimashita','Sehr wohl','Hört man ständig von Angestellten.'],
+['おそれいります','恐れ入ります','osoreirimasu','Verzeihung / vielen Dank (sehr höflich)','']]},
+{t:'Lockere Sprache',jp:'くだけたことば',s:2,w:[
+['うん','','un','ja (locker)',''],
+['ううん','','uun','nein (locker)',''],
+['まじ','','maji','echt?',''],
+['めっちゃ','','meccha','total / mega',''],
+['ちょう','超','chō','super-',''],
+['だよね','','da yo ne','genau, oder?',''],
+['じゃん','','jan','… oder etwa nicht?','„Ii jan!“ – Ist doch gut!'],
+['っていうか','','tte iu ka','ich meine …',''],
+['とりあえず','','toriaezu','erstmal','„Toriaezu bīru!“ – Erstmal ein Bier!'],
+['なんか','','nanka','irgendwie / so','']]},
+{t:'Wünsche & Glückwünsche',jp:'おいわい',s:2,w:[
+['おめでとう','','omedetō','Glückwunsch!',''],
+['あけましておめでとう','明けましておめでとう','akemashite omedetō','Frohes neues Jahr',''],
+['がんばって','頑張って','ganbatte','Viel Erfolg! / Gib alles!',''],
+['がんばります','頑張ります','ganbarimasu','Ich gebe mein Bestes',''],
+['おいわい','お祝い','oiwai','Feier / Geschenk',''],
+['ごうかく','合格','gōkaku','bestanden',''],
+['そつぎょう','卒業','sotsugyō','Abschluss',''],
+['おだいじにしてください','お大事にしてください','o-daiji ni shite kudasai','Gute Besserung (höflich)',''],
+['おつかれさまでした','お疲れ様でした','otsukaresama deshita','Danke für die Arbeit','Zum Feierabend.'],
+['いってらっしゃい','行ってらっしゃい','itterasshai','Bis später! (zum Gehenden)','Antwort auf „Ittekimasu“.']]},
+{t:'Daheim-Grüße',jp:'あいさつ２',s:2,w:[
+['いってきます','行ってきます','ittekimasu','Ich gehe jetzt (komme wieder)',''],
+['ただいま','','tadaima','Bin wieder da!',''],
+['おかえり','お帰り','okaeri','Willkommen zurück',''],
+['おやすみ','お休み','oyasumi','Gute Nacht',''],
+['おさきに','お先に','o-saki ni','Ich gehe schon mal','Zum Feierabend: „O-saki ni shitsurei shimasu.“'],
+['おじゃまします','お邪魔します','ojama shimasu','Darf ich reinkommen?','Beim Betreten einer fremden Wohnung.'],
+['おじゃましました','お邪魔しました','ojama shimashita','Danke für die Gastfreundschaft','Beim Gehen.'],
+['ようこそ','','yōkoso','Willkommen',''],
+['ごゆっくり','','go-yukkuri','Lassen Sie sich Zeit',''],
+['おせわになりました','お世話になりました','o-sewa ni narimashita','Danke für alles','']]},
+{t:'Abschied & Zukunft',jp:'これから',s:2,w:[
+['さよならパーティー','','sayonara pātī','Abschiedsfeier',''],
+['わすれない','忘れない','wasurenai','ich vergesse dich nicht',''],
+['またあいたい','また会いたい','mata aitai','ich will dich wiedersehen',''],
+['げんきでね','元気でね','genki de ne','Mach’s gut',''],
+['てがみかくね','手紙書くね','tegami kaku ne','Ich schreibe dir',''],
+['しょうらい','将来','shōrai','Zukunft',''],
+['もくひょう','目標','mokuhyō','Ziel',''],
+['つづける','続ける','tsuzukeru','weitermachen',''],
+['いつか','','itsuka','irgendwann',''],
+['かならず','必ず','kanarazu','auf jeden Fall','']]}];
 const SONG=[
 ['だめだね','駄目だね','dame da ne','Hoffnungslos, oder?','Die berühmte Meme-Zeile. „da ne“ sucht Zustimmung, wie „oder?“.'],
 ['だめよ','駄目よ','dame yo','Nein, geht nicht!','„yo“ macht eine Aussage nachdrücklich.'],
@@ -928,6 +1930,8 @@ SONGS.forEach((sg,si)=>{SW[sg.id]=[];sg.w.forEach((r,i)=>{const id=si?sg.id+i:'s
 const SGI=Object.fromEntries(SONGS.map(x=>[x.id,x]));
 let SG='baka';const curS=()=>SGI[SG]||SONGS[0];
 const fk=(kind,sid=SG)=>sid==='baka'?kind:kind+':'+sid;
+const TIERS=[{n:'Überleben',jp:'サバイバル'},{n:'Alltag',jp:'まいにち'},{n:'Gespräche',jp:'かいわ'}];
+const uTier=ui=>UNITS[ui].s||0;
 const NODES=[];
 UNITS.forEach((u,ui)=>{const ids=MAIN.slice(ui*10,ui*10+10);
   NODES.push({id:'u'+ui+'a',t:'learn',u:ui,ids:ids.slice(0,5),name:'Lektion 1'},{id:'u'+ui+'b',t:'learn',u:ui,ids:ids.slice(5),name:'Lektion 2'},{id:'u'+ui+'c',t:'review',u:ui,ids,name:'Wiederholung'});
@@ -947,8 +1951,8 @@ fire:'<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path 
 
 // ---------- Speicher ----------
 const KEY='jp100.v1';
-const fresh=()=>({xp:0,streak:0,last:'',day:'',dayXp:0,goal:30,done:{},cards:{},kana:{},kday:{},lyrs:{},vid:{},vt:null,yt:{},yofs:{},opt:{ro:true,au:true,dir:'jp',mix:true,auto:true,dvt:false,rate:'n',voice:'',sw:true,sfx:true,ks:'h',lrok:false,krs:true},tr:{u:[0],m:'mix',n:20}});
-const load=()=>{const d=fresh();try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&typeof v==='object'){const r={...d,...v,opt:{...d.opt,...(v.opt||{})}};r.lyrs={...(r.lyrs||{})};if(r.lyr){if(!r.lyrs.baka)r.lyrs.baka=r.lyr}delete r.lyr;return r}}catch(e){}return d};
+const fresh=()=>({xp:0,streak:0,last:'',day:'',dayXp:0,goal:30,done:{},cards:{},kana:{},kday:{},lyrs:{},vid:{},vt:null,yt:{},yofs:{},opt:{ro:true,au:true,dir:'jp',mix:true,auto:true,dvt:false,rate:'n',voice:'',sw:true,sfx:true,ks:'h',lrok:false,krs:true},tr:{u:[0],m:'mix',n:20,k2:1}});
+const load=()=>{const d=fresh();try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&typeof v==='object'){const r={...d,...v,opt:{...d.opt,...(v.opt||{})}};r.lyrs={...(r.lyrs||{})};if(r.tr&&Array.isArray(r.tr.u)&&!r.tr.k2){r.tr.u=r.tr.u.map(k=>k>=100&&k<200?k+900:k);r.tr.k2=1}if(r.lyr){if(!r.lyrs.baka)r.lyrs.baka=r.lyr}delete r.lyr;return r}}catch(e){}return d};
 let S=load();SG=SGI[S.opt.song]?S.opt.song:'baka';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -1012,8 +2016,10 @@ function sfx(kind){if(!S.opt.sfx)return;try{AC=AC||new(window.AudioContext||wind
 
 // ---------- Strecke ----------
 function prevMain(i){for(let j=i-1;j>=0;j--)if(!isSong(NODES[j]))return NODES[j];return null}
-const open=i=>{const p=prevMain(i);return !p||!!S.done[p.id]};
-const curIdx=()=>NODES.findIndex((n,i)=>!isSong(n)&&open(i)&&!S.done[n.id]);
+// Jede Stufe ist von Anfang an offen, innerhalb einer Stufe geht es der Reihe nach
+const open=i=>{const p=prevMain(i);return !p||uTier(p.u)!==uTier(NODES[i].u)||!!S.done[p.id]};
+const curIdx=(t)=>NODES.findIndex((n,i)=>!isSong(n)&&(t==null||uTier(n.u)===t)&&open(i)&&!S.done[n.id]);
+const lTier=()=>{if(S.lt!=null&&TIERS[S.lt])return S.lt;const i=curIdx();return i<0?0:uTier(NODES[i].u)};
 function ring(size,sw,txt){const r=(size-sw)/2,c=2*Math.PI*r,p=Math.min(1,dayXp()/S.goal),h=size/2;
   return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${h}" cy="${h}" r="${r}" fill="none" stroke="var(--line)" stroke-width="${sw}"/>${p>0?`<circle cx="${h}" cy="${h}" r="${r}" fill="none" stroke="${p>=1?'var(--ok)':'var(--hi)'}" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${(c*p).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 ${h} ${h})"/>`:''}${txt?`<text x="${h}" y="${h+7}" text-anchor="middle" font-size="20" font-weight="900" fill="var(--ink)" font-family="Nunito,sans-serif">${Math.round(p*100)}%</text>`:''}</svg>`}
 
@@ -1037,15 +2043,17 @@ function stop(n,i,ci){
 }
 function vLearn(){return vLearn0()}
 function vLearn0(){
-  const ci=curIdx(),due=dueIds().length,sl=SONGI.filter(id=>S.cards[id]).length;
-  const started=Object.keys(S.done).length>0;
-  const units=UNITS.map((u,ui)=>{const ns=NODES.map((n,i)=>[n,i]).filter(([n])=>n.u===ui);const dn=ns.filter(([n])=>!isSong(n)&&S.done[n.id]).length;
+  const lt=lTier(),ci=curIdx(lt),due=dueIds().length,sl=SONGI.filter(id=>S.cards[id]).length;
+  const started=Object.keys(S.done).length>0,tu=UNITS.map((u,ui)=>ui).filter(ui=>uTier(ui)===lt),tw=tu.length*10;
+  const tabs=`<div class="tiers" role="tablist" aria-label="Stufe">${TIERS.map((x,k)=>{const us=UNITS.map((u,ui)=>ui).filter(ui=>uTier(ui)===k),dn=NODES.filter(n=>!isSong(n)&&us.includes(n.u)&&S.done[n.id]).length,all=us.length*3;
+    return `<button class="tier" role="tab" data-act="tier" data-v="${k}" aria-selected="${k===lt}"><small>Stufe ${k+1}</small><b>${esc(x.n)}</b><span class="tpg"><i style="width:${Math.round(dn/all*100)}%"></i></span></button>`}).join('')}</div>`;
+  const units=UNITS.map((u,ui)=>{if(uTier(ui)!==lt)return '';const ns=NODES.map((n,i)=>[n,i]).filter(([n])=>n.u===ui);const dn=ns.filter(([n])=>!isSong(n)&&S.done[n.id]).length;
     return `<section><div class="uh"><span class="code"><small>E</small>${String(ui+1).padStart(2,'0')}</span><div><h2>${esc(u.t)}</h2><span class="jp">${esc(u.jp)}</span></div><span class="pg">${dn} / 3</span></div>${ns.map(([n,i])=>stop(n,i,ci)).join('')}</section>`}).join('');
-  return `<div class="learn"><div class="intro"><h1>Überleben auf Japanisch</h1><p>${MAIN.length} Alltagswörter in ${UNITS.length} Einheiten</p></div><aside class="side"><div class="pn today">${ring(84,9,true)}<div><b>Tagesziel</b><p>${dayXp()} von ${S.goal} XP heute</p></div></div>
-  <button class="btn wide" data-act="cont">${ci<0?'Alles geschafft':started?'Weiterlernen':'Erste Lektion starten'}</button>
+  return `<div class="learn"><div class="intro"><h1>${esc(TIERS[lt].n)}</h1><p>${tw} Wörter in ${tu.length} Einheiten · <span class="jp">${TIERS[lt].jp}</span></p>${tabs}</div><aside class="side"><div class="pn today">${ring(84,9,true)}<div><b>Tagesziel</b><p>${dayXp()} von ${S.goal} XP heute</p></div></div>
+  <button class="btn wide" data-act="cont">${ci<0?'Stufe geschafft':started?'Weiterlernen':'Erste Lektion starten'}</button>
   <button class="btn ghost wide" data-act="tab" data-v="train">Vokabeltrainer: frei üben</button>
   <div class="pn"><b>Karteikarten</b><p>${due?due+' Karten fällig':'Nichts fällig'}</p><button class="btn ghost wide" data-act="tab" data-v="cards">Öffnen</button></div>
-  <div class="pn"><b>Yakuza-Song</b><p>${sl} von ${SONGI.length} Wörtern</p><button class="btn song wide" data-act="song">Song-Pause</button></div></aside><div class="path">${units}<div class="term"><span class="st">${I.star}</span><span><span class="jp">終点</span> Endstation: alle ${MAIN.length} Wörter</span></div></div>
+  <div class="pn"><b>Yakuza-Song</b><p>${sl} von ${SONGI.length} Wörtern</p><button class="btn song wide" data-act="song">Song-Pause</button></div></aside><div class="path">${units}<div class="term"><span class="st">${I.star}</span><span><span class="jp">終点</span> ${lt<TIERS.length-1?`Ende von Stufe ${lt+1}`:`Endstation: alle ${MAIN.length} Wörter`}</span></div></div>
   </div>`;
 }
 
@@ -1282,9 +2290,10 @@ function vCards(){const ids=learnedIds(),due=dueIds().length;
   <div class="sw" style="border:0"><span><b style="font-size:15px">Song-Wörter einmischen</b><small>Yakuza-Vokabeln zwischendurch abfragen</small></span><button class="tg" role="switch" aria-checked="${S.opt.mix}" aria-label="Song-Wörter einmischen" data-act="mix"></button></div></div></div></div>`}
 
 // ---------- Vokabeltrainer ----------
-const TG=[...UNITS.map((u,ui)=>({k:ui,t:u.t,jp:u.jp,ids:MAIN.slice(ui*10,ui*10+10)})),...SONGS.map((x,i)=>({k:100+i,t:i?'Song: '+x.t:'Yakuza-Song',jp:x.jp,ids:SW[x.id]}))];
+const TG=[...UNITS.map((u,ui)=>({k:ui,t:u.t,jp:u.jp,ids:MAIN.slice(ui*10,ui*10+10)})),...SONGS.map((x,i)=>({k:1000+i,t:i?'Song: '+x.t:'Yakuza-Song',jp:x.jp,ids:SW[x.id]}))];
 const lvl=id=>S.cards[id]?S.cards[id].b:1;
 function pickIds(pool,n){const a=shuf(pool).sort((x,y)=>lvl(x)-lvl(y));return n?a.slice(0,n):a}
+let trT=0;
 const trainPool=()=>TG.filter(g=>S.tr.u.includes(g.k)).flatMap(g=>g.ids);
 function startTrain(ids,m){if(!ids.length){toast('Wähle mindestens eine Einheit aus.');return}
   if(m==='fc')return startCards('free',ids);
@@ -1294,7 +2303,8 @@ function vTrain(){const t=S.tr,pool=trainPool(),cnt=t.n?Math.min(t.n,pool.length
   const modes=[['mix','Gemischt','Alle Übungsarten wie in den Lektionen'],['jd','Japanisch → Deutsch','Bedeutung auswählen'],['dj','Deutsch → Japanisch','Japanisches Wort auswählen'],['ty','Schreiben: Deutsch → Japanisch','Japanisch eintippen oder sprechen'],['tg','Schreiben: Japanisch → Deutsch','Bedeutung eintippen oder sprechen'],['fc','Karteikarten','Umdrehen und selbst einschätzen']];
   return `<div class="wrap"><div class="intro"><h1>Vokabeltrainer</h1></div>
   <div class="tg2"><div class="pn"><div class="ph"><b>1. Einheiten wählen</b><span><button class="lnk" data-act="tall">Alle</button><button class="lnk" data-act="tnone">Keine</button></span></div>
-  <div class="ug">${TG.map(g=>{const on=t.u.includes(g.k),n=g.ids.filter(id=>S.cards[id]).length;return `<button class="uc${g.k===10?' s':''}" data-act="tu" data-v="${g.k}" aria-pressed="${on}"><span class="ck">${on?I.check:''}</span><span><b>${esc(g.t)}</b><small><span class="jp">${esc(g.jp)} · </span>${n} von ${g.ids.length} gelernt</small></span></button>`}).join('')}</div></div>
+  <div class="chips trt">${TIERS.map((x,k)=>`<button class="chip" data-act="trt" data-v="${k}" aria-pressed="${trT===k}">${esc(x.n)}</button>`).join('')}<button class="chip" data-act="trt" data-v="9" aria-pressed="${trT===9}">Songs</button></div>
+  <div class="ug">${TG.filter(g=>trT===9?g.k>=1000:g.k<1000&&uTier(g.k)===trT).map(g=>{const on=t.u.includes(g.k),n=g.ids.filter(id=>S.cards[id]).length;return `<button class="uc${g.k===10?' s':''}" data-act="tu" data-v="${g.k}" aria-pressed="${on}"><span class="ck">${on?I.check:''}</span><span><b>${esc(g.t)}</b><small><span class="jp">${esc(g.jp)} · </span>${n} von ${g.ids.length} gelernt</small></span></button>`}).join('')}</div></div>
   <div class="pn" style="gap:18px"><div><b>2. Abfrage</b><div class="ml">${modes.map(([v,l,d])=>`<button class="mr" data-act="tm" data-v="${v}" aria-pressed="${t.m===v}"><b>${l}</b><small>${d}</small></button>`).join('')}</div></div>
   <div><b>3. Anzahl</b><div class="chips" style="margin-top:8px">${[[10,'10 Wörter'],[20,'20 Wörter'],[0,'Alle']].map(([v,l])=>`<button class="chip" data-act="tn" data-v="${v}" aria-pressed="${t.n===v}">${l}</button>`).join('')}</div></div>
   ${go}</div></div><div class="go">${go}</div></div>`}
@@ -2063,9 +3073,9 @@ function row(id){const w=W[id],c=S.cards[id];
   return `<div class="wr" id="w-${id}"><div class="wk"><span class="jp">${esc(w.kana)}</span>${w.kanji?`<small class="jp">${esc(w.kanji)}</small>`:''}</div><div class="wd"><b>${esc(w.de)}</b><small>${esc(w.ro)}</small>${w.note?`<small class="nt">${esc(w.note)}</small>`:''}${w.ex?`<small class="jp exl">${exJP(w)}</small><small class="nt">${esc(w.ex[1])} · ${esc(w.ex[2])}</small>${w.br?`<details class="tkd"><summary>Wort für Wort</summary>${tkHTML(w)}</details>`:''}`:''}${w.df?`<small class="nt"><b>Unterschied:</b> ${esc(w.df)}</small>`:''}</div><div class="dots" title="${c?'Fach '+c.b+' von 5':'Noch nicht gelernt'}" aria-label="${c?'Fach '+c.b+' von 5':'Noch nicht gelernt'}">${[1,2,3,4,5].map(i=>`<i class="${c&&c.b>=i?'f':''}"></i>`).join('')}</div>${canSpeak()?`<button class="say" data-act="say" data-v="${id}" data-de="1" aria-label="Vorlesen">${I.spk(20)}</button>`:'<span></span>'}</div>`}
 function listHTML(){const t=q.trim().toLowerCase(),tn=normR(t);let all=[];
   const hit=id=>{if(wf==='new'&&S.cards[id])return false;if(wf==='learned'&&!S.cards[id])return false;if(!t)return true;const w=W[id];return w.de.toLowerCase().includes(t)||w.kana.includes(t)||(w.kanji&&w.kanji.includes(t))||(tn&&normR(w.ro).includes(tn))};
-  const groups=wf==='song'?[]:UNITS.map((u,ui)=>({t:(ui+1)+'. '+u.t,jp:u.jp,ids:MAIN.slice(ui*10,ui*10+10)}));
+  const groups=wf==='song'?[]:UNITS.map((u,ui)=>({t:(ui+1)+'. '+u.t,jp:u.jp,ids:MAIN.slice(ui*10,ui*10+10),st:uTier(ui)}));
   SONGS.forEach((x,i)=>groups.push({t:i?'Song: '+x.t:'Yakuza-Song',jp:x.jp,ids:SW[x.id]}));
-  const html=groups.map(g=>{const ids=g.ids.filter(hit);all=all.concat(ids);return ids.length?`<section class="wg"><h3>${esc(g.t)} <span class="jp">${esc(g.jp)}</span></h3>${ids.map(row).join('')}</section>`:''}).join('');
+  let lastT=-1;const html=groups.map(g=>{const ids=g.ids.filter(hit);all=all.concat(ids);const th=ids.length&&g.st!=null&&g.st!==lastT?(lastT=g.st,`<h2 class="wtier">Stufe ${g.st+1} · ${esc(TIERS[g.st].n)}</h2>`):ids.length&&g.st==null&&lastT!==9?(lastT=9,'<h2 class="wtier">Songs</h2>'):'';return ids.length?th+`<section class="wg"><h3>${esc(g.t)} <span class="jp">${esc(g.jp)}</span></h3>${ids.map(row).join('')}</section>`:''}).join('');
   lastList=all;
   return html?`<div class="lbar"><span class="muted">${all.length} ${all.length===1?'Wort':'Wörter'}</span><span class="fa"><button class="btn ghost" data-act="readList">Liste vorlesen</button><button class="btn ghost" data-act="trainList">Diese Wörter üben</button></span></div>`+html:'<p class="empty">Kein Wort gefunden. Versuch es mit Deutsch, Romaji oder Kana.</p>'}
 let lastList=[];
@@ -2255,7 +3265,8 @@ const A={
   tab:v=>{readStop();pvStop();if(L||C||K)closeOv();tab=v;render();$('#view').scrollTop=0;uiSet()},
   node:v=>{const i=NODES.findIndex(n=>n.id===v);if(!open(i)){toast('Schließe zuerst die Lektion davor ab.');return}startNode(NODES[i])},
   go:v=>{const n=NODES.find(x=>x.id===v);L=null;startNode(n)},
-  cont:()=>{const i=curIdx();if(i<0)toast('Alle Lektionen geschafft. Bleib mit den Karteikarten dran!');else startNode(NODES[i])},
+  tier:v=>{S.lt=+v;save();render();$('#view').scrollTop=0},
+  cont:()=>{const i=curIdx(lTier());if(i<0)toast('Alle Lektionen geschafft. Bleib mit den Karteikarten dran!');else startNode(NODES[i])},
   song:()=>startNode(nextSong()),
   say:(v,b)=>say(v,{de:b&&b.dataset.de==='1'}),
   slow:v=>say(v,{slow:true}),
@@ -2353,7 +3364,7 @@ const A={
   retry:()=>{const ids=[...L.wrong],m=L.node.m;startTrain(ids,m)},
   trainList:()=>startTrain(pickIds(lastList,S.tr.n),S.tr.m),
   tu:v=>{const k=+v;S.tr.u=S.tr.u.includes(k)?S.tr.u.filter(x=>x!==k):[...S.tr.u,k];save();render()},
-  tall:()=>{S.tr.u=TG.map(g=>g.k);save();render()},tnone:()=>{S.tr.u=[];save();render()},
+  tall:()=>{const v=TG.filter(g=>trT===9?g.k>=1000:g.k<1000&&uTier(g.k)===trT).map(g=>g.k);S.tr.u=[...new Set([...S.tr.u,...v])];save();render()},tnone:()=>{S.tr.u=[];save();render()},trt:v=>{trT=+v;render()},
   tm:v=>{S.tr.m=v;save();render()},tn:v=>{S.tr.n=+v;save();render()},flip:()=>flip(),rate:v=>C&&C.sw?fly(+v):rate(+v),
   dir:v=>{S.opt.dir=v;save();render()},
   mix:()=>{S.opt.mix=!S.opt.mix;save();render()},

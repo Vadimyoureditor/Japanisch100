@@ -6,7 +6,7 @@ Eine Lern-App für japanische Alltagswörter und Karaoke-Songs, als einzelne HTM
 
 ## Funktionen
 
-- **Lernpfad:** 110 Alltagswörter in 11 Einheiten, darunter eine Einheit mit Karaoke-Wörtern. Jede Einheit hat Lektionen und eine Wiederholung, dazwischen liegen Song-Pausen.
+- **Lernpfad:** 1010 Alltagswörter in 101 Einheiten und drei Stufen: Überleben (Reise und das Nötigste), Alltag (Einkaufen, Arbeit, Freizeit) und Gespräche (Meinungen, Gefühle, Höflichkeits- und lockere Sprache). Jede Stufe ist von Anfang an offen, innerhalb einer Stufe geht es der Reihe nach. Jede Einheit hat Lektionen und eine Wiederholung, in Stufe 1 liegen dazwischen Song-Pausen.
 - **Übungen:** Neue Wörter vorstellen, Bedeutung wählen (Japanisch → Deutsch und umgekehrt), Hören, Romaji oder Kana tippen, die deutsche Bedeutung tippen, einsprechen und Paare finden. Falsche Antworten kommen am Ende als Fehlerrunde zurück. Ob die Antwort richtig war, steht direkt unter der Eingabe.
 - **Schreibvarianten:** Andere Formen desselben Worts zählen als richtig, zum Beispiel ほんとに für ほんと. Die App zeigt dann, wie man das Wort noch schreiben kann. Eine zu lockere Form ist falsch, wenn die höfliche Form gefragt ist.
 - **Vokabeltrainer und Karteikarten:** Freies Üben ohne gesperrte Lektionen. Karteikarten nach dem Leitner-System, auch im Wisch-Modus, und auf Wunsch mit allen gelernten Wörtern oder nur den Song-Wörtern.
