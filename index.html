@@ -538,7 +538,7 @@ a.lnk{display:inline-flex;align-items:center;text-decoration:none}
 .rvt{display:flex;align-items:center;gap:8px}.rvt b{font-variant-numeric:tabular-nums;min-width:4.2em;text-align:center}.rvi{font-size:20px}.rvs{display:flex;gap:6px;flex-wrap:wrap}.rvs:empty{display:none}
 .rsg{border-color:var(--song)}.rva{display:flex;gap:16px;flex-wrap:wrap;font-size:14px}.rvh{flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rvx{min-width:6em;text-align:left}
 .lyhb{display:flex;gap:14px;flex-wrap:wrap}
-.lrp{border:2px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:10px;margin:10px 0}.lrp p{margin:0}
+.lrq{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:8px 0;color:var(--mut);font-size:.95rem}.lrq .lnk{min-height:36px;padding:0}.lrq .lrgo{font-size:1.02rem}.lrq .lrx{font-size:1.2rem;color:var(--mut)}.lye{margin:4px 0}.lrp p{margin:0}
 .lrs{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.lrb{height:8px;background:var(--line);border-radius:9px;overflow:hidden}.lrb i{display:block;height:100%;background:var(--song);transition:width .3s}
 .lyf{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px;font-size:14px;font-weight:700;color:var(--mut)}.lyk{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ai);font-weight:800;text-decoration:none}.lyk:hover{border-color:var(--ai)}.ofb{min-height:38px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:800;font-size:14px;cursor:pointer;white-space:nowrap}.ofb:hover{border-color:var(--ai);color:var(--ai)}.ofb:active{transform:translateY(1px)}.kofs .ofb{background:#ffffff1f;border-color:#ffffff4d;color:#fff}.kofs .ofb:hover{border-color:#fff;color:#fff}.kofs .ofb+b{color:#fff}.ofb+b{display:inline-block;min-width:4.6em;text-align:center;color:var(--ink);font-variant-numeric:tabular-nums}.ytt>span,.kofs{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
 .ytt{max-width:760px;margin:8px auto 0;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;font-size:14px;color:var(--mut);font-weight:700}
@@ -1475,15 +1475,15 @@ function lyScroll(){const b=$('#lyb');if(!b)return;const e=b.classList.contains(
   if(e&&b.scrollHeight>b.clientHeight)b.scrollTop=Math.max(0,e.offsetTop-b.clientHeight/2+e.offsetHeight/2)}
 function lyFollow(){if(!lyTimed())return;const ls=lyLines();let idx=-1;ls.forEach((l,i)=>{if(l.t<=AU.currentTime+.15)idx=i});if(idx===lyCur)return;lyCur=idx;
   document.querySelectorAll('.lyl.cur').forEach(e=>e.classList.remove('cur'));const e=document.querySelector(`#lyb .lyl[data-v="${idx}"]`);if(e){e.classList.add('cur');lyScroll()}}
-function lySection(){const has=lyrOf().trim(),ed=lyEdit||!has;
+function lySection(){const has=lyrOf().trim(),ed=lyEdit;
   const body=ed?`
     <label class="sr" for="lyta">Liedtext</label><textarea id="lyta" class="in lyta" rows="10" placeholder="夏の終わり | natsu no owari | Ende des Sommers">${esc(lyrOf())}</textarea>
-    <div class="fa"><button class="btn" data-act="lysave">Speichern</button>${has?`<button class="btn ghost" data-act="lycancel">Abbrechen</button><button class="btn ${lyDel?'bad':'ghost'}" data-act="lydel">${lyDel?'Wirklich löschen?':'Liedtext löschen'}</button>`:''}</div>`
-    :`<div class="lyp full"><div class="lyb full" id="lyb">${lyLines().map((l,i)=>l.txt?`<p class="lyl jp${i===lyCur?' cur':''}" data-act="lyl" data-v="${i}">${lyMark(l.txt,lyRanges(l.txt,SW[SG]),false)}${l.ro?`<small class="lyro">${esc(l.ro)}</small>`:''}${l.de?`<small class="lyde">${esc(l.de)}</small>`:''}</p>`:'<p class="lyg"></p>').join('')}</div></div>
+    <div class="fa"><button class="btn" data-act="lysave">Speichern</button><button class="btn ghost" data-act="lycancel">Abbrechen</button>${has?`<button class="btn ${lyDel?'bad':'ghost'}" data-act="lydel">${lyDel?'Wirklich löschen?':'Liedtext löschen'}</button>`:''}</div>`
+    :!has?`<p class="lye"><button class="lnk" data-act="lyed">Liedtext selbst einfügen</button></p>`:`<div class="lyp full"><div class="lyb full" id="lyb">${lyLines().map((l,i)=>l.txt?`<p class="lyl jp${i===lyCur?' cur':''}" data-act="lyl" data-v="${i}">${lyMark(l.txt,lyRanges(l.txt,SW[SG]),false)}${l.ro?`<small class="lyro">${esc(l.ro)}</small>`:''}${l.de?`<small class="lyde">${esc(l.de)}</small>`:''}</p>`:'<p class="lyg"></p>').join('')}</div></div>
     `;
   const sg=curS(),dd=x=>'https://duckduckgo.com/?q='+encodeURIComponent(x),lk=(u,t)=>`<a class="lyk" href="${u}" target="_blank" rel="noopener noreferrer">${t}</a>`;
   const find=`<div class="lyf"><span>Liedtext finden</span>${lk(dd(sg.q+' 歌詞'),'Japanisch')}${lk(dd(sg.q+' lyrics romaji'),'Mit Romaji')}${lk('https://genius.com/search?q='+encodeURIComponent(sg.q),'Genius')}</div>`;
-  return `<section class="lys"><div class="lyhd"><h2>Liedtext</h2><span class="lyhb"><button class="lnk" data-act="lrec">Liedtext erkennen</button>${has&&!ed?'<button class="lnk" data-act="lyed">Bearbeiten</button>':''}</span></div>${find}${lrPanel()}${body}</section>`}
+  return `<section class="lys"><div class="lyhd"><h2>Liedtext</h2><span class="lyhb">${has&&!ed?`${(S.lyra||{})[SG]?'<button class="lnk" data-act="lyfix">Korrigieren</button>':''}<button class="lnk" data-act="lyed">Bearbeiten</button>`:''}</span></div>${ed?find:''}${body}</section>`}
 // ---------- Liedtext erkennen ----------
 // Die Erkennung läuft im Browser (lyrec-worker.js). Ton und erkannter Text verlassen das Gerät nicht.
 const LRW=30,LRO=5,LR_BAD=/ご視聴ありがとうございました|チャンネル登録|字幕/;
@@ -1516,23 +1516,29 @@ let LRS=null,lrSeq=0;const LR_MB={big:760,small:250};
 async function lrPick(){let g=false;try{g=!!(navigator.gpu&&await navigator.gpu.requestAdapter())}catch(e){}
   return g?{id:'onnx-community/whisper-large-v3-turbo',device:'webgpu',dtype:{encoder_model:'q4',decoder_model_merged:'q4'},mb:LR_MB.big}
     :{id:'onnx-community/whisper-small',device:'wasm',dtype:'q8',mb:LR_MB.small}}
-function lrPanel(){const x=LRS&&LRS.sid===SG?LRS:null;if(!x)return '<div id="lrp" hidden></div>';
-  const stop='<button class="btn ghost" data-act="lrstop">Abbrechen</button>';let in_='';
-  if(x.phase==='pick')in_=`<div class="lrs"><button class="btn" data-act="lrsrc" data-v="file" ${auBlob?'':'disabled'}>Aus Song-Datei</button>${lrTabBtn()}</div>${auBlob?'':'<small class="muted">Eigene Song-Datei fehlt.</small>'}`;
-  else if(x.phase==='ask')in_=`<p>Für die Erkennung lädt dein Browser einmalig ein Sprachmodell von Hugging Face (USA), etwa ${x.m.mb} MB. Dabei geht deine IP-Adresse dorthin, der Ton bleibt auf deinem Gerät.</p><div class="lrs"><button class="btn" data-act="lrok">Einverstanden</button>${stop}<a class="lnk" href="datenschutz.html#erkennen">Datenschutz</a></div>`;
-  else if(x.phase==='prep')in_=`<p role="status">Ton vorbereiten …</p>${stop}`;
-  else if(x.phase==='dl'||x.phase==='run'){const pc=x.phase==='dl'?x.pct:Math.round((x.i-1)/x.n*100);
-    in_=`<p role="status">${x.phase==='dl'?`Modell laden ${x.pct} %`:`Erkennen ${x.i} von ${x.n}`}</p><div class="lrb"><i style="width:${pc}%"></i></div>${stop}`}
-  else if(x.phase==='done')in_=`<p role="status">${x.lines.length} Zeilen erkannt.</p><div class="lrs"><button class="btn" data-act="lrshow">Prüfen</button><button class="btn ghost" data-act="lrstop">Verwerfen</button></div>`;
-  else if(x.phase==='err')in_=x.msg==='web'?`<p>Die Erkennung läuft nur auf der Webseite.</p><a class="btn song" href="${PAGES}" target="_blank" rel="noopener">Zur Webseite</a>`:`<p>${esc(x.msg)}</p><div class="lrs"><button class="btn ghost" data-act="lrsrc" data-v="${x.src}">Nochmal</button></div>`;
-  else in_=lrRecHTML(x);
-  return `<div id="lrp" class="lrp"><b>Liedtext erkennen</b>${in_}</div>`}
+function lrCan(){return !!auBlob||(lrCanTab()&&ytSt===2&&!!YTP&&!!ytVid(SG)&&!!S.opt.ytok)}
+function lrPanel(){const x=LRS&&LRS.sid===SG?LRS:null,no='<button class="lnk lrx" data-act="lrstop" aria-label="Abbrechen">×</button>';
+  if(!x)return !lyrOf().trim()&&lrCan()?'<div id="lrp" class="lrq"><button class="lnk lrgo" data-act="lrgo">♪ Erst einmal genießen</button></div>':'<div id="lrp" hidden></div>';
+  let in_='';
+  if(x.phase==='ask')in_=`<span>Dabei Untertitel erstellen? Dein Browser lädt dafür einmalig ein Sprachmodell von Hugging Face (ca. ${x.m.mb} MB).</span><button class="lnk" data-act="lrok">Ja</button><button class="lnk" data-act="lrno">Nur hören</button><a class="lnk" href="datenschutz.html#erkennen" target="_blank" rel="noopener">Datenschutz</a>`;
+  else if(x.phase==='err')in_=x.msg==='web'?`<span>Untertitel entstehen nur auf der <a href="${PAGES}" target="_blank" rel="noopener">Webseite</a>.</span>${no}`:`<span>${esc(x.msg)}</span><button class="lnk" data-act="lrgo">Nochmal</button>${no}`;
+  else{const pc=x.phase==='dl'?Math.round((x.pct||0)*.4):x.phase==='run'?Math.round(40+(x.i-1)/x.n*60):0;
+    in_=`<span role="status">${x.phase==='rec'?'♪ Genießen …':'Untertitel entstehen …'+(pc?` ${pc} %`:'')}</span>${no}`}
+  return `<div id="lrp" class="lrq">${in_}</div>`}
 function lrUI(){const e=$('#lrp');if(e)e.outerHTML=lrPanel()}
 function lrSet(o){Object.assign(LRS,o);lrUI()}
 const lrSetX=(x,o)=>{Object.assign(x,o);if(LRS===x)lrUI()};
-const lrBusy=x=>!!x&&/^(dl|run|prep|rec|done)$/.test(x.phase);
-const lrOvBusy=()=>!$('#ov').hidden||!!(L||C||K||KA);
-function lrShow(){if(!LRS||LRS.phase!=='done'||LRS.sid!==SG)return;if(lrOvBusy())return toast('Erst die offene Übung beenden.');const{sid,lines,src}=LRS;LRS=null;lrUI();rOpen(sid,lines,src)}
+const lrBusy=x=>!!x&&/^(dl|run|prep|rec|ask)$/.test(x.phase);
+function lrListen(src,sid=SG){if(src==='file'){if(sid!==SG||!auURL)return;try{AU.currentTime=0}catch(e){}if(AU.paused)A.aplay()}
+  else{const y=$('#ytsec');if(y)y.scrollIntoView({behavior:'smooth',block:'center'});ytLoad(sid,'v',0,true)}}
+function lrGo(x){if(x.src==='file')lrListen('file',x.sid);else{const y=$('#ytsec');if(y)y.scrollIntoView({behavior:'smooth',block:'center'})}lrStart(x.src)}
+// Ergebnis direkt übernehmen: Vorschläge aus den Song-Wörtern anwenden, als LRC speichern
+function lrAuto(x,lines){const ws=SW[x.sid]||[];
+  const out=lines.map(l=>{let t=l.txt;for(const m of LR.match(t,ws).reverse())t=t.slice(0,m.a)+m.to+t.slice(m.b);return {t:l.t,txt:t}});
+  LRS=null;if(lyrOf(x.sid).trim()){lrUI();return toast('Es gibt schon einen Liedtext, die neuen Untertitel wurden nicht übernommen.')}
+  S.lyrs[x.sid]=LR.lrc(out);S.lyra=S.lyra||{};S.lyra[x.sid]=1;if(x.sid===SG){LY=null;lyCur=-1}save();
+  if(tab==='song'&&!L&&!C&&!K&&!KA)render();else lrUI()}
+const lrParse=txt=>txt.split(/\r?\n/).map(r=>r.match(/^\[(\d+):(\d+(?:\.\d+)?)\](.*)$/)).filter(Boolean).map(m=>({t:+m[1]*60+ +m[2],txt:m[3]}));
 async function lrStart(src){if(!LRS)LRS={sid:SG};const x=LRS,run=++lrSeq;lrSetX(x,{src,phase:'prep',msg:''});x.m=x.m||await lrPick();if(run!==lrSeq)return;
   if(!S.opt.lrok)return lrSetX(x,{phase:'ask'});
   if(src==='file'){let audio;try{const buf=await new OfflineAudioContext(1,1,16000).decodeAudioData(await auBlob.arrayBuffer());audio=await LR.prep(buf,true)}
@@ -1540,12 +1546,9 @@ async function lrStart(src){if(!LRS)LRS={sid:SG};const x=LRS,run=++lrSeq;lrSetX(
     if(run===lrSeq)lrRun(audio,0,run,x)}else lrStartTab(run)}
 // Ton im Browser: nimmt den Ton dieses Tabs auf, während das Video im Song-Tab von vorn läuft (nur Chrome und Edge am Computer)
 const lrCanTab=()=>{const ua=navigator.userAgent;return !!(navigator.mediaDevices&&navigator.mediaDevices.getDisplayMedia)&&/Chrome\//.test(ua)&&!/Mobi|Android|iPhone|iPad/.test(ua)};
-const lrTabBtn=()=>{const can=lrCanTab(),yt=ytSt===2&&!!YTP&&!!ytVid(SG);
-  return `<button class="btn ghost" data-act="lrsrc" data-v="tab" ${can&&yt?'':'disabled'}>Ton im Browser aufnehmen</button>${!can?'<small class="muted">Mit diesem Browser nur aus einer Song-Datei.</small>':!yt?'<small class="muted">Erst das Video laden.</small>':''}`};
-const lrRecHTML=x=>`<p role="status">Aufnahme ${fmtT(x.sec||0)}</p><small class="muted">Lied einmal ganz durchlaufen lassen, sonst nichts abspielen.</small><div class="lrs"><button class="btn" data-act="lrstop">Stopp</button><button class="btn ghost" data-act="lrcancel">Abbrechen</button></div>`;
 async function lrStartTab(run){const x=LRS,sid=x.sid;let st;
   try{st=await navigator.mediaDevices.getDisplayMedia({video:true,audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},preferCurrentTab:true,selfBrowserSurface:'include',systemAudio:'exclude'})}
-  catch(e){if(run===lrSeq)lrSetX(x,{phase:'pick'});return}
+  catch(e){if(run===lrSeq&&LRS===x){LRS=null;lrUI()}return}
   st.getVideoTracks().forEach(t=>t.stop());
   if(run!==lrSeq){st.getTracks().forEach(t=>t.stop());return}
   if(!st.getAudioTracks().length){st.getTracks().forEach(t=>t.stop());return lrSetX(x,{phase:'err',msg:'Ohne Ton geht es nicht. Bitte ‚Tab-Audio teilen‘ anhaken.'})}
@@ -1553,8 +1556,7 @@ async function lrStartTab(run){const x=LRS,sid=x.sid;let st;
   mute.gain.value=0;sn.connect(sp);sp.connect(mute);mute.connect(ac.destination);ac.resume().catch(()=>{});
   sp.onaudioprocess=e=>{if(!ytPlaying())return;if(off==null)off=ytTimeM();const d=e.inputBuffer.getChannelData(0);parts.push(new Float32Array(d));n+=d.length};
   ytLoad(sid,'v',0,true);lrSetX(x,{phase:'rec',sec:0});
-  await new Promise(res=>{x.recDone=res;st.getAudioTracks()[0].addEventListener('ended',()=>res());const iv=setInterval(()=>{if(run!==lrSeq||(off!=null&&ytS()===0)){clearInterval(iv);return res()}
-    if(LRS===x&&x.phase==='rec'){const p=$('#lrp p[role=status]');x.sec=n/ac.sampleRate;if(p)p.textContent='Aufnahme '+fmtT(x.sec)}},500);x.recIv=iv});
+  await new Promise(res=>{x.recDone=res;st.getAudioTracks()[0].addEventListener('ended',()=>res());const iv=setInterval(()=>{if(run!==lrSeq||(off!=null&&ytS()===0)){clearInterval(iv);return res()}},500);x.recIv=iv});
   clearInterval(x.recIv);x.recDone=null;st.getTracks().forEach(t=>t.stop());sp.disconnect();const sr=ac.sampleRate;ac.close().catch(()=>{});
   if(run!==lrSeq)return;ytPause();
   if(!n)return lrSetX(x,{phase:'err',msg:'Es wurde kein Ton aufgenommen.'});
@@ -1569,16 +1571,15 @@ async function lrRun(audio,offset,run,x){if(run!==lrSeq)return;const m=x.m,ws=LR
     if(run!==lrSeq)return;
     const lines=LR.clean(LR.merge(res)).map(l=>({t:+(l.t+offset).toFixed(2),txt:l.txt}));
     if(!lines.length)return lrSetX(x,{phase:'err',msg:'Kein Gesang erkannt.'});
-    if(lrOvBusy()){lrSetX(x,{phase:'done',lines});return toast(`Liedtext für „${(SGI[x.sid]||{}).t||''}“ erkannt. Im Song-Tab auf „Prüfen“ tippen.`)}
-    LRS=null;lrUI();rOpen(x.sid,lines,x.src)}
+    lrAuto(x,lines)}
   catch(e){if(run!==lrSeq)return;
     lrSetX(x,{phase:'err',msg:loaded?'Die Erkennung ist fehlgeschlagen.':location.href.startsWith(PAGES)?'Das Sprachmodell ließ sich nicht laden. Prüfe die Internetverbindung.':'web'})}
   finally{w.terminate();if(x.w===w)x.w=null}}
-function lrStop(){lrSeq++;if(LRS&&LRS.recDone)LRS.recDone();if(LRS&&LRS.w)LRS.w.terminate();if(LRS){LRS.w=null;LRS.lines=null;lrSet({phase:'pick'})}}
+function lrStop(){lrSeq++;if(LRS&&LRS.recDone)LRS.recDone();if(LRS&&LRS.w)LRS.w.terminate();LRS=null;lrUI()}
 // Korrekturansicht: alle erkannten Zeilen untereinander, Vorschläge aus den Song-Wörtern, gespeichert wird erst mit „Speichern“
 let RV=null,rvT=0;
 const rvFmt=t=>{const d=Math.round(t*10),m=Math.floor(d/600),s=d%600;return `${m}:${String(Math.floor(s/10)).padStart(2,'0')}.${s%10}`};
-function rOpen(sid,lines,src){RV={sid,src,lines:lines.map(l=>({t:l.t,txt:l.txt})),ask:false,drop:false};$('#ov').hidden=false;rR()}
+function rOpen(sid,lines,src){RV={sid,src,fix:src==='fix',lines:lines.map(l=>({t:l.t,txt:l.txt})),ask:false,drop:false};$('#ov').hidden=false;rR()}
 function rvSug(i){const l=RV.lines[i];return LR.match(l.txt,SW[RV.sid]||[]).map((m,k)=>`<button class="chip rsg" data-act="rsug" data-v="${i}:${k}">${esc(l.txt.slice(m.a,m.b))} → <span class="jp">${esc(m.to)}</span></button>`).join('')}
 function rvRow(l,i,n){return `<div class="rvl"><div class="rvt"><button class="ib rvp" data-act="rplay" data-v="${i}" aria-label="Zeile ${i+1} anhören">${I.spk(22)}</button>
   <button class="ofb" data-act="rsh" data-v="${i}:-1" aria-label="0,2 Sekunden früher">−</button><b>${rvFmt(l.t)}</b><button class="ofb" data-act="rsh" data-v="${i}:1" aria-label="0,2 Sekunden später">+</button></div>
@@ -1600,7 +1601,7 @@ function rvSplit(i){const ls=RV.lines,l=ls[i],e=$(`[data-ri="${i}"]`),c=e?e.sele
   const nt=ls[i+1]?ls[i+1].t:l.t+4;ls.splice(i+1,0,{t:Math.round((l.t+(nt-l.t)/2)*100)/100,txt:l.txt.slice(c).trim()});l.txt=l.txt.slice(0,c).trim();rR()}
 function rvMerge(i){const ls=RV.lines;if(!ls[i+1])return;ls[i].txt=ls[i].txt+ls[i+1].txt;ls.splice(i+1,1);rR()}
 function rvSugApply(i,k){const l=RV.lines[i],m=LR.match(l.txt,SW[RV.sid]||[])[k];if(!m)return;l.txt=l.txt.slice(0,m.a)+m.to+l.txt.slice(m.b);rR()}
-function rvSave(){if(lyrOf(RV.sid).trim()&&!RV.ask){RV.ask=true;RV.drop=false;return rR()}
+function rvSave(){if(!RV.fix&&lyrOf(RV.sid).trim()&&!RV.ask){RV.ask=true;RV.drop=false;return rR()}
   S.lyrs[RV.sid]=LR.lrc(RV.lines.filter(l=>l.txt.trim()));LY=null;lyCur=-1;lyEdit=false;lyDel=false;save();rvClose();render();toast('Liedtext gespeichert.')}
 function rvClose(){clearTimeout(rvT);RV=null;$('#ov').hidden=true;$('#ov').innerHTML=''}
 // ---------- YouTube-Player mit eigenen Untertiteln ----------
@@ -1695,8 +1696,8 @@ function ytSecHTML(){const v=ytVid(),e=ytErr[SG+':v'];let main;
   const sub=!v||ytSt===3||!S.opt.ytok?'':ySync?ysyncHTML():`<div class="ysub" id="ysub" aria-live="off">${ysubHTML()}</div>`;
   const tools=!v||ytSt===3||!S.opt.ytok||ySync?'':`<div class="ytt"><span>Untertitel <button class="ofb" data-act="yofs" data-v="0.2" aria-label="Untertitel früher">− früher</button> <b id="yofv">${fmtOfs(ytOfs())}</b> <button class="ofb" data-act="yofs" data-v="-0.2" aria-label="Untertitel später">später +</button></span>${lyrOf().trim()?'<button class="lnk" data-act="ysync">Untertitel-Zeiten setzen</button>':''}</div>`;
   const links=`<details class="ytl"><summary>Video ändern</summary><label>YouTube-Link<input class="in" data-ytl="v" value="${v?'https://youtu.be/'+v:''}" placeholder="https://www.youtube.com/watch?v=…" spellcheck="false" autocomplete="off"></label><label>Instrumental- oder Karaoke-Version (optional, für den Karaoke-Modus)<input class="in" data-ytl="i" value="${ytInst()?'https://youtu.be/'+ytInst():''}" placeholder="Link zur Version ohne Gesang" spellcheck="false" autocomplete="off"></label>${YTN[SG]&&ytInst()===YTI[SG]?`<p class="muted">${esc(YTN[SG])}</p>`:''}<p class="muted">${(YTD[SG]&&ytVid()!==YTD[SG])||(YTI[SG]&&ytInst()!==YTI[SG])?' <button class="lnk" data-act="ytdef">Vorgeschlagene Videos wiederherstellen</button>':''}</p></details>`;
-  return `<section class="wrap ytsec" id="ytsec"><h2>Video mit Untertiteln</h2>${main}${sub}${tools}${links}</section>`}
-function ytSecUI(open){const e=$('#ytsec');if(!e)return;const o=open||(e.querySelector('.ytl')||{}).open;e.outerHTML=ytSecHTML();if(o){const d=$('#ytsec .ytl');if(d)d.open=true}ytPlace();if(!LRS||LRS.phase==='pick')lrUI()}
+  return `<section class="wrap ytsec" id="ytsec"><h2>Video mit Untertiteln</h2>${main}${auBlob?'':lrPanel()}${sub}${tools}${links}</section>`}
+function ytSecUI(open){const e=$('#ytsec');if(!e)return;const o=open||(e.querySelector('.ytl')||{}).open;e.outerHTML=ytSecHTML();if(o){const d=$('#ytsec .ytl');if(d)d.open=true}ytPlace()}
 // ---------- Song anhören ----------
 // Der Song ist nicht Teil der App (Rechte bei SEGA): YouTube-Link oder eigene Datei, die nur im Browser bleibt.
 const ytU=(x='')=>'https://www.youtube.com/results?search_query='+encodeURIComponent(curS().q+x);
@@ -1713,9 +1714,11 @@ const IC_PLAY='<svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true
 const IC_PAUSE='<svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.4" fill="currentColor"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.4" fill="currentColor"/></svg>';
 function playerHTML(){const d=isFinite(AU.duration)?AU.duration:0,c=AU.currentTime||0;
   return `<div class="apl" id="apl"><input id="auf" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac" hidden>${auURL?`<div class="aprow"><button class="apb" data-act="aplay" aria-label="${AU.paused?'Song abspielen':'Song pausieren'}">${AU.paused?IC_PLAY:IC_PAUSE}</button><div class="apm"><b class="apn" title="${esc(auName)}">${esc(auName)}</b><input id="aus" class="aus" type="range" min="0" max="${d.toFixed(1)}" step="0.1" value="${c.toFixed(1)}" aria-label="Position im Song" style="--p:${d?(c/d*100).toFixed(1):0}%"><span class="aut" id="aut">${fmtT(c)} / ${fmtT(d)}</span></div></div>
-  <div class="apx"><button class="lnk" data-act="apick">Andere Datei</button><button class="lnk" data-act="aclr">Entfernen</button><a class="lnk" href="${ytU()}" target="_blank" rel="noopener">Auf YouTube suchen</a></div>`
+  <div class="apx"><button class="lnk" data-act="apick">Andere Datei</button><button class="lnk" data-act="aclr">Entfernen</button><a class="lnk" href="${ytU()}" target="_blank" rel="noopener">Auf YouTube suchen</a></div>${auBlob?lrPanel():''}`
   :`<div class="apx first"><a class="btn song" href="${ytU()}" target="_blank" rel="noopener">Song auf YouTube anhören</a><button class="btn ghost" data-act="apick">Eigene Song-Datei abspielen</button></div><p class="muted apt">© ${SG==='baka'?'SEGA':'Rechteinhaber'}</p>`}</div>`}
-function apUI(){const el=$('#apl');if(el)el.outerHTML=playerHTML();lrUI()}
+function apUI(){const el=$('#apl');if(el)el.outerHTML=playerHTML();lrPlace();lrUI()}
+// Die Zeile „Erst einmal genießen“ steht am Player, wenn es eine eigene Datei gibt, sonst beim Video
+function lrPlace(){const y=$('#ytsec');if(!y)return;const e=y.querySelector('#lrp');if(auBlob){if(e)e.remove()}else if(!e){const m=y.querySelector('h2');if(m&&m.nextElementSibling)m.nextElementSibling.insertAdjacentHTML('afterend','<div id="lrp" hidden></div>')}}
 function apTime(){lyFollow();const r=$('#aus'),t=$('#aut');if(!r||!t)return;const d=isFinite(AU.duration)?AU.duration:0;
   if(document.activeElement!==r||!r.matches(':active')){r.max=d.toFixed(1);r.value=AU.currentTime.toFixed(1)}r.style.setProperty('--p',(d?AU.currentTime/d*100:0).toFixed(1)+'%');t.textContent=fmtT(AU.currentTime)+' / '+fmtT(d)}
 AU.addEventListener('play',apUI);AU.addEventListener('pause',apUI);AU.addEventListener('ended',apUI);AU.addEventListener('loadedmetadata',apUI);AU.addEventListener('timeupdate',apTime);
@@ -1982,12 +1985,13 @@ const A={
   lyl:v=>{const i=+v,l=lyLines()[i];lyCur=i;if(l&&l.t!=null&&auURL){AU.currentTime=l.t;apTime()}document.querySelectorAll('.lyl.cur').forEach(e=>e.classList.remove('cur'));document.querySelectorAll(`.lyl[data-v="${i}"]`).forEach(e=>e.classList.add('cur'))},
   lyed:()=>{lyEdit=true;lyDel=false;render();const t=$('#lyta');if(t)t.focus()},
   lycancel:()=>{lyEdit=false;lyDel=false;render()},
-  lrec:()=>{if(LRS&&LRS.sid===SG){if(LRS.phase==='done')return lrShow();if(lrBusy(LRS))return}
-    else if(lrBusy(LRS))return toast(`${LRS.phase==='done'?'Ein erkannter Liedtext wartet noch':'Die Erkennung läuft noch'} bei „${(SGI[LRS.sid]||{}).t||''}“.`);
-    LRS=LRS&&LRS.sid===SG?null:{sid:SG,phase:'pick'};lrSeq++;lrUI()},lrshow:()=>lrShow(),
-  lrsrc:v=>{if(LRS&&LRS.sid!==SG)return;lrStart(v)},
-  lrok:()=>{S.opt.lrok=true;save();if(LRS)lrStart(LRS.src)},
-  lrstop:()=>{if(LRS&&LRS.phase==='rec'&&LRS.recDone)return LRS.recDone();lrStop()},lrcancel:()=>lrStop(),
+  lrgo:async()=>{if(lrBusy(LRS)){if(LRS.sid!==SG)toast(`Gerade entstehen Untertitel für „${(SGI[LRS.sid]||{}).t||''}“.`);return}
+    const x=LRS={sid:SG,src:auBlob?'file':'tab',phase:'prep'};lrSeq++;lrUI();
+    if(!S.opt.lrok){x.m=x.m||await lrPick();if(LRS===x)lrSetX(x,{phase:'ask'});return}lrGo(x)},
+  lrno:()=>{const x=LRS;lrSeq++;LRS=null;lrUI();if(x)lrListen(x.src,x.sid)},
+  lyfix:()=>{const ls=lrParse(lyrOf());if(ls.length)rOpen(SG,ls,'fix')},
+  lrok:()=>{S.opt.lrok=true;save();if(LRS)lrGo(LRS)},
+  lrstop:()=>lrStop(),
   lrdel:async()=>{if(LRS)lrStop();try{if('caches' in window)await caches.delete('transformers-cache')}catch(e){}S.opt.lrok=false;save();rD();toast('Erkennungsmodell gelöscht.')},
   rplay:v=>rvPlay(+v),rsh:v=>{const[i,d]=rvI(v);rvShift(i,d)},rsplit:v=>rvSplit(+v),rmerge:v=>rvMerge(+v),rdel:v=>{RV.lines.splice(+v,1);rR()},
   rsug:v=>{const[i,k]=rvI(v);rvSugApply(i,k)},rsave:()=>rvSave(),rclose:()=>{if(!RV.drop){RV.drop=true;RV.ask=false;return rR()}rvClose()},
