@@ -1477,6 +1477,33 @@ function lySection(){const has=lyrOf().trim(),ed=lyEdit||!has;
   const sg=curS(),dd=x=>'https://duckduckgo.com/?q='+encodeURIComponent(x),lk=(u,t)=>`<a class="lyk" href="${u}" target="_blank" rel="noopener noreferrer">${t}</a>`;
   const find=`<div class="lyf"><span>Liedtext finden</span>${lk(dd(sg.q+' 歌詞'),'Japanisch')}${lk(dd(sg.q+' lyrics romaji'),'Mit Romaji')}${lk('https://genius.com/search?q='+encodeURIComponent(sg.q),'Genius')}</div>`;
   return `<section class="lys"><div class="lyhd"><h2>Liedtext</h2>${has&&!ed?'<button class="lnk" data-act="lyed">Bearbeiten</button>':''}</div>${find}${body}</section>`}
+// ---------- Liedtext erkennen ----------
+// Die Erkennung läuft im Browser (lyrec-worker.js). Ton und erkannter Text verlassen das Gerät nicht.
+const LRW=30,LRO=5,LR_BAD=/ご視聴ありがとうございました|チャンネル登録|字幕/;
+function lrWins(n,sr){const d=n/sr,o=[];if(d<=LRW)return [{s:0,e:+d.toFixed(3)}];
+  for(let s=0;;s+=LRW-LRO){const e=Math.min(d,s+LRW);o.push({s,e:+e.toFixed(3)});if(e>=d)break}return o}
+// Segmente sind relativ zum Fenster. Aus der Überlappung zählt jeweils die Hälfte, die näher an der Fenstermitte liegt.
+function lrMerge(ws){const out=[];ws.forEach((w,i)=>{const lo=i?w.s+LRO/2:-Infinity,hi=i<ws.length-1?w.e-LRO/2:Infinity;
+    for(const g of w.segs){const t0=w.s+g.t0;if(t0>=lo&&t0<hi)out.push({t0:+t0.toFixed(2),t1:+(w.s+(g.t1==null?g.t0:g.t1)).toFixed(2),text:g.text})}});
+  return out.sort((a,b)=>a.t0-b.t0)}
+function lrClean(segs){const out=[];for(const g of segs){
+    const t=String(g.text||'').replace(/[♪♫～〜]/g,'').replace(/[（(\[［【][^）)\]］】]*[）)\]］】]/g,'').replace(/\s+/g,' ').trim();
+    if(!t||LR_BAD.test(t)||/(.{1,8}?)\1{4,}/u.test(t))continue;const n=out.length;if(n>=2&&out[n-1].txt===t&&out[n-2].txt===t)continue;out.push({t:g.t0,txt:t})}
+  return out}
+const lrWords=sid=>(SW[sid]||[]).map(id=>W[id]).filter(Boolean).map(w=>({id:w.id,kana:w.kana,kanji:w.kanji||''}));
+// Vorschläge: Stellen, die wie ein Song-Wort klingen (Kana gleich, ab 4 Zeichen auch ein Zeichen Abweichung), aber anders geschrieben sind
+function lrMatch(txt,ids){const h=hira(txt),c=[];
+  for(const id of ids){const w=W[id];if(!w)continue;const rd=hira(w.kana),to=w.kanji||w.kana,n=rd.length;if(n<2)continue;
+    for(let a=0;a+n<=txt.length;a++){const sg=h.slice(a,a+n),d=sg===rd?0:n>=4?lev(sg,rd):9;if(d<=1&&txt.slice(a,a+n)!==to)c.push({a,b:a+n,to,id,d})}}
+  c.sort((x,y)=>(y.b-y.a)-(x.b-x.a)||x.d-y.d||x.a-y.a);const r=[];
+  for(const x of c)if(!r.some(y=>x.a<y.b&&y.a<x.b))r.push(x);return r.sort((x,y)=>x.a-y.a).map(({a,b,to,id})=>({a,b,to,id}))}
+const lrTs=t=>{const cs=Math.round(Math.max(0,t)*100),m=Math.floor(cs/6000),s=cs%6000;return `[${String(m).padStart(2,'0')}:${String(Math.floor(s/100)).padStart(2,'0')}.${String(s%100).padStart(2,'0')}]`};
+const lrLrc=ls=>ls.map(l=>lrTs(l.t)+l.txt).join('\n');
+// 16 kHz Mono, auf Wunsch mit Stimmanhebung (Bandpass 150 bis 4500 Hz)
+async function lrPrep(buf,vocal){const ac=new OfflineAudioContext(1,Math.max(1,Math.ceil(buf.duration*16000)),16000),src=ac.createBufferSource();src.buffer=buf;let nd=src;
+  if(vocal)for(const[ty,f]of[['highpass',150],['lowpass',4500]]){const q=ac.createBiquadFilter();q.type=ty;q.frequency.value=f;nd.connect(q);nd=q}
+  nd.connect(ac.destination);src.start();return (await ac.startRendering()).getChannelData(0)}
+window.LR={wins:lrWins,merge:lrMerge,clean:lrClean,words:lrWords,match:lrMatch,lrc:lrLrc,prep:lrPrep};
 // ---------- YouTube-Player mit eigenen Untertiteln ----------
 // Läuft nur, wenn die App als Webseite geöffnet ist. In der Artifact-Vorschau sind eingebettete Player gesperrt.
 // Der Player ist immer sichtbar, so verlangt es YouTube: im Song-Tab, im Karaoke-Modus oder klein unten rechts.
