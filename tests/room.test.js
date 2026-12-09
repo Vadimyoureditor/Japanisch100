@@ -59,6 +59,17 @@ const hidden = (p, s) => p.$eval(s, e => e.hidden);
   // Antworten in Kana, Kanji und Romaji
   const r = await p.evaluate(() => [['上手！', 'how'], ['jouzu', 'how'], ['jōzu', 'how'], ['かんぱい', 'kanpai'], ['ポテトをください', 'order'], ['itterasshai', 'toilet'], ['arigatou', 'micout'], ['bye', 'micout']].map(([t, id]) => __kr.hit(t, id)));
   ok(JSON.stringify(r) === JSON.stringify([true, true, true, true, true, true, true, false]), 'Antworten in Kana, Kanji und Romaji zählen', JSON.stringify(r));
+  // Alle Szenen lassen sich zeigen und mit der Beispielantwort lösen
+  await p.click('.tab[data-v=song]').catch(() => {}); await p.click('.cov[data-v=baka]').catch(() => {}); await p.waitForSelector('#kroom');
+  const ids = await p.evaluate(() => __kr.KSC.map(s => s.id));
+  const badS = [];
+  for (const id of ids) { const r = await p.evaluate(id => { const sc = __kr.KSC.find(x => x.id === id); return { hit: __kr.hit(sc.s[0], id) && __kr.hit(sc.s[1], id), q: sc.q.length === 3 && sc.r.length === 3 }; }, id); if (!r.hit || !r.q) badS.push(id); }
+  ok(ids.length >= 26 && badS.length === 0, 'Alle Szenen: Beispielantwort (Kana und Romaji) wird akzeptiert', ids.length + ' ' + badS.join());
+  for (const id of ['food', 'score', 'bday', 'lost', 'call', 'dance', 'thirsty', 'loud', 'hard']) { await p.evaluate(id => __kr.start(id), id); await p.waitForTimeout(60); }
+  ok(!!(await p.$('#krsvg svg')), 'Neue Szenen zeichnen ohne Fehler');
+  await p.evaluate(() => __kr.start('bday')); await p.fill('#krin', 'otanjoubi omedetou'); await p.keyboard.press('Enter');
+  ok(/ありがとう/.test(await p.textContent('#krd')), 'Geburtstag: Glückwunsch in Romaji wird erkannt');
+  await p.click('#krd [data-act=krx]');
   ok(!errs.length, 'keine Fehler auf der Seite', JSON.stringify(errs));
   await b.close(); process.exit(fail);
 })();
