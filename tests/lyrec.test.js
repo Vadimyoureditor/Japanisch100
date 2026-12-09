@@ -192,12 +192,78 @@ async function review(b) {
   await ctx.close();
 }
 
+// YouTube-Schnittstelle nachgebildet (aus dem Player-Test)
+const YTMOCK=`(function(){window.__yt={loads:[],cues:[],block:{}};
+ window.YT={Player:function(id,o){const self=this,el=document.getElementById(id),f=document.createElement('iframe');f.id=id;f.__tag=Math.random();f.src='about:blank';el.replaceWith(f);window.__yt.p=self;window.__yt.host=o.host;window.__yt.made=(window.__yt.made||0)+1;
+  let st=-1,t0=0,base=0,vid=o.videoId;const now=()=>performance.now()/1000,cur=()=>st===1?base+(now()-t0):base,fire=x=>{st=x;o.events.onStateChange&&o.events.onStateChange({data:x})};
+  self.vid=()=>vid;self.getCurrentTime=()=>cur();self.getDuration=()=>240;self.getPlayerState=()=>st;
+  self.playVideo=()=>{if(window.__yt.block[vid]){o.events.onError({data:150});return}t0=now();fire(1)};
+  self.pauseVideo=()=>{base=cur();fire(2)};self.seekTo=x=>{base=x;t0=now()};
+  self.loadVideoById=x=>{vid=x.videoId;base=x.startSeconds||0;t0=now();window.__yt.loads.push(vid+'@'+base.toFixed(1));fire(1)};
+  self.cueVideoById=x=>{vid=x.videoId;base=x.startSeconds||0;window.__yt.cues.push(vid);fire(5)};
+  setTimeout(()=>o.events.onReady&&o.events.onReady({target:self}),30)}};
+ setTimeout(()=>window.onYouTubeIframeAPIReady&&window.onYouTubeIframeAPIReady(),10)})();`;
+
+// Ton im Browser: nachgebildete Tab-Aufnahme (Oszillator statt echtem Ton) und nachgebildete YouTube-Schnittstelle
+const MOCKGDM = `(() => {
+  window.__lrAudio = true; window.__lrStreams = [];
+  if (!navigator.mediaDevices) Object.defineProperty(navigator, 'mediaDevices', { value: {} });
+  navigator.mediaDevices.getDisplayMedia = async (o) => {
+    window.__lrGdm = o;
+    const ac = new AudioContext(), osc = ac.createOscillator(), d = ac.createMediaStreamDestination(); osc.connect(d); osc.start();
+    const cv = document.createElement('canvas'), tr = [...cv.captureStream(1).getVideoTracks(), ...(window.__lrAudio ? d.stream.getAudioTracks() : [])];
+    const s = new MediaStream(tr); window.__lrStreams.push(s); return s;
+  };
+})();`;
+
+async function tabSrc(b) {
+  // Firefox: kein Tab-Ton
+  {
+    const ctx = await b.newContext({ userAgent: 'Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0' }), p = await ctx.newPage();
+    await p.goto(URL); await p.click('.tab[data-v=song]'); await p.click('.cov[data-v=baka]'); await p.click('[data-act=lrec]');
+    ok(await p.$eval('[data-act=lrsrc][data-v=tab]', e => e.disabled) && /Mit diesem Browser nur aus einer Song-Datei\./.test(await txt(p, '#lrp')), 'Firefox: Tab-Ton gesperrt, mit Hinweis');
+    await ctx.close();
+  }
+  const ctx = await b.newContext({ viewport: { width: 1200, height: 900 } }), p = await ctx.newPage(), errs = [];
+  p.on('pageerror', e => errs.push(e.message));
+  await ctx.route(/youtube\.com\/iframe_api/, r => r.fulfill({ status: 200, contentType: 'text/javascript', body: YTMOCK }));
+  await p.addInitScript(MOCKW); await p.addInitScript(MOCKGDM);
+  await p.addInitScript(() => { if (!sessionStorage.getItem('__i')) { localStorage.setItem('jp100.v1', JSON.stringify({ opt: { lrok: true } })); sessionStorage.setItem('__i', 1); } });
+  await p.goto(URL); await p.click('.tab[data-v=song]'); await p.click('.cov[data-v=baka]'); await p.waitForSelector('#sgd[data-sg=baka]');
+  await p.click('[data-act=lrec]');
+  ok(await p.$eval('[data-act=lrsrc][data-v=tab]', e => e.disabled) && /Erst das Video laden\./.test(await txt(p, '#lrp')), 'Ohne geladenes Video: Tab-Ton gesperrt, mit Hinweis');
+  await p.click('[data-act=ytok]'); await p.waitForFunction(() => window.__yt && window.__yt.p);
+  await p.waitForFunction(() => { const e = document.querySelector('[data-act=lrsrc][data-v=tab]'); return e && !e.disabled; });
+  ok(true, 'Mit geladenem Video ist Tab-Ton frei');
+  await p.evaluate(() => { window.__yt.p.getCurrentTime = () => 1.0; window.__lrSegs = [[{ t0: 2, t1: 4, text: 'こどもね' }]]; });
+  await p.click('[data-act=lrsrc][data-v=tab]');
+  await p.waitForFunction(() => /Aufnahme/.test(document.querySelector('#lrp').textContent));
+  const g = await p.evaluate(() => ({ loads: window.__yt.loads, o: window.__lrGdm }));
+  ok(g.loads.some(x => x.endsWith('@0.0')), 'Video startet am Anfang', JSON.stringify(g.loads));
+  ok(g.o && g.o.preferCurrentTab === true && g.o.audio && g.o.audio.echoCancellation === false, 'Aufnahme fragt den eigenen Tab mit Ton an', JSON.stringify(g.o));
+  await p.waitForTimeout(1200);
+  await p.click('[data-act=lrstop]');
+  await p.waitForSelector('#ov:not([hidden]) .rvl');
+  const t = await p.$$eval('#ov .rvl b', a => a.map(e => e.textContent));
+  ok(t[0] === '0:03.0', 'Zeiten beziehen sich auf die Videozeit (Start bei 1,0 s)', JSON.stringify(t));
+  ok(await p.evaluate(() => window.__lrStreams.every(s => s.getTracks().every(t => t.readyState === 'ended'))), 'Nach der Aufnahme sind alle Spuren beendet');
+  await p.click('[data-act=rclose]'); await p.click('[data-act=rclose]');
+  // Ohne Audiospur
+  await p.evaluate(() => { window.__lrAudio = false; window.__lrWorkers = 0; });
+  await p.click('[data-act=lrec]'); await p.click('[data-act=lrsrc][data-v=tab]');
+  await p.waitForFunction(() => /Ohne Ton geht es nicht/.test(document.querySelector('#lrp').textContent));
+  ok(/Bitte ‚Tab-Audio teilen‘ anhaken\./.test(await txt(p, '#lrp')) && await p.evaluate(() => window.__lrWorkers) === 0, 'Ohne Audiospur: Hinweis, keine Erkennung');
+  ok(!errs.length, 'keine Fehler auf der Seite (Tab-Ton)', JSON.stringify(errs));
+  await ctx.close();
+}
+
 (async () => {
   const b = await chromium.launch();
   try {
     await logic(b);
     await flow(b);
     await review(b);
+    await tabSrc(b);
   } finally { await b.close(); }
   process.exit(fail);
 })();
