@@ -190,11 +190,23 @@ main{overflow:auto;position:relative}
 .drawer{border:3px solid var(--ink);border-top-width:6px;border-radius:0 0 12px 12px;height:52px;display:grid;place-items:center;font-weight:900;font-size:20px;background:var(--bg);font-variant-numeric:tabular-nums}
 .bx small{display:block;min-height:2.6em;margin-top:6px;font-weight:700;color:var(--mut);font-size:13px;line-height:1.25}
 .dueN{font-size:clamp(48px,8vw,72px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
-.fc{perspective:1200px;width:100%;height:min(56vh,420px);cursor:pointer;position:relative}
-.fc .in{position:absolute;inset:0;transition:transform .45s;transform-style:preserve-3d}
+.fc{perspective:1400px;width:100%;height:min(56vh,420px);cursor:pointer;position:relative}
+.fc .in{position:absolute;inset:0;transition:transform .6s cubic-bezier(.3,1.3,.45,1);transform-style:preserve-3d}
 .fc.on .in{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;border:2px solid var(--line);border-bottom-width:6px;box-shadow:inset 0 12px 0 var(--ai);background:var(--bg);display:grid;place-content:safe center;text-align:center;padding:20px;gap:6px;overflow:auto}
-.song .face{box-shadow:inset 0 12px 0 var(--song)}
+.face{--top:var(--ai);position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;border:1px solid var(--line);
+  box-shadow:inset 0 12px 0 var(--top),0 1px 0 var(--line),0 26px 44px -22px var(--csh),0 6px 14px -6px var(--csh);
+  background:linear-gradient(170deg,var(--bg) 55%,color-mix(in srgb,var(--bg) 93%,var(--ink)));display:grid;place-content:safe center;text-align:center;padding:20px;gap:6px;overflow:auto}
+.song .face{--top:var(--song)}
+/* stapel: bis zu drei karten liegen versetzt dahinter */
+.stk{--csh:light-dark(rgba(20,26,48,.34),rgba(0,0,0,.75));position:relative;width:100%;height:min(56vh,420px);margin-bottom:34px}
+.stk .fc{position:absolute;inset:0;height:auto;z-index:3;animation:stkin .38s cubic-bezier(.2,.8,.25,1)}
+.sk{position:absolute;inset:0;border-radius:22px;border:1px solid var(--line);background:linear-gradient(170deg,var(--bg) 40%,color-mix(in srgb,var(--bg) 90%,var(--ink)));
+  box-shadow:inset 0 12px 0 color-mix(in srgb,var(--top,var(--ai)) 70%,var(--bg)),0 18px 30px -20px var(--csh),0 3px 8px -4px var(--csh);
+  transform-origin:50% 100%;transform:translateY(calc(var(--k)*13px)) scale(calc(1 - var(--k)*.045)) rotate(calc(var(--r)*1deg));transition:transform .38s cubic-bezier(.2,.8,.25,1)}
+.stk.song .sk{--top:var(--song)}
+@media (max-width:600px){.stk{height:min(50vh,420px);margin-bottom:30px}}
+@keyframes stkin{from{transform:translateY(13px) scale(.955) rotate(-1.2deg)}}
+@media (prefers-reduced-motion: reduce){.stk .fc{animation:none}.fc .in{transition:none}}
 .back{transform:rotateY(180deg)}
 .fk{font-size:clamp(40px,9vw,64px);font-weight:900;line-height:1.15;overflow-wrap:anywhere}
 .fd{font-size:clamp(28px,5vw,40px);font-weight:900;line-height:1.15}
@@ -1189,7 +1201,7 @@ function rC(){const ov=$('#ov');
   if(C.end){const g=C.res[2]+C.res[3],tm=Object.keys(S.cards).filter(id=>inMix(id)&&S.cards[id].due===plus(1)).length;
     ov.innerHTML=topBar(1,'Fertig',false)+`<div class="lb"><div class="end">${endSign('Stapel geschafft')}<div class="tiles"><div><b>${C.n}</b><span>Karten</span></div><div><b>${g}</b><span>${C.sw?'Richtig':'Gewusst'}</span></div><div><b>${C.res[0]}</b><span>${C.sw?'Falsch':'Nochmal'}</span></div><div><b>+${C.xp}</b><span>XP</span></div></div><p class="muted">${C.free?'Freies Training ändert deinen Lernplan nicht.':tm?`Morgen sind ${tm} Karten fällig.`:'Morgen ist nichts fällig. Weiter mit der nächsten Lektion?'}</p></div></div><div class="lf" id="ovf"><div><div class="fb"></div><button class="btn" data-act="close">Fertig</button></div></div>`;return}
   const id=C.q[C.i],w=W[id],c=S.cards[id],[f,b]=face(w);
-  ov.innerHTML=topBar(C.i/C.q.length,`${Math.min(C.i+1,C.q.length)} / ${C.q.length}`,false)+`<div class="lb" id="ovb"><div><span class="badge">${C.free?'Freies Training · ':''}Fach ${c?c.b:1} von 5${w.song?' · '+esc(SGI[w.song].t):''}</span><div class="fc${w.song?' song':''}" id="fc" role="button" tabindex="0" aria-label="Karte umdrehen"><div class="in"><div class="face">${f}</div><div class="face back">${b}</div></div>${C.sw?'<span class="swr">Richtig</span><span class="swl">Falsch</span>':''}</div></div></div>`+footC();if(S.opt.dir==='jp')auto(id)}
+  ov.innerHTML=topBar(C.i/C.q.length,`${Math.min(C.i+1,C.q.length)} / ${C.q.length}`,false)+`<div class="lb" id="ovb"><div><span class="badge">${C.free?'Freies Training · ':''}Fach ${c?c.b:1} von 5${w.song?' · '+esc(SGI[w.song].t):''}</span><div class="stk${w.song?' song':''}">${[3,2,1].filter(k=>k<=C.q.length-C.i-1).map(k=>`<div class="sk" style="--k:${k};--r:${[0,-1.6,1.9,-2.6][k]}" aria-hidden="true"></div>`).join('')}<div class="fc${w.song?' song':''}" id="fc" role="button" tabindex="0" aria-label="Karte umdrehen"><div class="in"><div class="face">${f}</div><div class="face back">${b}</div></div>${C.sw?'<span class="swr">Richtig</span><span class="swl">Falsch</span>':''}</div></div></div></div>`+footC();if(S.opt.dir==='jp')auto(id)}
 function flip(){if(!C||C.flip||C.end)return;C.flip=true;$('#fc').classList.add('on');auto(C.q[C.i]);$('#ovf').outerHTML=footC()}
 function fly(r){const fc=$('#fc');if(!C||!C.flip||C.flying)return;C.flying=true;sfx(r?'ok':'bad');
   if(!fc||matchMedia('(prefers-reduced-motion: reduce)').matches){C.flying=false;return rate(r)}
