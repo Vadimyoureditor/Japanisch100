@@ -18,6 +18,7 @@ Eine Lern-App für japanische Alltagswörter und Karaoke-Songs, als einzelne HTM
   - **Mit eigener Song-Datei:** Zwischen „Mit Gesang“, „Gesang leise“ und „Instrumental“ lässt sich ohne Stocken umschalten. Fehlt eine Instrumental-Datei, filtert die App die Stimme heraus.
   - **Mit YouTube:** Video und Liedtext laufen zusammen. Ist zusätzlich eine Karaoke-Version eingetragen, wechselt die App beim Umschalten zwischen den beiden Videos.
 - **Karaoke durch Anhören freischalten:** Ein neuer Song wird zuerst einmal ganz angehört (▶ Song anhören). Dabei erkennt die App den japanischen Text einmalig im eigenen Browser, aus der eigenen Song-Datei oder aus dem Ton des Tabs (auch YouTube). Jedes Tonstück wird an seiner Stelle im Video einsortiert, Pausieren, Spulen oder langes Laden verschieben also nichts. Wer etwa 85 % des Songs gehört hat, schaltet Karaoke frei, und die Untertitel laufen ab dann mit. Gespult zählt nicht als gehört.
+- **Romaji zum Mitsingen:** Erkannte Liedtexte bekommen automatisch eine Lesehilfe in lateinischer Schrift (Zerlegung mit kuromoji im Browser), damit man auch ohne japanische Schrift mitsingen kann.
 - **Videos:** Eigener Tab mit ausgewählten YouTube-Lernvideos, direkt eingebettet und untereinander, links Titel und worum es geht. Gezählt wird die echte Abspielzeit, XP gibt es fürs Anschauen; pro 15 Minuten dürfen 2 Minuten fehlen, etwa für Werbung. Dazu empfehlenswerte Kanäle.
 - **Vorlesen, Töne, Lernserie, Tagesziel, heller und dunkler Modus und Tastatursteuerung.**
 
@@ -50,6 +51,7 @@ Songs, Cover und Liedtexte sind nicht Teil dieses Repositorys. Eigene Song- und 
 ## Fremde Bibliotheken
 
 - `vendor/transformers/`: [transformers.js](https://github.com/huggingface/transformers.js) 4.3.2 (Apache-2.0) und die WebAssembly-Dateien von [onnxruntime-web](https://github.com/microsoft/onnxruntime) (MIT) für „Liedtext erkennen“. Sie liegen im Repo, damit die Seite dafür keinen fremden Server braucht. Lizenztexte: `vendor/transformers/LICENSE`.
+- `vendor/kuromoji/`: [kuromoji.js](https://github.com/takuyaa/kuromoji.js) 0.1.2 (Apache-2.0) mit dem Wörterbuch mecab-ipadic, für die Romaji der erkannten Liedtexte. Lizenz und Hinweise: `vendor/kuromoji/LICENSE`, `vendor/kuromoji/NOTICE.md`.
 
 ## GitHub Pages einschalten
 

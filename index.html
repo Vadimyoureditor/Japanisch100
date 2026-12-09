@@ -984,7 +984,7 @@ function header(){
   document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-current',b.dataset.v===tab?'page':'false'));
 }
 const footHTML=()=>`<footer class="foot"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="https://github.com/Vadimyoureditor/Japanisch100" target="_blank" rel="noopener">Quellcode</a></footer>`;
-function render(){header();const v=$('#view');v.innerHTML=(tab==='learn'?vLearn():tab==='train'?vTrain():tab==='cards'?vCards():tab==='song'?vSong():tab==='kana'?vKana():tab==='vids'?vidHTML():vWords())+footHTML();if(tab==='song'){animK();lyScroll();ytInit();ytSync()}if(tab==='vids')vidMount();ytPlace()}
+function render(){header();const v=$('#view');v.innerHTML=(tab==='learn'?vLearn():tab==='train'?vTrain():tab==='cards'?vCards():tab==='song'?vSong():tab==='kana'?vKana():tab==='vids'?vidHTML():vWords())+footHTML();if(tab==='song'){animK();lyScroll();ytInit();ytSync();if((S.lyra||{})[SG])lrRoFill(SG)}if(tab==='vids')vidMount();ytPlace()}
 
 function stop(n,i,ci){
   const op=open(i),dn=!!S.done[n.id],cu=i===ci,sg=isSong(n);
@@ -1546,7 +1546,7 @@ function lrPanel(){const x=LRS&&LRS.sid===SG?LRS:null,no='<button class="lnk lrx
   if(x.phase==='ask')in_=`<span>Untertitel mitschreiben? Dein Browser lädt dafür einmalig ein Sprachmodell von Hugging Face (ca. ${x.m.mb} MB).</span><button class="lnk" data-act="lrok">Ja</button><button class="lnk" data-act="lrno">Nein</button><a class="lnk" href="datenschutz.html#erkennen" target="_blank" rel="noopener">Datenschutz</a>`;
   else if(x.phase==='err')in_=x.msg==='web'?`<span>Untertitel entstehen nur auf der <a href="${PAGES}" target="_blank" rel="noopener">Webseite</a>.</span>${no}`:`<span>${esc(x.msg)}</span>${no}`;
   else if(x.phase==='rec')in_=`<span role="status">♪</span>${no}`;
-  else{const pc=x.phase==='dl'?Math.round((x.pct||0)*.4):x.phase==='run'?Math.round(40+(x.i-1)/x.n*60):0;
+  else{const pc=x.phase==='dl'?Math.round((x.pct||0)*.4):x.phase==='run'?Math.round(40+(x.i-1)/x.n*60):x.phase==='ro'?99:0;
     in_=`<span role="status">Untertitel entstehen …${pc?` ${pc} %`:''}</span>${no}`}
   return `<div id="lrp" class="lrq">${in_}</div>`}
 function lrUI(){const e=$('#lrp');if(e)e.outerHTML=lrPanel()}
@@ -1575,12 +1575,26 @@ function lrGo(x){if(x.src==='tab'){const y=$('#ytsec');if(y)y.scrollIntoView({be
 // Eigene Datei: beim ersten Abspielen eines Songs ohne Liedtext still im Hintergrund mitschreiben
 function lrAutoFile(){if(!auBlob||LRS||!lrNeed()||lrDecl[SG])return;A.lrgo()}
 // Ergebnis direkt übernehmen: Vorschläge aus den Song-Wörtern anwenden, als LRC speichern
-function lrAuto(x,lines){const ws=SW[x.sid]||[];
+async function lrAuto(x,lines,run){const ws=SW[x.sid]||[];
   const out=lines.map(l=>{let t=l.txt;for(const m of LR.match(t,ws).reverse())t=t.slice(0,m.a)+m.to+t.slice(m.b);return {t:l.t,txt:t}});
+  lrSetX(x,{phase:'ro'});const ro=await lrRomaji(out.map(l=>l.txt));if(run!==lrSeq)return;if(ro)out.forEach((l,i)=>{l.txt=lrWithRo(l.txt,ro[i])});
   LRS=null;if(lyrOf(x.sid).trim()){lrUI();return toast('Es gibt schon einen Liedtext, die neuen Untertitel wurden nicht übernommen.')}
   if(heard(x.sid)){S.lyrs[x.sid]=LR.lrc(out);S.lyra=S.lyra||{};S.lyra[x.sid]=1;if(x.sid===SG){LY=null;lyCur=-1}}else{S.lyrp=S.lyrp||{};S.lyrp[x.sid]=LR.lrc(out)}save();
   if(tab==='song'&&!L&&!C&&!K&&!KA)render();else lrUI()}
-const lrParse=txt=>txt.split(/\r?\n/).map(r=>r.match(/^\[(\d+):(\d+(?:\.\d+)?)\](.*)$/)).filter(Boolean).map(m=>({t:+m[1]*60+ +m[2],txt:m[3]}));
+// Lesehilfe in Romaji (romaji-worker.js, Wörterbuch im Repo): damit man auch ohne japanische Schrift mitsingen kann
+let roW=null,roSeq=0;const roWait={},roDone={};
+function lrRomaji(lines){return new Promise(res=>{try{
+  if(!roW){roW=new Worker('romaji-worker.js');roW.onmessage=e=>{const f=roWait[e.data.id];if(f){delete roWait[e.data.id];f(e.data.ro||null)}};
+    roW.onerror=e=>{if(e&&e.preventDefault)e.preventDefault();for(const k in roWait){roWait[k](null);delete roWait[k]}roW=null}}
+  const id=++roSeq;roWait[id]=res;roW.postMessage({id,lines});setTimeout(()=>{if(roWait[id]){delete roWait[id];res(null)}},90000)}catch(e){res(null)}})}
+const lrWithRo=(txt,ro)=>ro?txt+' | '+ro:txt;
+// Erkannte Texte ohne Lesehilfe (ältere Stände oder nach dem Korrigieren) nachträglich ergänzen
+async function lrRoFill(sid){if(roDone[sid])return;roDone[sid]=1;const raw=lyrOf(sid),ls=raw.split(/\r?\n/),idx=[],txt=[];
+  ls.forEach((r,i)=>{const m=r.match(/^(\[[^\]]+\])(.*)$/);if(m&&m[2].trim()&&!m[2].includes('|')){idx.push(i);txt.push(m[2].trim())}});if(!txt.length)return;
+  const ro=await lrRomaji(txt);if(!ro||lyrOf(sid)!==raw)return;
+  idx.forEach((i,k)=>{if(ro[k]){const m=ls[i].match(/^(\[[^\]]+\])(.*)$/);ls[i]=m[1]+lrWithRo(m[2].trim(),ro[k])}});
+  S.lyrs[sid]=ls.join('\n');if(sid===SG){LY=null;lyCur=-1}save();if(tab==='song'&&sid===SG&&!L&&!C&&!K&&!KA&&!RV)render()}
+const lrParse=txt=>txt.split(/\r?\n/).map(r=>r.match(/^\[(\d+):(\d+(?:\.\d+)?)\](.*)$/)).filter(Boolean).map(m=>({t:+m[1]*60+ +m[2],txt:m[3].split('|')[0].trim()}));
 async function lrStart(src){if(!LRS)LRS={sid:SG};const x=LRS,run=++lrSeq;lrSetX(x,{src,phase:'prep',msg:''});x.m=x.m||await lrPick();if(run!==lrSeq)return;
   if(!S.opt.lrok)return lrSetX(x,{phase:'ask'});
   if(src==='file'){let audio;try{const buf=await new OfflineAudioContext(1,1,16000).decodeAudioData(await auBlob.arrayBuffer());audio=await LR.prep(buf,true)}
@@ -1619,7 +1633,7 @@ async function lrRun(audio,offset,run,x){if(run!==lrSeq)return;const m=x.m,ws=LR
     if(run!==lrSeq)return;
     const lines=LR.clean(LR.merge(res)).map(l=>({t:+(l.t+offset).toFixed(2),txt:l.txt}));
     if(!lines.length)return lrSetX(x,{phase:'err',msg:'Kein Gesang erkannt.'});
-    lrAuto(x,lines)}
+    lrAuto(x,lines,run)}
   catch(e){if(run!==lrSeq)return;
     lrSetX(x,{phase:'err',msg:loaded?'Die Erkennung ist fehlgeschlagen.':location.href.startsWith(PAGES)?'Das Sprachmodell ließ sich nicht laden. Prüfe die Internetverbindung.':'web'})}
   finally{w.terminate();if(x.w===w)x.w=null}}
@@ -1650,7 +1664,7 @@ function rvSplit(i){const ls=RV.lines,l=ls[i],e=$(`[data-ri="${i}"]`),c=e?e.sele
 function rvMerge(i){const ls=RV.lines;if(!ls[i+1])return;ls[i].txt=ls[i].txt+ls[i+1].txt;ls.splice(i+1,1);rR()}
 function rvSugApply(i,k){const l=RV.lines[i],m=LR.match(l.txt,SW[RV.sid]||[])[k];if(!m)return;l.txt=l.txt.slice(0,m.a)+m.to+l.txt.slice(m.b);rR()}
 function rvSave(){if(!RV.fix&&lyrOf(RV.sid).trim()&&!RV.ask){RV.ask=true;RV.drop=false;return rR()}
-  S.lyrs[RV.sid]=LR.lrc(RV.lines.filter(l=>l.txt.trim()));LY=null;lyCur=-1;lyEdit=false;lyDel=false;save();rvClose();render();toast('Liedtext gespeichert.')}
+  S.lyrs[RV.sid]=LR.lrc(RV.lines.filter(l=>l.txt.trim()));roDone[RV.sid]=0;setTimeout(()=>lrRoFill(RV?RV.sid:SG),0);LY=null;lyCur=-1;lyEdit=false;lyDel=false;save();rvClose();render();toast('Liedtext gespeichert.')}
 function rvClose(){clearTimeout(rvT);RV=null;$('#ov').hidden=true;$('#ov').innerHTML=''}
 // ---------- YouTube-Player mit eigenen Untertiteln ----------
 // Läuft nur, wenn die App als Webseite geöffnet ist. In der Artifact-Vorschau sind eingebettete Player gesperrt.
