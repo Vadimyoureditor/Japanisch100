@@ -515,6 +515,33 @@ a.lnk{display:inline-flex;align-items:center;text-decoration:none}
 .etq{margin-top:16px}
 .etq ul{margin:10px 0 0;padding-left:20px;display:grid;gap:6px}
 /* YouTube */
+/* Karaoke-Raum */
+.kroom{position:relative;width:100%;box-sizing:border-box;max-width:760px;margin:0 auto;aspect-ratio:1000/760;border-radius:18px;overflow:hidden;border:3px solid #1d1a22;background:#2b2145}
+#krsvg,.krs{position:absolute;inset:0;width:100%;height:100%;display:block}
+.krscr{position:absolute;left:18%;top:6.579%;width:64%;height:47.368%;display:grid;overflow:auto}
+.krscr .ytslot{max-width:none;width:100%;height:100%;aspect-ratio:auto;border-radius:4px}
+.krscr .ytoff{background:transparent;border:0;color:#eee;max-width:none;margin:0;padding:10px 14px;align-content:center;font-size:14px;gap:8px;border-radius:0}
+.krscr .ytoff a:not(.btn){color:#9fd3ff}
+.krscr .ytoff,.krscr .yte{font-size:clamp(11px,2.3vw,14px)}.krscr .btn{min-height:0;padding:7px 14px;font-size:clamp(12px,2.3vw,15px)}
+.krt{font:900 30px 'Zen Maru Gothic',sans-serif;fill:#ffd34d;stroke:#1d1a22;stroke-width:6px;paint-order:stroke}
+.krl{font:800 13px Nunito,sans-serif;fill:#8d86a3;text-anchor:middle;letter-spacing:3px}
+.kroom .fb{visibility:hidden}
+.kroom.on .kb.fa{animation:kfa .9s steps(1) infinite}.kroom.on .kb.fb{animation:kfb .9s steps(1) infinite}
+.kroom .kx.fa{animation:kfa .6s steps(1) infinite}.kroom .kx.fb{animation:kfb .6s steps(1) infinite}
+@keyframes kfa{0%{visibility:visible}50%{visibility:hidden}}
+@keyframes kfb{0%{visibility:hidden}50%{visibility:visible}}
+@media (prefers-reduced-motion:reduce){.kroom .fa{animation:none!important;visibility:visible!important}.kroom .fb{animation:none!important;visibility:hidden!important}}
+.krd{position:relative;width:100%;box-sizing:border-box;max-width:760px;margin:12px auto 0;background:var(--card);border:3px solid #1d1a22;border-radius:18px;padding:14px 48px 14px 18px;box-shadow:0 5px 0 #1d1a22}
+.krd p{margin:0}
+.krn{font-size:14px;color:var(--mut);margin-bottom:2px!important}.krn b{color:var(--ink);font-size:16px}
+.krq{font-size:clamp(20px,3vw,26px);font-weight:800;line-height:1.35}
+.krr{color:var(--mut);font-weight:700}.krde{font-weight:700;margin-bottom:10px!important}
+.krme{color:var(--mut);font-weight:700;margin-bottom:8px!important}
+.kra{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.kra .in{flex:1 1 120px;min-width:0}
+.krmic{padding-inline:12px}.krmic svg{width:22px;height:22px}
+.krm,.krh{margin-top:8px!important}.krm{font-weight:700}.krd .lnk{margin-top:8px}
+.krx{position:absolute;top:8px;right:8px;width:36px;height:36px;border:0;background:none;font-size:26px;line-height:1;color:var(--mut);cursor:pointer;border-radius:10px}
+.krx:hover{background:var(--line)}
 .ytsec{margin-top:6px}
 .ytslot{position:relative;width:100%;max-width:760px;aspect-ratio:16/9;margin:0 auto;border-radius:16px;overflow:hidden;background:#15131a;display:grid;place-items:center}
 .yte{display:grid;gap:12px;justify-items:center;text-align:center;padding:16px;color:#eee;font-weight:700}
@@ -908,7 +935,7 @@ fire:'<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path 
 
 // ---------- Speicher ----------
 const KEY='jp100.v1';
-const fresh=()=>({xp:0,streak:0,last:'',day:'',dayXp:0,goal:30,done:{},cards:{},kana:{},kday:{},lyrs:{},vid:{},vt:null,yt:{},yofs:{},opt:{ro:true,au:true,dir:'jp',mix:true,auto:true,dvt:false,rate:'n',voice:'',sw:true,sfx:true,ks:'h',lrok:false},tr:{u:[0],m:'mix',n:20}});
+const fresh=()=>({xp:0,streak:0,last:'',day:'',dayXp:0,goal:30,done:{},cards:{},kana:{},kday:{},lyrs:{},vid:{},vt:null,yt:{},yofs:{},opt:{ro:true,au:true,dir:'jp',mix:true,auto:true,dvt:false,rate:'n',voice:'',sw:true,sfx:true,ks:'h',lrok:false,krs:true},tr:{u:[0],m:'mix',n:20}});
 const load=()=>{const d=fresh();try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&typeof v==='object'){const r={...d,...v,opt:{...d.opt,...(v.opt||{})}};r.lyrs={...(r.lyrs||{})};if(r.lyr){if(!r.lyrs.baka)r.lyrs.baka=r.lyr}delete r.lyr;return r}}catch(e){}return d};
 let S=load();SG=SGI[S.opt.song]?S.opt.song:'baka';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -984,7 +1011,7 @@ function header(){
   document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-current',b.dataset.v===tab?'page':'false'));
 }
 const footHTML=()=>`<footer class="foot"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="https://github.com/Vadimyoureditor/Japanisch100" target="_blank" rel="noopener">Quellcode</a></footer>`;
-function render(){header();const v=$('#view');v.innerHTML=(tab==='learn'?vLearn():tab==='train'?vTrain():tab==='cards'?vCards():tab==='song'?vSong():tab==='kana'?vKana():tab==='vids'?vidHTML():vWords())+footHTML();if(tab==='song'){animK();lyScroll();ytInit();ytSync();if((S.lyra||{})[SG])lrRoFill(SG)}if(tab==='vids')vidMount();ytPlace()}
+function render(){header();const v=$('#view');v.innerHTML=(tab==='learn'?vLearn():tab==='train'?vTrain():tab==='cards'?vCards():tab==='song'?vSong():tab==='kana'?vKana():tab==='vids'?vidHTML():vWords())+footHTML();if(tab==='song'){animK();lyScroll();ytInit();ytSync();if((S.lyra||{})[SG])lrRoFill(SG);if(KR.sang===SG&&!KR.sc&&S.opt.krs){KR.sang='';krStart(Math.random()<.6?KSC.find(x=>x.id==='jozu'):krPick('post'))}}if(tab==='vids')vidMount();ytPlace()}
 
 function stop(n,i,ci){
   const op=open(i),dn=!!S.done[n.id],cu=i===ci,sg=isSong(n);
@@ -1430,7 +1457,7 @@ function kaPlay(){pvStop();const k=KA;if(k&&k.yt){if(ytSt!==2||ytErr[SG+':'+ytOn
 function kaSeek(t){const k=KA;if(k&&k.yt){if(ytSt!==2)return;YTP.seekTo(Math.max(0,t-ytOfs()+(ytOn.kind==='i'?ytIo():0)),true);setTimeout(()=>kaPaint(true),80);return}if(!k||!k.bufV)return;const was=k.playing;if(was)kaHalt();k.off=Math.max(0,Math.min(kaDur()-.05,t));if(was)kaStart();kaPaint(true)}
 // Eine Zeile in Schleife: von kurz vor ihrem Anfang bis zur nächsten Zeile
 function kaLoopAt(i){const ls=lyLines(),l=ls[i];if(!l||l.t==null)return;const nx=ls.slice(i+1).find(x=>x.txt&&x.t!=null);KA.loop=[Math.max(0,l.t-.4),nx?nx.t:kaDur()]}
-function kaClose(){cancelAnimationFrame(kaRaf);if(!KA)return;kaHalt();try{KA.ctx&&KA.ctx.close()}catch(e){}KA=null}
+function kaClose(){cancelAnimationFrame(kaRaf);if(!KA)return;kaHalt();const kn=lyLines().length;if(kn>2&&(KA.hi||0)>=kn*.6)KR.sang=SG;try{KA.ctx&&KA.ctx.close()}catch(e){}KA=null}
 // Liedzeilen
 function kaIdx(pos){const ls=lyLines();if(!ls.length)return -1;if(!lyTimed())return Math.min(KA.man,ls.length-1);let i=-1;ls.forEach((l,j)=>{if(l.t<=pos+.05)i=j});return i}
 function kaWipe(i,pos){const ls=lyLines(),l=ls[i];if(!l||l.t==null)return 1;const nx=ls.slice(i+1).find(x=>x.t!=null),n=l.txt.replace(/\s/g,'').length;
@@ -1459,7 +1486,7 @@ function rKA(){const ov=$('#ov');if(!KA)return;const k=KA;let body;
   else if(k.err&&!k.bufV)body=`<div class="kae"><p>${esc(k.err)}</p></div>`;
   else body=`<div class="kab" id="kab">${kaLines()}</div>${k.err?`<p class="kam kerr">${esc(k.err)}</p>`:''}${kaCtl()}`;
   ov.innerHTML=`<div class="kawrap"><div class="lt"><button class="ib" data-act="close" aria-label="Schließen">${I.x}</button><b class="kat">Karaoke · <span class="jp">${esc(curS().jp)}</span></b><span class="cnt">${esc(k.yt?'YouTube':auName)}</span></div>${body}</div>`;k.idx=kaIdx(kaPos());ytPlace()}
-function kaPaint(force){const k=KA;if(!k||!(k.bufV||k.yt))return;const pos=kaPos(),i=kaIdx(pos);
+function kaPaint(force){const k=KA;if(!k||!(k.bufV||k.yt))return;const pos=kaPos(),i=kaIdx(pos);k.hi=Math.max(k.hi||0,i);
   if(force||i!==k.idx){const b=$('#kab');if(b){b.innerHTML=kaLines();k.idx=i}}
   else if(lyTimed()){const w=$('#kaw');if(w)w.style.setProperty('--w',(kaWipe(i,pos)*100).toFixed(1)+'%');
     const dd=$('.kad');const ls=lyLines(),nx=ls.slice(i+1).find(l=>l.txt&&l.t!=null);if(dd&&nx)dd.innerHTML='<i></i>'.repeat(Math.max(0,Math.ceil(nx.t-pos)));else if(!dd&&nx&&nx.t-pos<=3.2&&nx.t-pos>0&&(i<0||nx.t-ls[i].t>7)){const b=$('#kab');if(b)b.innerHTML=kaLines()}}
@@ -1563,7 +1590,7 @@ function hcTick(){let sid='',t=0,d=0,k='';
     if(!heard(sid)&&h.size>=Math.floor(d*.85))hcDone(sid)}
   hcLast={k,t}}
 setInterval(hcTick,500);
-function hcDone(sid){S.heard=S.heard||{};S.heard[sid]=1;const p=(S.lyrp||{})[sid];
+function hcDone(sid){S.heard=S.heard||{};S.heard[sid]=1;KR.just=sid;const p=(S.lyrp||{})[sid];
   if(p&&!lyrOf(sid).trim()){S.lyrs[sid]=p;S.lyra=S.lyra||{};S.lyra[sid]=1;if(sid===SG){LY=null;lyCur=-1}}if(S.lyrp)delete S.lyrp[sid];save();
   toast('Karaoke freigeschaltet.');if(p&&sid===SG&&tab==='song'&&!L&&!C&&!K&&!KA)render();else kabUI()}
 const kabHTML=()=>heard(SG)?'<button class="btn ghost wide" id="kau" data-act="kara">Karaoke-Modus</button>':'<button class="btn ghost wide" id="kau" disabled>🔒 Karaoke · Song einmal anhören</button>';
@@ -1713,6 +1740,7 @@ function ytLoad(sid,kind='v',start=0,play=false){if(ytSt!==2)return;const v=kind
   const t=$('#ytbt');if(t)t.textContent=(SGI[sid]||curS()).t}
 function ytState(x){const pl=x===1||x===3;
   if(x===1){auStop();readStop();try{speechSynthesis.cancel()}catch(e){}pvStop();ytMiniOff=false;ytTick()}
+  krPaint();if(x===0&&ytOn.sid===SG&&!KA)setTimeout(krSongEnd,400);
   if(KA&&KA.yt){KA.playing=pl;const b=document.querySelector('[data-act=kaplay]');if(b){b.innerHTML=pl?IC_PAUSE:IC_PLAY;b.setAttribute('aria-label',pl?'Pausieren':'Abspielen')}if(!pl)kaPaint(true)}
   ytPlace()}
 function ytTick(){cancelAnimationFrame(ytRaf);const f=()=>{if(ytSt!==2)return;ysubPaint(false);if(ytPlaying())ytRaf=requestAnimationFrame(f)};ytRaf=requestAnimationFrame(f)}
@@ -1721,7 +1749,7 @@ function ytPlace(){const b=$('#ytbox');if(!b)return;const ovOpen=!$('#ov').hidde
   const slot=ovOpen?$('#ov .ytslot'):(tab==='song'?$('#view .ytslot'):null);
   if(slot&&ytSt===2&&slot.dataset.sid===ytOn.sid&&!slot.dataset.off){const q=slot.getBoundingClientRect(),vr=ovOpen?{top:0,bottom:innerHeight}:$('#view').getBoundingClientRect();
     const top=Math.max(0,vr.top-q.top),bot=Math.max(0,q.bottom-vr.bottom);
-    if(q.height>0&&top<q.height*.6&&bot<q.height*.6){b.className='ytbox dock';b.style.cssText=`left:${q.left}px;top:${q.top}px;width:${q.width}px;height:${q.height}px;clip-path:inset(${top}px 0 ${bot}px 0 round 16px)`;return}}
+    if(q.height>0&&top<q.height*.6&&bot<q.height*.6){b.className='ytbox dock';b.style.cssText=`left:${q.left}px;top:${q.top}px;width:${q.width}px;height:${q.height}px;clip-path:inset(${top}px 0 ${bot}px 0 round ${slot.closest('.kroom')?4:16}px)`;return}}
   const x=ytS(),act=x===1||x===3||(x===2&&ytTime()>.5);
   if(ovOpen&&!slot){if(act)ytPause();b.className='ytbox park';b.style.cssText='';return}
   if(act&&!ytMiniOff){b.className='ytbox mini';b.style.cssText='';const t=$('#ytbt');if(t)t.textContent=(SGI[ytOn.sid]||curS()).t;return}
@@ -1750,6 +1778,169 @@ function ysyncHTML(){const y=ySync,n=y.lines.length,done=y.lines.filter(l=>l.t!=
   <ol class="ysl" id="ysl">${y.lines.map((l,i)=>`<li class="${i===y.i?'cur':''}${l.t!=null?' ok':''}" data-act="ysel" data-v="${i}"><span class="yst">${l.t!=null?fmtT(l.t)+','+Math.floor(l.t%1*10):'–'}</span><span class="jp">${esc(l.raw.split('|')[0].trim())}</span></li>`).join('')}</ol></div>`}
 function ysyncUI(){const e=$('#ysync');if(!e)return;e.outerHTML=ysyncHTML();const ol=$('#ysl'),c=ol&&ol.querySelector('.cur');if(c)ol.scrollTop=Math.max(0,c.offsetTop-ol.clientHeight/2)}
 // Abschnitt im Song-Tab
+// ---------- Karaoke-Raum ----------
+// Ein gezeichneter Raum um das Video. Bewegung nur als Sprung von einem Bild zum nächsten: jemand dreht sich um, die Tür geht auf, das Telefon klingelt.
+const KK='#1d1a22',SKIN='#ffdcbf',MOUTH='#8a2a3c';
+const KRC={p:{x:500,n:'ハル',r:'Haru',shirt:'#ffcf3f',hair:'spike'},a:{x:300,n:'ミオ',r:'Mio',shirt:'#43c6b5',hair:'bob'},c:{x:700,n:'ダイ',r:'Dai',shirt:'#ff8a4c',hair:'beanie'}};
+const KR={sc:null,st:1,tries:0,hint:false,msg:'',me:'',away:'',last:[],just:'',sang:'',then:null,flash:false,fresh:false};
+const krSt=(w,c='')=>`stroke="${KK}" stroke-width="${w}"${c?` stroke-linecap="${c}"`:''}`;
+const krHand=(x,y)=>`<circle cx="${x}" cy="${y}" r="12" fill="${SKIN}" ${krSt(5)}/>`;
+const krLine=(x1,y1,x2,y2,col,w=19)=>`<path d="M${x1} ${y1} L${x2} ${y2}" ${krSt(w+11,'round')}/><path d="M${x1} ${y1} L${x2} ${y2}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`;
+const krArm=(x1,y1,x2,y2,col)=>krLine(x1,y1,x2,y2,col)+krHand(x2,y2);
+const krArms=(x,col,l,r)=>krArm(x-40,624,l[0],l[1],col)+krArm(x+40,624,r[0],r[1],col);
+// Zwei Bilder im Wechsel: kb nur während Musik läuft, kx immer (zum Beispiel Klingeln)
+const krAlt=(a,b,c='kb')=>`<g class="${c} fa">${a}</g><g class="${c} fb">${b}</g>`;
+const krMic=(x,y)=>`<path d="M${x} ${y} L${x+9} ${y+38}" ${krSt(12,'round')}/><path d="M${x} ${y} L${x+9} ${y+38}" stroke="#5b5770" stroke-width="5" stroke-linecap="round"/><circle cx="${x-3}" cy="${y-11}" r="14" fill="#cfd0dc" ${krSt(5)}/>`;
+const krGlass=(x,y,c='#ffb547')=>`<path d="M${x-15} ${y-42} L${x+15} ${y-42} L${x+11} ${y+4} L${x-11} ${y+4} Z" fill="${c}" ${krSt(5)} stroke-linejoin="round"/><path d="M${x+5} ${y-42} L${x+12} ${y-62}" ${krSt(5,'round')}/>`;
+const krMaraca=(x,y)=>`<path d="M${x} ${y} L${x} ${y-26}" ${krSt(9,'round')}/><ellipse cx="${x}" cy="${y-40}" rx="15" ry="19" fill="#ff6f61" ${krSt(5)}/>`;
+const krStick=(x,y)=>`<path d="M${x} ${y} L${x} ${y-58}" ${krSt(15,'round')}/><path d="M${x} ${y-8} L${x} ${y-58}" stroke="#7ef0ff" stroke-width="8" stroke-linecap="round"/>`;
+const krPhoneS=(x,y)=>`<rect x="${x-17}" y="${y-26}" width="34" height="52" rx="6" fill="#2a2633" ${krSt(5)}/><rect x="${x-11}" y="${y-19}" width="22" height="36" rx="3" fill="#8fd8ff"/>`;
+const krTablet=x=>`<rect x="${x-46}" y="598" width="92" height="62" rx="9" fill="#2a2633" ${krSt(5)}/><rect x="${x-38}" y="606" width="76" height="46" rx="4" fill="#9ef0d8"/><path d="M${x-28} 618 h40 M${x-28} 630 h52 M${x-28} 642 h30" stroke="#3a8f7c" stroke-width="5" stroke-linecap="round"/>`;
+function krPose(x,pose,col){const rest=[x-54,704];
+  switch(pose){
+    case 'clap':return krAlt(krArms(x,col,[x-13,652],[x+13,652]),krArms(x,col,[x-46,636],[x+46,636]));
+    case 'mic':return krMic(x+26,566)+krArm(x+40,624,x+32,590,col)+krAlt(krArm(x-40,624,x-82,540,col),krArm(x-40,624,x-60,664,col));
+    case 'micdown':return krArm(x-40,624,rest[0],rest[1],col)+krMic(x+66,640)+krArm(x+40,624,x+72,664,col);
+    case 'micout':return krArm(x-40,624,rest[0],rest[1],col)+krArm(x+40,624,x+44,664,col)+`<circle cx="${x+44}" cy="640" r="20" fill="#cfd0dc" ${krSt(5)}/><circle cx="${x+44}" cy="640" r="9" fill="#9a9bb0"/>`;
+    case 'up':return krAlt(krArms(x,col,[x-86,500],[x+86,500]),krArms(x,col,[x-76,526],[x+76,526]),'kx');
+    case 'shake':return krAlt(krArms(x,col,[x-76,566],[x+76,604])+krMaraca(x-76,566)+krMaraca(x+76,604),krArms(x,col,[x-76,604],[x+76,566])+krMaraca(x-76,604)+krMaraca(x+76,566));
+    case 'light':return krArm(x-40,624,rest[0],rest[1],col)+krAlt(krStick(x+70,540)+krArm(x+40,624,x+70,540,col),krStick(x+34,524)+krArm(x+40,624,x+34,524,col));
+    case 'glass':return krArm(x-40,624,rest[0],rest[1],col)+krLine(x+40,624,x+66,548,col)+krGlass(x+66,560)+krHand(x+66,548);
+    case 'phone':return krArms(x,col,[x-24,652],[x+24,652])+krPhoneS(x,636);
+    case 'selfie':return krArm(x-40,624,rest[0],rest[1],col)+krArm(x+40,624,x+80,486,col)+krPhoneS(x+80,462);
+    case 'peace':return krArm(x-40,624,rest[0],rest[1],col)+krLine(x+40,624,x+66,530,col)+`<path d="M${x+60} 522 L${x+52} 488 M${x+72} 522 L${x+80} 488" ${krSt(14,'round')}/><path d="M${x+60} 520 L${x+53} 490 M${x+72} 520 L${x+79} 490" stroke="${SKIN}" stroke-width="6" stroke-linecap="round"/>`+krHand(x+66,530);
+    case 'tablet':return krArms(x,col,[x-50,632],[x+50,632])+krTablet(x);
+    case 'wave':return krAlt(krArms(x,col,rest,[x+78,506]),krArms(x,col,rest,[x+92,532]),'kx');
+    default:return krArms(x,col,rest,[x+54,704])}}
+function krFace(x,y,face,look,specs){const d=look*12,ex=[x-15+d,x+15+d],ey=y+4,mx=x+d,my=y+24;
+  const dot=ex.map(e=>`<ellipse cx="${e}" cy="${ey}" rx="5" ry="7.5" fill="${KK}"/>`).join('');
+  const shut=ex.map(e=>`<path d="M${e-8} ${ey+2} Q${e} ${ey-7} ${e+8} ${ey+2}" fill="none" ${krSt(5,'round')}/>`).join('');
+  const low=ex.map(e=>`<path d="M${e-7} ${ey+5} L${e+7} ${ey+5}" ${krSt(5,'round')}/>`).join('');
+  const M={talk:`<ellipse cx="${mx}" cy="${my}" rx="8" ry="10" fill="${MOUTH}" ${krSt(4)}/>`,sing:`<ellipse cx="${mx}" cy="${my}" rx="10" ry="13" fill="${MOUTH}" ${krSt(4)}/>`,
+    happy:`<path d="M${mx-13} ${my-6} Q${mx} ${my+18} ${mx+13} ${my-6} Z" fill="${MOUTH}" ${krSt(4)} stroke-linejoin="round"/>`,down:`<path d="M${mx-6} ${my} L${mx+6} ${my}" ${krSt(4,'round')}/>`,
+    yawn:`<ellipse cx="${mx}" cy="${my+2}" rx="11" ry="15" fill="${MOUTH}" ${krSt(4)}/>`,wow:`<circle cx="${mx}" cy="${my}" r="7" fill="${MOUTH}" ${krSt(4)}/>`};
+  const eyes=face==='sing'||face==='happy'?shut:face==='down'||face==='yawn'?low:dot;
+  let s=`<ellipse cx="${x-25+d*.6}" cy="${y+18}" rx="8" ry="5" fill="#ff9fb4"/><ellipse cx="${x+25+d*.6}" cy="${y+18}" rx="8" ry="5" fill="#ff9fb4"/>`+eyes;
+  if(specs)s+=ex.map(e=>`<circle cx="${e}" cy="${ey}" r="14" fill="none" ${krSt(4)}/>`).join('')+`<path d="M${ex[0]+14} ${ey} L${ex[1]-14} ${ey}" ${krSt(4)}/>`;
+  return s+(M[face]||`<path d="M${mx-9} ${my-4} Q${mx} ${my+5} ${mx+9} ${my-4}" fill="none" ${krSt(5,'round')}/>`)}
+function krHead(x,y,hair,face,look){let s='';
+  if(hair==='bob')s+=`<path d="M${x-55} ${y+32} C${x-64} ${y-40} ${x-30} ${y-62} ${x} ${y-62} C${x+30} ${y-62} ${x+64} ${y-40} ${x+55} ${y+32} Z" fill="#7b4a2e" ${krSt(6)}/>`;
+  s+=`<circle cx="${x}" cy="${y}" r="46" fill="${SKIN}" ${krSt(6)}/>`;
+  if(hair==='spike')s+=`<path d="M${x-47} ${y-4} L${x-45} ${y-38} L${x-28} ${y-32} L${x-22} ${y-62} L${x-4} ${y-44} L${x+8} ${y-68} L${x+20} ${y-42} L${x+40} ${y-54} L${x+36} ${y-30} L${x+48} ${y-10} C${x+30} ${y-30} ${x-20} ${y-34} ${x-47} ${y-4} Z" fill="#2b2430" ${krSt(6)} stroke-linejoin="round"/>`;
+  if(hair==='bob')s+=`<path d="M${x-48} ${y} C${x-50} ${y-44} ${x-20} ${y-54} ${x} ${y-54} C${x+24} ${y-54} ${x+50} ${y-44} ${x+48} ${y} C${x+30} ${y-22} ${x+12} ${y-26} ${x+4} ${y-24} C${x-12} ${y-16} ${x-30} ${y-12} ${x-48} ${y} Z" fill="#7b4a2e" ${krSt(6)} stroke-linejoin="round"/>`;
+  if(hair==='beanie')s+=`<path d="M${x-49} ${y-8} C${x-50} ${y-64} ${x+50} ${y-64} ${x+49} ${y-8} Z" fill="#3e8ede" ${krSt(6)}/><rect x="${x-52}" y="${y-22}" width="104" height="17" rx="8" fill="#2f6fb3" ${krSt(5)}/><circle cx="${x}" cy="${y-64}" r="11" fill="#fff" ${krSt(5)}/>`;
+  return s+krFace(x,y,face,look,hair==='beanie')}
+function krFig(k,o){if(!o||o.pose==='away')return '';const c=KRC[k],x=c.x;
+  return `<g class="kf">`+`<path d="M${x-62} 770 C${x-62} 642 ${x-44} 598 ${x} 598 C${x+44} 598 ${x+62} 642 ${x+62} 770 Z" fill="${c.shirt}" ${krSt(6)}/>`+krHead(x,548,c.hair,o.face||'n',o.look||0)+krPose(x,o.pose,c.shirt)+`</g>`}
+// Jemand in der offenen Tür
+function krInDoor(k){const c=KRC[k],x=96;return `<path d="M${x-52} 480 C${x-52} 352 ${x-38} 318 ${x} 318 C${x+38} 318 ${x+52} 352 ${x+52} 480 Z" fill="${c.shirt}" ${krSt(6)}/>`+krHead(x,272,c.hair,'talk',0)+krArm(x+36,344,x+60,300,c.shirt)}
+function krStaff(p,talk){const x=96,y=p==='bow'?292:264;
+  let s=`<path d="M${x-52} 480 C${x-52} 350 ${x-38} 312 ${x} 312 C${x+38} 312 ${x+52} 350 ${x+52} 480 Z" fill="#fff" ${krSt(6)}/><path d="M${x-30} 480 L${x-26} 370 L${x+26} 370 L${x+30} 480 Z" fill="#2f7d68" ${krSt(5)}/>`;
+  s+=`<circle cx="${x}" cy="${y}" r="36" fill="${SKIN}" ${krSt(6)}/><path d="M${x-38} ${y-6} C${x-38} ${y-52} ${x+38} ${y-52} ${x+38} ${y-6} Z" fill="#2f7d68" ${krSt(5)}/><path d="M${x+28} ${y-12} L${x+58} ${y-4}" ${krSt(10,'round')}/>`;
+  s+=p==='bow'?[x-12,x+12].map(e=>`<path d="M${e-7} ${y+6} Q${e} ${y} ${e+7} ${y+6}" fill="none" ${krSt(4,'round')}/>`).join(''):[x-12,x+12].map(e=>`<ellipse cx="${e}" cy="${y+4}" rx="4" ry="6" fill="${KK}"/>`).join('');
+  s+=talk?`<ellipse cx="${x}" cy="${y+21}" rx="6" ry="8" fill="${MOUTH}" ${krSt(3)}/>`:`<path d="M${x-7} ${y+18} Q${x} ${y+24} ${x+7} ${y+18}" fill="none" ${krSt(4,'round')}/>`;
+  if(p==='tray')s+=krLine(x+30,350,x+44,388,'#fff',16)+`<ellipse cx="${x+50}" cy="392" rx="38" ry="9" fill="#c9c3b8" ${krSt(5)}/>`+krGlass(x+46,384)+krHand(x+44,396);
+  if(p==='note')s+=`<rect x="${x-14}" y="352" width="44" height="54" rx="4" fill="#fff" ${krSt(5)}/><path d="M${x-6} 368 h28 M${x-6} 380 h22 M${x-6} 392 h26" stroke="#9a9aa8" stroke-width="4"/>`+krHand(x-14,392)+krHand(x+32,370);
+  return s}
+function krDoor(f){let s=`<rect x="22" y="144" width="142" height="332" fill="#241c38" ${krSt(6)}/>`;
+  if(f.door!=='o')return s+`<rect x="31" y="153" width="124" height="317" fill="#b8804e" ${krSt(5)}/><rect x="60" y="180" width="66" height="96" rx="4" fill="#ffe9a8" ${krSt(5)}/><circle cx="138" cy="330" r="8" fill="#ffd34d" ${krSt(4)}/>`+(f.knock?krAlt(`<text x="66" y="128" class="krt">コン</text>`,`<text x="90" y="118" class="krt">コン</text>`,'kx'):'');
+  return s+`<rect x="31" y="153" width="124" height="317" fill="#fff1c9" ${krSt(5)}/><path d="M33 402 L153 402" stroke="#e8d49a" stroke-width="5"/><g clip-path="url(#krdc)">${f.staff?krStaff(f.staff,f.stalk):''}${f.inDoor?krInDoor(f.inDoor):''}</g><path d="M31 153 L58 168 L58 456 L31 470 Z" fill="#b8804e" ${krSt(5)} stroke-linejoin="round"/>`}
+function krPhone(st){const recv=(dx,dy,r)=>`<g transform="translate(${dx} ${dy}) rotate(${r} 878 266)"><rect x="864" y="206" width="26" height="120" rx="13" fill="#ece6da" ${krSt(5)}/></g>`;
+  let s=`<rect x="886" y="214" width="62" height="100" rx="10" fill="#ece6da" ${krSt(5)}/>`;
+  for(let r=0;r<3;r++)for(let c=0;c<3;c++)s+=`<rect x="${899+c*14}" y="${258+r*14}" width="9" height="8" rx="2" fill="#b9b0a0"/>`;
+  if(st==='off')return s+`<path d="M893 306 C 902 360, 930 384, 962 430" fill="none" ${krSt(4)} stroke-dasharray="3 7"/>`;
+  if(st==='ring')return s+krAlt(recv(-4,-16,-10)+`<path d="M962 222 q11 12 0 24 M976 212 q17 22 0 44" fill="none" stroke="#ffd34d" stroke-width="6" stroke-linecap="round"/><text x="856" y="196" class="krt">プルル</text>`,
+    recv(4,-8,8)+`<path d="M846 222 q-11 12 0 24 M832 212 q-17 22 0 44" fill="none" stroke="#ffd34d" stroke-width="6" stroke-linecap="round"/><text x="880" y="188" class="krt">ル！</text>`,'kx');
+  return s+recv(0,0,0)+`<path d="M877 324 C 868 352, 900 354, 895 312" fill="none" ${krSt(4)}/>`}
+function krBulbs(k){const C=['#ff6fa8','#ffd34d','#5ee0c8'];let s='';for(let i=0;i<9;i++)s+=`<circle cx="${50+i*112}" cy="18" r="8" fill="${C[(i+k)%3]}" ${krSt(4)}/>`;return s}
+function krTable(f){const held=k=>f[k]&&f[k].pose;let s=`<rect x="80" y="702" width="840" height="90" rx="12" fill="#8a5a3c" ${krSt(6)}/><path d="M86 718 L914 718" stroke="#a87150" stroke-width="5"/>`;
+  if(held('p')!=='glass')s+=krGlass(430,698,'#ffb547');if(held('a')!=='glass')s+=krGlass(230,698,'#a4e1ff');if(held('c')!=='glass')s+=krGlass(800,698,'#ffb547');
+  if(f.drink)s+=krGlass(560,698,'#ffb547');
+  if(held('c')!=='tablet')s+=`<path d="M610 700 L700 700 L712 680 L622 680 Z" fill="#2a2633" ${krSt(5)} stroke-linejoin="round"/>`;
+  if(!['mic','micdown','micout'].includes(held('p'))&&held('a')!=='mic')s+=`<path d="M300 694 L360 682" ${krSt(14,'round')}/><path d="M300 694 L360 682" stroke="#5b5770" stroke-width="6" stroke-linecap="round"/><circle cx="294" cy="696" r="12" fill="#cfd0dc" ${krSt(5)}/>`;
+  return s}
+// Wer gerade spricht, bekommt eine kleine Sprechblase im Raum
+function krBalloon(f){const w=f.say;if(!w)return '';const at=w==='tel'?[930,150]:w==='staff'||w==='door'?[112,104]:[KRC[w].x+{p:-86,a:78,c:82}[w],462];
+  return `<g transform="translate(${at[0]} ${at[1]})"><path d="M-30 -22 H30 Q40 -22 40 -12 V8 Q40 18 30 18 H-4 L-16 32 L-14 18 H-30 Q-40 18 -40 8 V-12 Q-40 -22 -30 -22 Z" fill="#fff" ${krSt(5)} stroke-linejoin="round"/><circle cx="-14" cy="-2" r="4.5" fill="${KK}"/><circle cx="0" cy="-2" r="4.5" fill="${KK}"/><circle cx="14" cy="-2" r="4.5" fill="${KK}"/></g>`}
+const krPlaying=()=>(ytS()===1&&ytOn.sid===SG)||(!!auBlob&&!AU.paused);
+function krBase(){const pl=krPlaying(),h=heard(SG);const f={door:'c',phone:'idle',p:{pose:'rest'},a:{pose:'rest'},c:{pose:'tablet',face:'down'}};
+  if(pl&&!h){f.p={pose:'mic',face:'sing'};f.a={pose:'clap',face:'happy'};f.c={pose:'shake'}}
+  else if(pl){f.p={pose:'clap',face:'happy'};f.a={pose:'light'};f.c={pose:'shake',face:'happy'}}
+  if(KR.away)f[KR.away]={pose:'away'};return f}
+function krFrame(){const f=krBase(),sc=KR.sc;if(!sc)return f;
+  const o=KR.st===0?(sc.pre==='ring'?{phone:'ring'}:{knock:1}):KR.st===1?sc.f0:sc.f1;Object.assign(f,o);
+  if(KR.st===1&&!f.say)f.say=sc.who;if(KR.flash)f.flash=1;return f}
+function krSVG(){const f=krFrame(),on=krPlaying();
+  return `<svg viewBox="0 0 1000 760" class="krs" aria-hidden="true" focusable="false"><defs><clipPath id="krdc"><rect x="33" y="155" width="120" height="313"/></clipPath></defs>
+  <rect width="1000" height="482" fill="#3d3063"/><rect y="440" width="1000" height="42" fill="#33285a"/><rect y="482" width="1000" height="280" fill="#2b2145"/>
+  ${[[70,70],[128,104],[906,96],[966,58],[862,400]].map(([x,y])=>`<path d="M${x} ${y-9} L${x+7} ${y} L${x} ${y+9} L${x-7} ${y} Z" fill="#5a4a8f"/>`).join('')}
+  ${krAlt(krBulbs(0),krBulbs(1))}
+  <rect x="168" y="36" width="664" height="402" rx="22" fill="#25212e" ${krSt(7)}/><rect x="178" y="48" width="644" height="364" rx="6" fill="#0d0b12"/><text x="500" y="431" class="krl">KARAOKE</text><circle cx="806" cy="425" r="5" fill="${on?'#5ef08a':'#ff5a7a'}"/>
+  ${krDoor(f)}${krPhone(f.phone)}
+  <rect x="150" y="522" width="700" height="190" rx="46" fill="#d4485f" ${krSt(6)}/><rect x="108" y="602" width="84" height="160" rx="32" fill="#c03a52" ${krSt(6)}/><rect x="808" y="602" width="84" height="160" rx="32" fill="#c03a52" ${krSt(6)}/>
+  ${krFig('a',f.a)}${krFig('c',f.c)}${krFig('p',f.p)}${krTable(f)}${krBalloon(f)}${f.flash?'<rect width="1000" height="760" fill="#fff" opacity=".9"/>':''}</svg>`}
+// Szenen: q Frage, a was als Antwort zählt (enthalten reicht), s Beispielantwort, r Reaktion. w: post nach einem Song, pre vor dem Singen
+const KSC=[
+ {id:'ext',w:'post',n:3,who:'tel',pre:'ring',q:['お時間10分前です。延長されますか？','o-jikan juppun mae desu. enchō saremasu ka?','Noch 10 Minuten. Möchtet ihr verlängern?'],a:['はいおねがいします','はいお願いします','おねがいします','お願いします'],s:['はい、お願いします。','hai, onegai shimasu.','Ja, bitte.'],r:['かしこまりました。30分延長ですね。','kashikomarimashita. sanjuppun enchō desu ne.','Sehr wohl, 30 Minuten länger.'],f0:{phone:'off',p:{pose:'rest',face:'wow',look:1}},f1:{p:{pose:'up',face:'happy'},a:{pose:'up',face:'happy'}}},
+ {id:'end',w:'post',n:1,who:'tel',pre:'ring',q:['お時間になりました。','o-jikan ni narimashita.','Eure Zeit ist um.'],a:['わかりました','はい'],s:['はい、わかりました。','hai, wakarimashita.','Okay, verstanden.'],r:['ありがとうございました！','arigatō gozaimashita!','Vielen Dank!'],f0:{phone:'off',p:{pose:'rest',face:'down'},c:{pose:'rest',face:'wow',look:-1}},f1:{p:{pose:'wave',face:'happy'},c:{pose:'rest',face:'yawn'}}},
+ {id:'drink',w:'post pre',n:2,who:'staff',pre:'knock',q:['失礼します。ウーロン茶です。','shitsurei shimasu. ūroncha desu.','Entschuldigung, euer Oolong-Tee.'],a:['ありがとう','どうも'],s:['ありがとうございます。','arigatō gozaimasu.','Vielen Dank.'],r:['ごゆっくりどうぞ。','go-yukkuri dōzo.','Viel Spaß noch!'],f0:{door:'o',staff:'tray',stalk:1},f1:{door:'o',staff:'bow',drink:1}},
+ {id:'order',w:'post',n:2,who:'staff',pre:'knock',q:['失礼します。ご注文はお決まりですか？','shitsurei shimasu. go-chūmon wa o-kimari desu ka?','Entschuldigung, habt ihr schon gewählt?'],a:['おねがいします','お願いします','ください','下さい'],s:['ポテトをお願いします。','poteto o onegai shimasu.','Pommes, bitte.'],r:['かしこまりました。少々お待ちください。','kashikomarimashita. shōshō o-machi kudasai.','Sehr wohl, einen Moment bitte.'],f0:{door:'o',staff:'note',stalk:1,c:{pose:'tablet',face:'wow',look:-1}},f1:{door:'o',staff:'bow'}},
+ {id:'how',w:'first',n:1,who:'p',q:['どうだった？','dō datta?','Und, wie war ich?'],a:['じょうず','上手','すごい','よかった','うまい'],s:['上手！','jōzu!','Gut gesungen!'],r:['えへへ、ありがとう！','ehehe, arigatō!','Hehe, danke!'],f0:{p:{pose:'micdown',face:'talk'}},f1:{p:{pose:'up',face:'happy'},a:{pose:'clap',face:'happy'}}},
+ {id:'jozu',w:'sang',n:1,who:'p',q:['上手！','jōzu!','Toll gesungen!'],a:['ありがとう','どうも'],s:['ありがとう！','arigatō!','Danke!'],r:['もう一曲！','mō ikkyoku!','Noch eins!'],f0:{p:{pose:'up',face:'talk'},a:{pose:'clap',face:'happy'},c:{pose:'shake',face:'happy'}},f1:{p:{pose:'micout',face:'happy'}}},
+ {id:'more',w:'post',n:2,who:'p',q:['もう一曲歌う？','mō ikkyoku utau?','Singen wir noch eins?'],a:['うん','うたう','歌う','はい','いいよ','いいね'],s:['うん、歌う！','un, utau!','Ja, ich sing!'],r:['やった！','yatta!','Juhu!'],f0:{p:{pose:'rest',face:'talk'}},f1:{p:{pose:'up',face:'happy'},a:{pose:'clap',face:'happy'}}},
+ {id:'toilet',w:'post',n:1,who:'a',q:['ちょっとトイレ行ってくるね。','chotto toire itte kuru ne.','Ich geh mal kurz aufs Klo.'],a:['いってらっしゃい'],s:['いってらっしゃい！','itterasshai!','Bis gleich!'],r:['行ってきます！','ittekimasu!','Bin gleich zurück!'],f0:{a:{pose:'wave',face:'talk',look:1}},f1:{a:{pose:'away'},door:'o',say:'door'}},
+ {id:'back',w:'',n:1,who:'a',q:['ただいま！','tadaima!','Bin wieder da!'],a:['おかえり'],s:['おかえり！','okaeri!','Willkommen zurück!'],r:['お待たせ！','o-matase!','Sorry fürs Warten!'],f0:{door:'o',inDoor:'a',a:{pose:'away'},say:'door'},f1:{a:{pose:'clap',face:'happy'}}},
+ {id:'kanpai',w:'post pre',n:2,who:'c',q:['乾杯！','kanpai!','Prost!'],a:['かんぱい','乾杯'],s:['乾杯！','kanpai!','Prost!'],r:['ぷはー！','puhā!','Ahh!'],f0:{c:{pose:'glass',face:'talk'}},f1:{p:{pose:'glass',face:'happy'},a:{pose:'glass',face:'happy'},c:{pose:'glass',face:'happy'}}},
+ {id:'tired',w:'post',n:1,who:'c',q:['ふぁ～、ちょっと眠い…','fā, chotto nemui…','Gähn, ich bin etwas müde …'],a:['だいじょうぶ','大丈夫'],s:['大丈夫？','daijōbu?','Alles okay?'],r:['うん、大丈夫！次の曲で起きる！','un, daijōbu! tsugi no kyoku de okiru!','Ja! Beim nächsten Lied bin ich wieder wach!'],f0:{c:{pose:'rest',face:'yawn'}},f1:{c:{pose:'up',face:'happy'}}},
+ {id:'photo',w:'post',n:2,who:'p',q:['写真撮ろう！','shashin torō!','Lass uns ein Foto machen!'],a:['いいね','いいよ','うん','とろう','撮ろう'],s:['いいね！','ii ne!','Gute Idee!'],r:['はい、チーズ！','hai, chīzu!','Cheese!'],f0:{p:{pose:'selfie',face:'talk'}},f1:{p:{pose:'selfie',face:'happy'},a:{pose:'peace',face:'happy'},c:{pose:'peace',face:'happy'},snap:1}},
+ {id:'anison',w:'post',n:1,who:'c',q:['次はアニソン歌いたい！','tsugi wa anison utaitai!','Als Nächstes will ich einen Anime-Song singen!'],a:['いいね','いいよ','うん','どうぞ'],s:['いいね！','ii ne!','Gute Idee!'],r:['よし、入れる！','yoshi, ireru!','Gut, ich trag ihn ein!'],f0:{c:{pose:'tablet',face:'talk',look:-1}},f1:{c:{pose:'up',face:'happy'}}},
+ {id:'cold',w:'post',n:1,who:'a',q:['ちょっと寒くない？','chotto samukunai?','Ist es nicht ein bisschen kalt?'],a:['さむい','寒い','うん','ううん','だいじょうぶ','大丈夫'],s:['うん、寒い。','un, samui.','Ja, kalt.'],r:['エアコン、弱くするね。','eakon, yowaku suru ne.','Ich dreh die Klimaanlage runter.'],f0:{a:{pose:'rest',face:'talk',look:1}},f1:{a:{pose:'rest',face:'happy'}}},
+ {id:'micout',w:'pre',n:3,who:'p',q:['はい、マイク！','hai, maiku!','Hier, das Mikro!'],a:['ありがとう','どうも'],s:['ありがとう！','arigatō!','Danke!'],r:['がんばって！','ganbatte!','Viel Erfolg!'],f0:{p:{pose:'micout',face:'talk'}},f1:{p:{pose:'clap',face:'happy'},a:{pose:'light'}}},
+ {id:'together',w:'pre',n:2,who:'a',q:['一緒に歌おう！','issho ni utaō!','Lass uns zusammen singen!'],a:['うん','いいよ','いいね','うたおう','歌おう','はい'],s:['うん、歌おう！','un, utaō!','Ja, lass uns singen!'],r:['やったー！','yattā!','Juhu!'],f0:{a:{pose:'mic',face:'talk',look:1}},f1:{a:{pose:'mic',face:'sing'}}},
+ {id:'pick',w:'pre',n:2,who:'c',q:['次、何歌う？','tsugi, nani utau?','Was singst du als Nächstes?'],a:['これ','このきょく','この曲'],s:['これ！','kore!','Das hier!'],r:['いいね、入れとく！','ii ne, iretoku!','Gute Wahl, ich trag es ein!'],f0:{c:{pose:'tablet',face:'talk',look:-1}},f1:{c:{pose:'tablet',face:'happy'}}},
+];
+const KWHO={tel:['フロント','furonto','Rezeption'],staff:['店員さん','ten’in-san','Personal']};
+function krPick(w){if(w==='post'&&KR.away)return KSC.find(s=>s.id==='back');
+  let ls=KSC.filter(s=>s.w.split(' ').includes(w)&&!KR.last.includes(s.id)&&!(KR.away&&(s.who===KR.away||s.id==='toilet')));
+  if(!ls.length)ls=KSC.filter(s=>s.w.split(' ').includes(w));let r=Math.random()*ls.reduce((a,s)=>a+s.n,0);
+  for(const s of ls){r-=s.n;if(r<0)return s}return ls[0]}
+function krStart(sc,then){if(!sc||tab!=='song'||!$('#kroom')){if(then)then();return}
+  Object.assign(KR,{sc,sid:SG,st:sc.pre?0:1,tries:0,hint:false,msg:'',me:'',then:then||null,fresh:true});KR.last=[sc.id,...KR.last].slice(0,5);krUI();
+  const d=$('#krd');if(d&&d.scrollIntoView)d.scrollIntoView({block:'nearest',behavior:'smooth'})}
+function krDone(){const sc=KR.sc,then=KR.then;if(!sc)return;if(sc.id==='toilet')KR.away='a';if(sc.id==='back')KR.away='';
+  KR.sc=null;KR.then=null;KR.flash=false;krUI();if(then)then()}
+function krAskHTML(){const sc=KR.sc;if(!sc)return '<div id="krd" hidden></div>';
+  const nm=KWHO[sc.who]||[KRC[sc.who].n,KRC[sc.who].r],x='<button class="krx" data-act="krx" aria-label="Überspringen">×</button>';
+  const line=(t,c='')=>`<p class="krq jp${c}" lang="ja">${esc(t[0])}</p><p class="krr">${esc(t[1])}</p><p class="krde">${esc(t[2])}</p>`;
+  if(KR.st===0)return `<div id="krd" class="krd">${x}${sc.pre==='ring'?line(['プルルル…','pururururu …','Das Telefon klingelt.']):line(['コンコン','kon kon','Es klopft.'])}<div class="kra"><button class="btn song" data-act="krpre">${sc.pre==='ring'?'Abnehmen':'<span class="jp">どうぞ</span> · dōzo (Herein)'}</button></div></div>`;
+  const head=`<p class="krn"><b class="jp">${esc(nm[0])}</b> ${esc(nm[1])}</p>`;
+  if(KR.st===2)return `<div id="krd" class="krd">${x}<p class="krme">Du: <span class="jp">${esc(KR.me)}</span></p>${head}${line(sc.r)}<div class="kra"><button class="btn song" data-act="krx">Weiter</button></div></div>`;
+  return `<div id="krd" class="krd">${x}${head}${line(sc.q)}<div class="kra"><input class="in" id="krin" placeholder="Antworte auf Japanisch oder in Romaji" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Deine Antwort">${SR?`<button class="btn ghost krmic" data-act="krmic" aria-label="Antwort sprechen">${I.mic}</button>`:''}<button class="btn song" data-act="krok">OK</button></div>
+    ${KR.msg?`<p class="krm" role="status">${KR.msg}</p>`:''}${KR.hint?`<p class="krh">Zum Beispiel: <b class="jp" lang="ja">${esc(sc.s[0])}</b> ${esc(sc.s[1])} · ${esc(sc.s[2])}</p>`:'<button class="lnk" data-act="krhint">Lösung zeigen</button>'}</div>`}
+function krPaint(){const r=$('#kroom');if(!r)return;r.classList.toggle('on',krPlaying());const g=$('#krsvg');if(g)g.innerHTML=krSVG()}
+function krUI(){krPaint();
+  const d=$('#krd');if(d){const v=(($('#krin')||{}).value)||'';d.outerHTML=krAskHTML();const i=$('#krin');if(i){i.value=v;if(KR.fresh){KR.fresh=false;try{i.focus({preventScroll:true})}catch(e){}}}}}
+const krRoom=main=>{if(KR.sc&&KR.sid!==SG){KR.sc=null;KR.then=null;KR.flash=false}return `<div class="kroom${krPlaying()?' on':''}" id="kroom"><div id="krsvg">${krSVG()}</div><div class="krscr">${main}</div></div>${krAskHTML()}`};
+function krHit(inp,sc){const n=normR(inp);if(!n)return false;
+  return sc.a.some(a=>{const c=a.replace(/[、。！？!?・\s]/g,''),v=[normR(c)];if(isKana(c))v.push(normR(k2r(c)));return v.some(x=>x&&n.includes(x))})}
+function krAnswer(t){const sc=KR.sc;if(!sc||KR.st!==1)return;t=String(t||'').trim();if(!t)return;
+  if(krHit(t,sc)){KR.me=t;KR.st=2;KR.msg='';sfx('ok');addXp(2);header();if(sc.f1&&sc.f1.snap){KR.flash=true;setTimeout(()=>{KR.flash=false;krUI()},220)}krUI();return}
+  KR.tries++;KR.msg='Das passt hier noch nicht.';if(KR.tries>=2)KR.hint=true;krUI()}
+let krRec=null;
+function krListen(){if(!SR||!KR.sc||KR.st!==1)return;if(krRec){try{krRec.stop()}catch(e){}return}
+  if(!S.opt.micok){KR.msg='Die Aufnahme geht zur Erkennung an den Anbieter deines Browsers, bei Chrome an Google. <button class="lnk" data-act="krmicok">Einverstanden</button> <a href="datenschutz.html#sprache" target="_blank" rel="noopener">Mehr</a>';krUI();return}
+  let r;try{r=new SR()}catch(e){KR.msg='Spracheingabe geht in diesem Browser nicht. Tippe die Antwort einfach ein.';krUI();return}
+  krRec=r;r.lang='ja-JP';r.interimResults=false;r.continuous=false;r.maxAlternatives=5;KR.msg='Hört zu …';krUI();
+  r.onresult=e=>{const al=[...e.results[0]].map(a=>a.transcript.trim()).filter(Boolean),hit=al.find(a=>KR.sc&&krHit(a,KR.sc));if(hit)return krAnswer(hit);
+    KR.tries++;if(KR.tries>=2)KR.hint=true;KR.msg='Erkannt: „'+esc(al[0]||'nichts')+'“. Das passt noch nicht.';krUI()};
+  r.onerror=e=>{KR.msg=e.error==='no-speech'?'Nichts gehört. Nochmal?':'Spracheingabe hat nicht geklappt. Tippe die Antwort einfach ein.';krUI()};
+  r.onend=()=>{if(krRec===r)krRec=null;if(KR.msg==='Hört zu …'){KR.msg='';krUI()}};
+  try{r.start()}catch(e){krRec=null;KR.msg='';krUI()}}
+window.__kr={KR,KSC,start:(id,st)=>{krStart(KSC.find(x=>x.id===id));if(st!=null){KR.st=st;krUI()}},ui:()=>krUI(),hit:(t,id)=>krHit(t,KSC.find(x=>x.id===id))};
+// Song zu Ende (Video oder eigene Datei): eine kleine Szene im Raum
+function krSongEnd(){if(!S.opt.krs||tab!=='song'||KR.sc||L||C||K||KA||RV)return;
+  let sc;if(KR.just===SG){KR.just='';sc=KSC.find(s=>s.id==='how')}else sc=krPick('post');krStart(sc)}
+
 function ytSecHTML(){const v=ytVid(),e=ytErr[SG+':v'];let main;
   if(v&&!S.opt.ytok)main=`<div class="ytoff ycon"><p><b>YouTube-Video laden?</b> Dabei gehen Daten wie deine IP-Adresse an YouTube (Google). <a href="datenschutz.html#youtube" target="_blank" rel="noopener">Datenschutz</a></p><button class="btn song" data-act="ytok">Video laden</button></div>`;
   else if(ytSt===3)main=`<div class="ytoff"><p>Video läuft nur auf der Webseite: <a href="${PAGES}" target="_blank" rel="noopener">${PAGES.replace('https://','').replace(/\/$/,'')}</a></p>${v?`<a class="btn song" href="https://www.youtube.com/watch?v=${v}" target="_blank" rel="noopener">Video auf YouTube öffnen</a>`:''}</div>`;
@@ -1758,7 +1949,7 @@ function ytSecHTML(){const v=ytVid(),e=ytErr[SG+':v'];let main;
   const sub=!v||ytSt===3||!S.opt.ytok?'':ySync?ysyncHTML():`<div class="ysub" id="ysub" aria-live="off">${ysubHTML()}</div>`;
   const tools=!v||ytSt===3||!S.opt.ytok||ySync?'':`<div class="ytt"><span>Untertitel <button class="ofb" data-act="yofs" data-v="0.2" aria-label="Untertitel früher">− früher</button> <b id="yofv">${fmtOfs(ytOfs())}</b> <button class="ofb" data-act="yofs" data-v="-0.2" aria-label="Untertitel später">später +</button></span>${lyrOf().trim()?'<button class="lnk" data-act="ysync">Untertitel-Zeiten setzen</button>':''}</div>`;
   const links=`<details class="ytl"><summary>Video ändern</summary><label>YouTube-Link<input class="in" data-ytl="v" value="${v?'https://youtu.be/'+v:''}" placeholder="https://www.youtube.com/watch?v=…" spellcheck="false" autocomplete="off"></label><label>Instrumental- oder Karaoke-Version (optional, für den Karaoke-Modus)<input class="in" data-ytl="i" value="${ytInst()?'https://youtu.be/'+ytInst():''}" placeholder="Link zur Version ohne Gesang" spellcheck="false" autocomplete="off"></label>${YTN[SG]&&ytInst()===YTI[SG]?`<p class="muted">${esc(YTN[SG])}</p>`:''}<p class="muted">${(YTD[SG]&&ytVid()!==YTD[SG])||(YTI[SG]&&ytInst()!==YTI[SG])?' <button class="lnk" data-act="ytdef">Vorgeschlagene Videos wiederherstellen</button>':''}</p></details>`;
-  return `<section class="wrap ytsec" id="ytsec"><h2>Video mit Untertiteln</h2>${main}${auBlob?'':lrPanel()}${sub}${tools}${links}</section>`}
+  return `<section class="wrap ytsec" id="ytsec"><h2>Video mit Untertiteln</h2>${krRoom(main)}${auBlob?'':lrPanel()}${sub}${tools}${links}</section>`}
 function ytSecUI(open){const e=$('#ytsec');if(!e)return;const o=open||(e.querySelector('.ytl')||{}).open;e.outerHTML=ytSecHTML();if(o){const d=$('#ytsec .ytl');if(d)d.open=true}ytPlace()}
 // ---------- Song anhören ----------
 // Der Song ist nicht Teil der App (Rechte bei SEGA): YouTube-Link oder eigene Datei, die nur im Browser bleibt.
@@ -1783,7 +1974,7 @@ function apUI(){const el=$('#apl');if(el)el.outerHTML=playerHTML();lrPlace();lrU
 function lrPlace(){const y=$('#ytsec');if(!y)return;const e=y.querySelector('#lrp');if(auBlob){if(e)e.remove()}else if(!e){const m=y.querySelector('h2');if(m&&m.nextElementSibling)m.nextElementSibling.insertAdjacentHTML('afterend','<div id="lrp" hidden></div>')}}
 function apTime(){lyFollow();const r=$('#aus'),t=$('#aut');if(!r||!t)return;const d=isFinite(AU.duration)?AU.duration:0;
   if(document.activeElement!==r||!r.matches(':active')){r.max=d.toFixed(1);r.value=AU.currentTime.toFixed(1)}r.style.setProperty('--p',(d?AU.currentTime/d*100:0).toFixed(1)+'%');t.textContent=fmtT(AU.currentTime)+' / '+fmtT(d)}
-AU.addEventListener('play',()=>{apUI();lrAutoFile()});AU.addEventListener('pause',apUI);AU.addEventListener('ended',apUI);AU.addEventListener('loadedmetadata',apUI);AU.addEventListener('timeupdate',apTime);
+AU.addEventListener('play',()=>{apUI();krPaint();lrAutoFile()});AU.addEventListener('pause',()=>{apUI();krPaint()});AU.addEventListener('ended',()=>{apUI();krPaint();if(!KA)setTimeout(krSongEnd,400)});AU.addEventListener('loadedmetadata',apUI);AU.addEventListener('timeupdate',apTime);
 AU.addEventListener('error',()=>{if(auURL)toast('Diese Datei kann dein Browser nicht abspielen. Versuche eine MP3.')});
 idbGet(fk('song')).then(v=>{if(v&&v.blob&&!auURL)setSong(v.blob,v.name||'Eigene Datei')});
 // Welche Songs schon eine eigene Datei oder ein eigenes Cover haben
@@ -1975,6 +2166,7 @@ function rD(){$('#dlg').innerHTML=`<div class="dbox" role="dialog" aria-modal="t
   ${sw('dvt','Deutsche Bedeutung mitlesen','Nur beim Antippen des Lautsprechers und beim Listen-Vorlesen. Automatisch wird immer nur Japanisch gesprochen.')}
   <div><p style="margin:8px 0"><b>Tempo</b></p><div class="chips"><button class="chip" data-act="tempo" data-v="n" aria-pressed="${S.opt.rate!=='s'}">Normal</button><button class="chip" data-act="tempo" data-v="s" aria-pressed="${S.opt.rate==='s'}">Langsam</button></div><button class="lnk" data-act="probe">Probe hören</button></div>`:''}
   ${sw('sfx','Töne','Kurzer Ton bei richtigen und falschen Antworten')}
+  ${sw('krs','Szenen im Karaoke-Raum','Kurze Gespräche vor und nach einem Song')}
   <div><p style="margin:8px 0"><b>Tagesziel</b></p><div class="chips">${[10,20,30,50].map(g=>`<button class="chip" data-act="goal" data-v="${g}" aria-pressed="${S.goal===g}">${g} XP</button>`).join('')}</div></div>
   ${sw('ytok','YouTube-Videos laden','Überträgt beim Abspielen Daten an YouTube (Google)')}
   ${S.opt.lrok?'<button class="btn ghost wide" data-act="lrdel">Erkennungsmodell löschen</button>':''}
@@ -2022,7 +2214,9 @@ const A={
   sglearn:()=>songLesson(SG),
   cvpick:()=>{const i=$('#cvf');if(i){i.value='';i.click()}},
   cvclr:()=>{idbSet('cov:'+SG,null);if(COVU[SG])URL.revokeObjectURL(COVU[SG]);delete COVU[SG];render()},
-  kara:()=>{if(!heard(SG))return toast('Hör den Song erst einmal ganz an.');startKA()},
+  kara:()=>{if(!heard(SG))return toast('Hör den Song erst einmal ganz an.');if(S.opt.krs&&!KR.sc&&Math.random()<.6&&$('#kroom'))return krStart(krPick('pre'),startKA);startKA()},
+  krpre:()=>{if(!KR.sc)return;KR.st=1;KR.fresh=true;krUI()},krok:()=>krAnswer(($('#krin')||{}).value),krhint:()=>{KR.hint=true;krUI()},
+  krx:()=>{if(krRec){try{krRec.abort()}catch(e){}krRec=null}krDone()},krmic:()=>krListen(),krmicok:()=>{S.opt.micok=true;save();KR.msg='';krListen()},
   ythere:()=>{ytLoad(SG,'v',0,true);ytSecUI()},
   ytgo:async()=>{const sid=ytOn.sid;if(L||C||K||KA)return;readStop();if(tab!=='song'){tab='song';if(SG===sid)render()}if(SG!==sid)await selSong(sid);const x=$('#ytsec');if(x)x.scrollIntoView({block:'start'});ytPlace()},
   ytx:()=>{ytPause();ytMiniOff=true;ytPlace()},
@@ -2116,6 +2310,7 @@ document.addEventListener('input',e=>{if(RV&&e.target.dataset&&e.target.dataset.
 // Im Karaoke-Modus steuert die Leertaste immer Abspielen/Pause, nicht den zuletzt angetippten Knopf
 document.addEventListener('keyup',e=>{if(KA&&e.key===' '&&e.target.tagName==='BUTTON')e.preventDefault()});
 document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&e.target&&e.target.id==='krin'){e.preventDefault();A.krok();return}
   if(RV&&$('#dlg').hidden){if(e.key==='Escape')A.rclose();return}
   if(ySync&&tab==='song'&&!L&&!C&&!K&&!KA&&e.key==='Enter'&&!/^(INPUT|TEXTAREA|BUTTON|SUMMARY|A|SELECT)$/.test(e.target.tagName)){e.preventDefault();A.ystamp();return}
   if(!$('#dlg').hidden){if(e.key==='Escape')closeDlg();return}

@@ -80,10 +80,12 @@ function wav(sec) {
 const SONG = { name: 'test.wav', mimeType: 'audio/wav', buffer: wav(70) };
 const txt = async (p, sel) => (await p.textContent(sel) || '').replace(/\s+/g, ' ').trim();
 
+// Szenen im Karaoke-Raum aus, damit sie die Abläufe hier nicht unterbrechen (eigener Test: room.test.js)
+const NOSC = () => { const k = 'jp100.v1'; try { const s = JSON.parse(localStorage.getItem(k) || '{}'); if (!s.opt || s.opt.krs !== false) { s.opt = Object.assign({}, s.opt, { krs: false }); localStorage.setItem(k, JSON.stringify(s)); } } catch (e) {} };
 async function openSong(b, opt = {}) {
   const ctx = await b.newContext({ viewport: { width: 1200, height: 900 } }), p = await ctx.newPage(), errs = [];
   p.on('pageerror', e => errs.push(e.message));
-  await p.addInitScript(MOCKW);
+  await p.addInitScript(MOCKW); await p.addInitScript(NOSC);
   if (opt.state) await p.addInitScript(s => { if (!sessionStorage.getItem('__init')) { localStorage.setItem('jp100.v1', s); sessionStorage.setItem('__init', 1); } }, JSON.stringify(opt.state));
   await p.goto(URL);
   await p.click('.tab[data-v=song]');
@@ -253,6 +255,7 @@ const ytPage = async b => {
   p.on('pageerror', e => errs.push(e.message));
   await ctx.route(/youtube\.com\/iframe_api/, r => r.fulfill({ status: 200, contentType: 'text/javascript', body: YTMOCK }));
   await p.addInitScript(MOCKW); await p.addInitScript(MOCKGDM);
+  await p.addInitScript(NOSC);
   await p.addInitScript(() => { if (!sessionStorage.getItem('__i')) { localStorage.setItem('jp100.v1', JSON.stringify({ opt: { lrok: true } })); sessionStorage.setItem('__i', 1); } });
   await p.goto(URL); await p.click('.tab[data-v=song]'); await p.click('.cov[data-v=baka]'); await p.waitForSelector('#sgd[data-sg=baka]');
   return { ctx, p, errs };

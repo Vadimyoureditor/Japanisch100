@@ -1,0 +1,64 @@
+// Test für den Karaoke-Raum: Szenen, Antworten prüfen, Überspringen, Szene nach Songende, Szene vor dem Karaoke
+const { chromium } = require('playwright');
+const path = require('path');
+const URL = 'file://' + path.resolve(__dirname, '../index.html');
+let fail = 0;
+const ok = (c, msg, extra = '') => { console.log(c ? 'OK  ' : 'FAIL', msg, extra); if (!c) fail++; };
+function wav(sec) {
+  const sr = 8000, n = sr * sec, b = Buffer.alloc(44 + n * 2);
+  b.write('RIFF', 0); b.writeUInt32LE(36 + n * 2, 4); b.write('WAVEfmt ', 8); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22);
+  b.writeUInt32LE(sr, 24); b.writeUInt32LE(sr * 2, 28); b.writeUInt16LE(2, 32); b.writeUInt16LE(16, 34); b.write('data', 36); b.writeUInt32LE(n * 2, 40);
+  for (let i = 0; i < n; i++) b.writeInt16LE(Math.round(Math.sin(i / sr * 2 * Math.PI * 440) * 8000), 44 + i * 2);
+  return b;
+}
+const hidden = (p, s) => p.$eval(s, e => e.hidden);
+
+(async () => {
+  const b = await chromium.launch(), ctx = await b.newContext({ viewport: { width: 1200, height: 900 } }), p = await ctx.newPage(), errs = [];
+  p.on('pageerror', e => errs.push(e.message));
+  await p.addInitScript(() => { if (!sessionStorage.getItem('__i')) { localStorage.setItem('jp100.v1', JSON.stringify({ heard: { baka: 1 }, opt: { lrok: false } })); sessionStorage.setItem('__i', 1); } });
+  await p.goto(URL); await p.click('.tab[data-v=song]'); await p.click('.cov[data-v=baka]'); await p.waitForSelector('#kroom');
+  ok(await hidden(p, '#krd') && !!(await p.$('#kroom .krscr .ytoff')), 'Raum mit Fernseher ist da, keine Szene offen');
+  // Szene mit Klingeln: erst abnehmen, dann antworten
+  await p.evaluate(() => __kr.start('ext'));
+  ok(/プルル/.test(await p.textContent('#krd')) && !!(await p.$('#krsvg .kx')), 'Telefon klingelt (zwei Bilder im Wechsel)');
+  await p.click('[data-act=krpre]');
+  ok(/延長/.test(await p.textContent('#krd')) && await p.evaluate(() => document.activeElement.id) === 'krin', 'Abgenommen: Frage, Eingabe hat den Fokus');
+  const xp0 = await p.evaluate(() => JSON.parse(localStorage.getItem('jp100.v1')).xp || 0);
+  await p.fill('#krin', 'iie'); await p.keyboard.press('Enter');
+  ok(/passt hier noch nicht/.test(await p.textContent('#krd')) && !(await p.$('.krh')), 'Falsche Antwort: Hinweis, noch keine Lösung');
+  await p.fill('#krin', 'nein'); await p.click('[data-act=krok]');
+  ok(/お願いします/.test(await p.textContent('.krh')), 'Zweiter Fehlversuch: Beispielantwort erscheint');
+  await p.fill('#krin', 'hai onegai shimasu'); await p.keyboard.press('Enter');
+  ok(/かしこまりました/.test(await p.textContent('#krd')) && /Du: hai onegai shimasu/.test(await p.textContent('#krd')), 'Richtig: Antwort und Reaktion');
+  ok(await p.evaluate(() => JSON.parse(localStorage.getItem('jp100.v1')).xp || 0) === xp0 + 2, '+2 XP');
+  await p.click('#krd [data-act=krx]:not(.krx)');
+  ok(await hidden(p, '#krd'), 'Weiter: Szene ist zu');
+  // Tür: Mio geht aufs Klo, ihr Platz bleibt leer, beim nächsten Songende kommt sie zurück
+  await p.evaluate(() => __kr.start('toilet'));
+  await p.fill('#krin', 'いってらっしゃい'); await p.keyboard.press('Enter'); await p.click('#krd .btn[data-act=krx]');
+  ok(await p.evaluate(() => __kr.KR.away) === 'a', 'Mio ist weg');
+  // Songende mit eigener Datei löst eine Szene aus
+  await p.setInputFiles('#auf', { name: 'kurz.wav', mimeType: 'audio/wav', buffer: wav(3) });
+  await p.waitForTimeout(300);
+  await p.waitForFunction(() => !document.querySelector('#krd').hidden, null, { timeout: 15000 });
+  ok(/ただいま/.test(await p.textContent('#krd')), 'Songende: Mio kommt zurück (ただいま)');
+  await p.fill('#krin', 'okaeri'); await p.keyboard.press('Enter'); await p.click('#krd .btn[data-act=krx]');
+  ok(await p.evaluate(() => __kr.KR.away) === '', 'Mio sitzt wieder da');
+  // Vor dem Karaoke: Szene, Überspringen öffnet Karaoke
+  await p.evaluate(() => { Math.random = () => 0; });
+  await p.click('#kau');
+  ok(!(await hidden(p, '#krd')) && await hidden(p, '#ov'), 'Karaoke-Modus: erst eine kleine Szene');
+  await p.click('.krx');
+  ok(!(await hidden(p, '#ov')), 'Überspringen: Karaoke öffnet sich');
+  // Song wechseln verwirft eine offene Szene
+  await p.keyboard.press('Escape');
+  await p.evaluate(() => __kr.start('kanpai'));
+  await p.click('.cov[data-v=lsw]'); await p.waitForSelector('#sgd[data-sg=lsw]');
+  ok(await hidden(p, '#krd'), 'Anderer Song: Szene verworfen');
+  // Antworten in Kana, Kanji und Romaji
+  const r = await p.evaluate(() => [['上手！', 'how'], ['jouzu', 'how'], ['jōzu', 'how'], ['かんぱい', 'kanpai'], ['ポテトをください', 'order'], ['itterasshai', 'toilet'], ['arigatou', 'micout'], ['bye', 'micout']].map(([t, id]) => __kr.hit(t, id)));
+  ok(JSON.stringify(r) === JSON.stringify([true, true, true, true, true, true, true, false]), 'Antworten in Kana, Kanji und Romaji zählen', JSON.stringify(r));
+  ok(!errs.length, 'keine Fehler auf der Seite', JSON.stringify(errs));
+  await b.close(); process.exit(fail);
+})();
