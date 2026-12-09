@@ -495,7 +495,12 @@ a.lnk{display:inline-flex;align-items:center;text-decoration:none}
 @media(prefers-reduced-motion:reduce){.pvb i{animation:none;height:10px}.cart{transition:none}}
 /* videos */
 .kword{font-size:clamp(40px,9vw,64px);font-weight:700;text-align:center;letter-spacing:.04em;margin:14px 0 4px}.kwg{display:inline-block;width:.9em;height:.9em;vertical-align:-.08em;margin:0 .06em;border:3px dashed var(--ai);border-radius:10px}.kwh{color:var(--ai)}.kwr{text-align:center;color:var(--mut);font-weight:700;margin:0 0 16px}.foot{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;padding:28px 16px 24px;font-size:13px}.foot a{color:var(--mut)}.foot a:hover{color:var(--ink)}.ycon{gap:12px}.vids{margin-top:10px}.chh{margin-top:28px}.chg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:10px}.chc{display:grid;gap:3px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);text-decoration:none}.chc:hover{border-color:var(--ai)}.chc small{color:var(--ai);font-weight:800}
-.vg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.vlist{display:grid;gap:22px}.vrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:22px;align-items:start;padding-bottom:22px;border-bottom:1px solid var(--line)}.vrow:last-child{border-bottom:0}
+.vtx{display:grid;gap:6px;align-content:start}.vtx b{font-size:17px;line-height:1.3}.vmeta{color:var(--mut);font-weight:700;font-size:13px}.vtx p{margin:0;font-size:14px;color:var(--mut);line-height:1.45}
+.vfr{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#111}.vfr iframe,.vph{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vpl{position:absolute;inset:0;display:grid;place-items:center;width:100%;border:0;cursor:pointer;color:#fff;background:linear-gradient(135deg,#1d1e24,#3a1530)}.vpl svg{width:64px;height:64px;padding:14px;border-radius:50%;background:var(--song)}
+.vrow.done .vp i{background:var(--ok)}.vcon{font-size:13px}
+@media (max-width:700px){.vrow{grid-template-columns:1fr;gap:10px}}
 .vc{display:grid;gap:8px;align-content:start;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px}
 .vc.done{border-color:color-mix(in srgb,var(--ok) 45%,var(--line))}
 .vh{display:grid;gap:2px}.vh b{font-size:16px;line-height:1.3}.vh small{color:var(--mut);font-weight:700}
@@ -979,7 +984,7 @@ function header(){
   document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-current',b.dataset.v===tab?'page':'false'));
 }
 const footHTML=()=>`<footer class="foot"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="https://github.com/Vadimyoureditor/Japanisch100" target="_blank" rel="noopener">Quellcode</a></footer>`;
-function render(){header();const v=$('#view');v.innerHTML=(tab==='learn'?vLearn():tab==='train'?vTrain():tab==='cards'?vCards():tab==='song'?vSong():tab==='kana'?vKana():tab==='vids'?vidHTML():vWords())+footHTML();if(tab==='song'){animK();lyScroll();ytInit();ytSync()}ytPlace()}
+function render(){header();const v=$('#view');v.innerHTML=(tab==='learn'?vLearn():tab==='train'?vTrain():tab==='cards'?vCards():tab==='song'?vSong():tab==='kana'?vKana():tab==='vids'?vidHTML():vWords())+footHTML();if(tab==='song'){animK();lyScroll();ytInit();ytSync()}if(tab==='vids')vidMount();ytPlace()}
 
 function stop(n,i,ci){
   const op=open(i),dn=!!S.done[n.id],cu=i===ci,sg=isSong(n);
@@ -1286,16 +1291,32 @@ function vidBack(){const t=S.vt;if(!t)return;S.vt=null;const st=vSt(t.id),el=Mat
   const cap=st.len?Math.round(st.len*1.5):3*3600,add=Math.min(el,cap);st.w=Math.min(st.w+add,st.len?Math.max(st.len,st.w+add):st.w+add);
   let msg=`${mins(add)} ${mins(add)===1?'Minute':'Minuten'} beim Video angerechnet.`;msg+=vCheck(t.id)||'';save();toast(msg);if(tab==='vids'&&!L&&!C&&!K&&!KA)render()}
 function vCheck(id){const st=vSt(id);if(st.done||!st.len||st.w<vNeed(st.len))return '';st.done=true;const xp=Math.max(5,Math.min(60,mins(st.len)));addXp(xp);return ` Video geschafft, +${xp} XP.`}
-function vidCard(v){const st=S.vid[v.id]||{len:0,w:0,done:false},on=S.vt&&S.vt.id===v.id,need=st.len?vNeed(st.len):0,pc=st.done?100:need?Math.min(100,st.w/need*100):0;
-  return `<div class="vc${st.done?' done':''}"><div class="vh"><b>${esc(v.t)}</b><small>${v.ch?esc(v.ch)+' · ':''}${esc(v.lg)}</small></div><p class="muted">${esc(v.d)}</p>
-  <div class="vp" role="progressbar" aria-valuenow="${Math.round(pc)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pc.toFixed(0)}%"></i></div>
-  <small class="vs2">${st.done?'Geschafft':st.len?`${mins(st.w)} von ${mins(need)} Minuten · zählt ab ${mins(need)} Minuten`:st.w?`${mins(st.w)} Minuten geschaut · Länge eintragen, damit es zählt`:'Noch nicht angeschaut'}</small>
-  <div class="vr"><a class="btn ${on||st.done?'ghost':'song'}" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener" data-act="vidgo" data-v="${v.id}">${on?'Läuft gerade':st.done?'Nochmal ansehen':'Auf YouTube ansehen'}</a>${on?'<button class="btn ghost" data-act="vidback">Bin zurück</button>':''}
-  ${st.done?'':`<label class="vl">Länge <input class="in" type="number" min="1" max="300" inputmode="numeric" data-vl="${v.id}" value="${st.len?mins(st.len)||1:''}" placeholder="?" aria-label="Länge des Videos in Minuten, wie YouTube sie anzeigt"> Min.</label>`}</div></div>`}
+// Videos direkt in der Seite: gezählt wird nur echte Abspielzeit (pro 15 Minuten dürfen 2 fehlen)
+const VP={};let vpIv=0,vAuto='';
+const vStat=st=>st.done?'Geschafft':st.len?`${mins(st.w)} von ${mins(vNeed(st.len))} Min.`:'';
+function vidCard(v){const st=S.vid[v.id]||{len:0,w:0,done:false},need=st.len?vNeed(st.len):0,pc=st.done?100:need?Math.min(100,st.w/need*100):0;
+  return `<div class="vrow${st.done?' done':''}" data-vr="${v.id}"><div class="vtx"><b>${esc(v.t)}</b><small class="vmeta">${v.ch?esc(v.ch)+' · ':''}${esc(v.lg)}</small><p>${esc(v.d)}</p>
+  <div class="vp" role="progressbar" aria-label="Fortschritt" aria-valuenow="${Math.round(pc)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pc.toFixed(0)}%"></i></div><small class="vs2">${vStat(st)}</small></div>
+  <div class="vfr">${S.opt.ytok&&ytSt!==3?`<div id="vp-${v.id}" class="vph"></div>`:ytSt===3?`<a class="vpl" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener" aria-label="${esc(v.t)} auf YouTube ansehen">${IC_PLAY}</a>`:`<button class="vpl" data-act="vplay" data-v="${v.id}" aria-label="${esc(v.t)} abspielen">${IC_PLAY}</button>`}</div></div>`}
 function vidHTML(){if(!S.vid)S.vid={};const n=VIDS.filter(v=>S.vid[v.id]&&S.vid[v.id].done).length;
-  return `<div class="wrap vids"><h2>Videos für Anfänger</h2>
-  <p><b>${n} von ${VIDS.length}</b> geschafft</p><div class="vg">${VIDS.map(vidCard).join('')}</div>
+  return `<div class="wrap vids"><h2>Videos für Anfänger</h2><p class="vcount"><b>${n} von ${VIDS.length}</b> geschafft</p>${S.opt.ytok?'':'<p class="muted vcon">Beim Abspielen gehen Daten wie deine IP-Adresse an YouTube (Google). <a href="datenschutz.html#youtube" target="_blank" rel="noopener">Datenschutz</a></p>'}
+  <div class="vlist">${VIDS.map(vidCard).join('')}</div>
   <h2 class="chh">Gute Kanäle</h2><div class="chg">${CHN.map(([t,lg,d])=>`<a class="chc" href="${chURL(t)}" target="_blank" rel="noopener noreferrer"><b>${esc(t)}</b><small>${esc(lg)}</small><span class="muted">${esc(d)}</span></a>`).join('')}</div></div>`}
+function vApi(cb){if(window.YT&&window.YT.Player)return cb();ytInit();let n=0;const iv=setInterval(()=>{if(window.YT&&window.YT.Player){clearInterval(iv);cb()}else if(++n>65||ytSt===3){clearInterval(iv);if(tab==='vids')render()}},200)}
+function vidMount(){for(const k in VP){try{VP[k].destroy()}catch(e){}delete VP[k]}if(!S.opt.ytok||ytSt===3)return;
+  vApi(()=>{if(tab!=='vids')return;for(const v of VIDS){const el=document.getElementById('vp-'+v.id);if(!el)continue;const id=v.id;
+    try{VP[id]=new YT.Player(el.id,{width:'100%',height:'100%',videoId:id,host:'https://www.youtube-nocookie.com',playerVars:{playsinline:1,rel:0,modestbranding:1},
+      events:{onReady:()=>{if(vAuto===id){vAuto='';try{VP[id].playVideo()}catch(e){}}},onStateChange:e=>vState(id,e.data)}})}catch(e){}}
+    if(!vpIv)vpIv=setInterval(vTick,1000)})}
+function vState(id,x){if(x!==1)return;for(const k in VP)if(k!==id){try{if(VP[k].getPlayerState()===1)VP[k].pauseVideo()}catch(e){}}ytPause();auStop()}
+function vRow(id){const r=document.querySelector(`[data-vr="${id}"]`);if(!r)return;const st=vSt(id),need=st.len?vNeed(st.len):0,pc=st.done?100:need?Math.min(100,st.w/need*100):0;
+  r.classList.toggle('done',!!st.done);const b=r.querySelector('.vp');b.setAttribute('aria-valuenow',Math.round(pc));b.firstElementChild.style.width=pc.toFixed(0)+'%';r.querySelector('.vs2').textContent=vStat(st)}
+function vTick(){if(tab!=='vids'){clearInterval(vpIv);vpIv=0;return}let ch=false;
+  for(const id in VP){const p=VP[id];let x=-1;try{x=p.getPlayerState()}catch(e){}if(x!==1)continue;const st=vSt(id);
+    if(!st.len){let d=0;try{d=Math.round(p.getDuration()||0)}catch(e){}if(d)st.len=d}
+    if(!st.done)st.w+=1;ch=true;const m=vCheck(id);vRow(id);
+    if(m){toast(m.trim());header();const c=$('.vcount b');if(c)c.textContent=`${VIDS.filter(v=>S.vid[v.id]&&S.vid[v.id].done).length} von ${VIDS.length}`;save()}}
+  if(ch)save()}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')setTimeout(vidBack,300)});
 window.addEventListener('focus',()=>setTimeout(vidBack,300));
 // ---------- Song-Auswahl ----------
@@ -1954,7 +1975,7 @@ const A={
   quit:()=>{if(K||C||!L||L.end)return closeOv();L.quit=true;rL()},
   stay:()=>{L.quit=false;rL()},leave:()=>closeOv(),close:()=>closeOv(),
   cards:v=>startCards(v),
-  vidgo:v=>{if(S.vt&&S.vt.id!==v)vidBack();if(!S.vt){S.vt={id:v,t0:Date.now()};save()}setTimeout(()=>{if(tab==='vids'&&!L&&!C&&!K&&!KA)render()},50)},
+  vplay:v=>{S.opt.ytok=true;vAuto=v;save();render()},
   vidback:()=>vidBack(),
   sgsel:v=>selSong(v),
   sglearn:()=>songLesson(SG),
