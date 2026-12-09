@@ -46,6 +46,10 @@ Songs, Cover und Liedtexte sind nicht Teil dieses Repositorys. Eigene Song- und 
 - `impressum.html` und `datenschutz.html` sind in der App verlinkt.
 - Eine Content-Security-Policy erlaubt nur eigene Dateien und YouTube.
 
+## Fremde Bibliotheken
+
+- `vendor/transformers/`: [transformers.js](https://github.com/huggingface/transformers.js) 4.3.2 (Apache-2.0) und die WebAssembly-Dateien von [onnxruntime-web](https://github.com/microsoft/onnxruntime) (MIT) für „Liedtext erkennen“. Sie liegen im Repo, damit die Seite dafür keinen fremden Server braucht. Lizenztexte: `vendor/transformers/LICENSE`.
+
 ## GitHub Pages einschalten
 
 1. Im Repository unter **Settings → Pages** öffnen.
