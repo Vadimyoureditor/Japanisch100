@@ -520,7 +520,7 @@ a.lnk{display:inline-flex;align-items:center;text-decoration:none}
 .ys3{font-weight:700}
 .ysn{color:var(--mut);font-size:15px;margin-top:6px!important}
 .ysh{color:var(--mut);font-size:15px}
-.ofb{min-height:38px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:800;font-size:14px;cursor:pointer;white-space:nowrap}.ofb:hover{border-color:var(--ai);color:var(--ai)}.ofb:active{transform:translateY(1px)}.kofs .ofb{background:#ffffff1f;border-color:#ffffff4d;color:#fff}.kofs .ofb:hover{border-color:#fff;color:#fff}.kofs .ofb+b{color:#fff}.ofb+b{display:inline-block;min-width:4.6em;text-align:center;color:var(--ink);font-variant-numeric:tabular-nums}.ytt>span,.kofs{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.lyf{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px;font-size:14px;font-weight:700;color:var(--mut)}.lyk{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ai);font-weight:800;text-decoration:none}.lyk:hover{border-color:var(--ai)}.ofb{min-height:38px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:800;font-size:14px;cursor:pointer;white-space:nowrap}.ofb:hover{border-color:var(--ai);color:var(--ai)}.ofb:active{transform:translateY(1px)}.kofs .ofb{background:#ffffff1f;border-color:#ffffff4d;color:#fff}.kofs .ofb:hover{border-color:#fff;color:#fff}.kofs .ofb+b{color:#fff}.ofb+b{display:inline-block;min-width:4.6em;text-align:center;color:var(--ink);font-variant-numeric:tabular-nums}.ytt>span,.kofs{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
 .ytt{max-width:760px;margin:8px auto 0;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;font-size:14px;color:var(--mut);font-weight:700}
 .ytl{max-width:760px;margin:12px auto 0}
 .ytl summary{cursor:pointer;font-weight:800;color:var(--ai)}
@@ -1450,7 +1450,9 @@ function lySection(){const has=lyrOf().trim(),ed=lyEdit||!has;
     <div class="fa"><button class="btn" data-act="lysave">Speichern</button>${has?`<button class="btn ghost" data-act="lycancel">Abbrechen</button><button class="btn ${lyDel?'bad':'ghost'}" data-act="lydel">${lyDel?'Wirklich löschen?':'Liedtext löschen'}</button>`:''}</div>`
     :`<div class="lyp full"><div class="lyb full" id="lyb">${lyLines().map((l,i)=>l.txt?`<p class="lyl jp${i===lyCur?' cur':''}" data-act="lyl" data-v="${i}">${lyMark(l.txt,lyRanges(l.txt,SW[SG]),false)}${l.ro?`<small class="lyro">${esc(l.ro)}</small>`:''}${l.de?`<small class="lyde">${esc(l.de)}</small>`:''}</p>`:'<p class="lyg"></p>').join('')}</div></div>
     `;
-  return `<section class="lys"><div class="lyhd"><h2>Liedtext</h2>${has&&!ed?'<button class="lnk" data-act="lyed">Bearbeiten</button>':''}</div>${body}</section>`}
+  const sg=curS(),dd=x=>'https://duckduckgo.com/?q='+encodeURIComponent(x),lk=(u,t)=>`<a class="lyk" href="${u}" target="_blank" rel="noopener noreferrer">${t}</a>`;
+  const find=`<div class="lyf"><span>Liedtext finden</span>${lk(dd(sg.q+' 歌詞'),'Japanisch')}${lk(dd(sg.q+' lyrics romaji'),'Mit Romaji')}${lk('https://genius.com/search?q='+encodeURIComponent(sg.q),'Genius')}</div>`;
+  return `<section class="lys"><div class="lyhd"><h2>Liedtext</h2>${has&&!ed?'<button class="lnk" data-act="lyed">Bearbeiten</button>':''}</div>${find}${body}</section>`}
 // ---------- YouTube-Player mit eigenen Untertiteln ----------
 // Läuft nur, wenn die App als Webseite geöffnet ist. In der Artifact-Vorschau sind eingebettete Player gesperrt.
 // Der Player ist immer sichtbar, so verlangt es YouTube: im Song-Tab, im Karaoke-Modus oder klein unten rechts.
@@ -1769,7 +1771,7 @@ function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeou
 
 // ---------- Aktionen ----------
 const A={
-  tab:v=>{readStop();pvStop();if(v!=='song')auStop();if(L||C||K)closeOv();tab=v;render();$('#view').scrollTop=0},
+  tab:v=>{readStop();pvStop();if(v!=='song')auStop();if(L||C||K)closeOv();tab=v;render();$('#view').scrollTop=0;uiSet()},
   node:v=>{const i=NODES.findIndex(n=>n.id===v);if(!open(i)){toast('Schließe zuerst die Lektion davor ab.');return}startNode(NODES[i])},
   go:v=>{const n=NODES.find(x=>x.id===v);L=null;startNode(n)},
   cont:()=>{const i=curIdx();if(i<0)toast('Alle Lektionen geschafft. Bleib mit den Karteikarten dran!');else startNode(NODES[i])},
@@ -1916,7 +1918,14 @@ document.addEventListener('keydown',e=>{
     if(C.flip&&!C.sw&&/^[1-4]$/.test(e.key)){rate(+e.key-1);return}
     if(C.flip&&e.key==='Enter'){e.preventDefault();C.sw?fly(2):rate(2)}}
 });
-const start=d=>{if(d&&['learn','train','cards','kana','song','vids','words'].includes(d.tab))tab=d.tab;render()};
+// Nach dem Neuladen: derselbe Tab und dieselbe Scrollposition (nur für diese Browser-Sitzung)
+const TABS=['learn','train','cards','kana','song','vids','words'],UIK='jp100.ui';
+const uiGet=()=>{try{return JSON.parse(sessionStorage.getItem(UIK))||{}}catch(e){return {}}};
+const uiSet=()=>{try{sessionStorage.setItem(UIK,JSON.stringify({tab,y:Math.round($('#view').scrollTop)}))}catch(e){}};
+let uiT=0;$('#view').addEventListener('scroll',()=>{clearTimeout(uiT);uiT=setTimeout(uiSet,150)},{passive:true});
+window.addEventListener('pagehide',uiSet);
+const start=d=>{const u=uiGet();tab=d&&TABS.includes(d.tab)?d.tab:TABS.includes(u.tab)?u.tab:'learn';render();
+  if(u.tab===tab&&u.y){const v=$('#view');v.scrollTop=u.y;requestAnimationFrame(()=>{v.scrollTop=u.y})}};
 try{window.claude?.hot?.snapshot?.(()=>({tab}))}catch(e){}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
