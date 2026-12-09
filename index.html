@@ -397,6 +397,7 @@ a.lnk{display:inline-flex;align-items:center;text-decoration:none}
 .tkd{margin-top:4px}
 .tkd summary{cursor:pointer;color:var(--ai);font-weight:800;font-size:14px;min-height:32px;display:flex;align-items:center}
 .tkd .tks{margin:4px 0 6px}
+.badge.wu{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,var(--line))}
 .badge.rev{color:var(--hi);border-color:color-mix(in srgb,var(--hi) 45%,var(--line))}
 /* rückmeldung direkt unter der antwort */
 .vd{display:flex;gap:14px;align-items:center;justify-self:center;width:100%;border-radius:18px;padding:12px 16px;border:2px solid transparent;animation:vdin .22s ease-out}
@@ -1014,13 +1015,23 @@ const mkMatch=ids=>({k:'ma',L:shuf(ids),R:shuf(ids),got:[],pk:null,err:null});
 function build(n){const first=n.ids,st=[];
   if(n.t==='train'){const ts=n.m==='mix'?shuf(types()):[n.m];
     n.ids.forEach((id,i)=>{if(!S.cards[id])st.push({k:'in',id});st.push(mk(ts[i%ts.length],id,first));if(n.m==='mix'&&i%5===4)st.push(mkMatch(n.ids.slice(i-4,i+1)))});return st}
-  if(n.t==='learn'||n.t==='song'){const rep=!!S.done[n.id];
-    n.ids.forEach(id=>{if(!rep)st.push({k:'in',id});st.push(mk('jd',id,first))});
-    st.push(mkMatch(n.ids));
-    const ts=types().filter(t=>t!=='jd');shuf(n.ids).forEach((id,i)=>st.push(mk(ts[i%ts.length],id,first)));
-  }else{const ids=shuf(n.ids).slice(0,10),ts=shuf(types());
+  if(n.t==='learn'||n.t==='song')return [...warm(n),...spaced(n.ids,!!S.done[n.id])];
+  else{const ids=shuf(n.ids).slice(0,10),ts=shuf(types());
     ids.forEach((id,i)=>{if(!S.cards[id])st.push({k:'in',id});st.push(mk(ts[i%ts.length],id,first));if(i===4)st.push(mkMatch(ids.slice(0,5)))})}
   return st}
+// Abstand statt Sofort-Abfrage: Ein neues Wort wird erst abgefragt, wenn zwei andere Schritte dazwischen lagen.
+// Jedes Wort kommt dreimal dran, mit wachsendem Abstand, zuletzt ohne Auswahl (selbst eintippen oder einsprechen).
+function spaced(ids,rep){const ev=[],n=ids.length,q2=canListen()?['li','dj']:['dj','jd'];
+  ids.forEach((id,i)=>{const b=rep?i:2*i;if(!rep)ev.push([b,{k:'in',id}]);
+    ev.push([b+(rep?.5:5),mk(i%2?'dj':'jd',id,ids)]);ev.push([b+(rep?5.5:11),mk(q2[i%2],id,ids)]);ev.push([b+(rep?10.5:19),mk(i%2?'tg':'ty',id,ids)])});
+  ev.push([rep?n/2+.25:2*n-.5,mkMatch(ids)]);
+  const st=ev.map((e,i)=>[e[0],i,e[1]]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(e=>e[2]);
+  for(let i=1;i<st.length;i++)if(st[i].id&&st[i].id===st[i-1].id){const j=st.findIndex((x,k)=>k>i&&x.id!==st[i].id);if(j>0)[st[i],st[j]]=[st[j],st[i]]}
+  return st}
+// Aufwärmen: fällige Wörter aus früheren Tagen kommen am Anfang jeder Lektion dran, ohne Auswahl
+function warm(n){return dueIds().filter(id=>!n.ids.includes(id)).sort((a,b)=>(S.cards[a].due<S.cards[b].due?-1:S.cards[a].due>S.cards[b].due?1:0)||S.cards[a].b-S.cards[b].b)
+  .slice(0,5).map((id,i)=>({...mk(i%2?'tg':'ty',id,[id]),wu:true}))}
+window.__jp={build:n=>build(n),NODES,W,L:()=>L};
 function startNode(n){readStop();auStop();ytPause();L={node:n,steps:build(n),i:0,sel:null,chk:false,ok:false,miss:0,good:0,wrong:new Set(),typed:'',hint:false,quit:false,typo:false,msg:'',end:null};$('#ov').hidden=false;rL();enter()}
 function enter(){const s=L.steps[L.i];if(s.k==='li')say(s.id);else if(s.k==='in')auto(s.id);else if(s.k==='jd'||s.k==='tg')auto(s.id);if((s.k==='ty'||s.k==='tg')&&!(SR&&S.opt.inp==='mic'))setTimeout(()=>{const t=$('#ti');if(t)t.focus()},40)}
 function markKey(w){const stem=x=>x&&x.replace(/[ぁ-ゖ]+$/,'');let k=[w.kanji,w.kana].find(x=>x&&w.ex[0].includes(x));if(!k){const m=stem(w.kanji);if(m&&w.ex[0].includes(m))k=w.ex[0].slice(w.ex[0].indexOf(m)).match(new RegExp(m+'[ぁ-ゖ]?'))[0]}return k||''}
@@ -1075,7 +1086,7 @@ function topBar(p,info,song){return `<div class="lt"><button class="ib" data-act
 function rL(){const ov=$('#ov');
   if(L.end)return rEnd();
   const s=L.steps[L.i],side=lyrSide(s.id?[s.id]:s.L||[],(s.k==='dj'||s.k==='ty')&&!L.chk);
-  ov.innerHTML=topBar(L.i/L.steps.length,esc(L.node.name),isSong(L.node))+`<div class="lb${side?' ly':''}" id="ovb"><div>${s.rev?'<span class="badge rev">Fehler-Wiederholung</span>':''}${stepHTML(s)}${vdL()}</div>${side}</div>`+footL();lyScroll();vdShow()}
+  ov.innerHTML=topBar(L.i/L.steps.length,esc(L.node.name),isSong(L.node))+`<div class="lb${side?' ly':''}" id="ovb"><div>${s.rev?'<span class="badge rev">Fehler-Wiederholung</span>':s.wu?'<span class="badge wu">Von früher</span>':''}${stepHTML(s)}${vdL()}</div>${side}</div>`+footL();lyScroll();vdShow()}
 function normR(s){let x=String(s).normalize('NFKC').toLowerCase().replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\u3040-\u30ff\u4e00-\u9fff]/g,'');
   return x.replace(/sh/g,'s').replace(/ch/g,'t').replace(/ts/g,'t').replace(/j/g,'z').replace(/f/g,'h').replace(/ou/g,'o').replace(/([aeiou])\1+/g,'$1')}
 function lev(a,b){const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;
@@ -1142,6 +1153,7 @@ function next(){const s=L.steps[L.i];if(!L.chk&&s.k!=='in')return;stopRec();L.i+
   rL();enter()}
 function finish(){const n=L.node,tr=n.t==='train',was=!!S.done[n.id],xp=tr?Math.max(1,L.good):was?5:10+(L.miss===0?5:0);
   n.ids.forEach(id=>{if(!S.cards[id])S.cards[id]={b:1,due:plus(1)}});
+  new Set(L.steps.filter(s=>s.wu).map(s=>s.id)).forEach(id=>{const c=S.cards[id];if(c&&!L.wrong.has(id)){c.b=Math.min(5,c.b+1);c.due=plus(IV[c.b])}});
   L.wrong.forEach(id=>{const c=S.cards[id];if(c){c.b=1;c.due=today()}});
   if(!tr)S.done[n.id]=true;addXp(xp);
   L.end={xp,acc:Math.round(100*L.good/Math.max(1,L.good+L.miss))};sfx('done');rL();render()}
