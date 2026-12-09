@@ -515,6 +515,12 @@ a.lnk{display:inline-flex;align-items:center;text-decoration:none}
 .etq{margin-top:16px}
 .etq ul{margin:10px 0 0;padding-left:20px;display:grid;gap:6px}
 /* YouTube */
+/* Video-Quiz */
+.vqb{margin-top:10px;min-height:0;padding:8px 16px;font-size:15px;justify-self:start}
+.vqtp{margin:0 0 6px;font-weight:700}
+.op.sel{border-color:var(--ai);background:var(--aibg,var(--card));color:var(--ai)}
+.op.sel .k{border-color:var(--ai);color:var(--ai)}
+.vqro{display:block;font-size:.55em;color:var(--mut);font-weight:700;margin-top:4px}
 /* Karaoke-Raum */
 .kroom{position:relative;width:100%;box-sizing:border-box;max-width:760px;margin:0 auto;aspect-ratio:1000/760;border-radius:18px;overflow:hidden;border:3px solid #1d1a22;background:#2b2145}
 #krsvg,.krs{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -1217,7 +1223,7 @@ function rEnd(){const n=L.node,e=L.end,i=NODES.indexOf(n),nx=i<0?null:NODES[i+1]
   ${wr.length?`<p class="muted">Diese Wörter kommen heute nochmal in den Karteikarten:</p><div class="wl-mini">${wr.map(id=>`<span><span class="jp">${esc(W[id].kana)}</span> ${esc(W[id].de)}</span>`).join('')}</div>`:'<p class="muted">Keine Fehler. Die Wörter liegen jetzt in Fach 1 deines Karteikastens.</p>'}
   ${songNext?`<p class="tip"><b>Nächster Halt: ${esc(nx.name)}.</b> Fünf Wörter aus dem Yakuza-Song, ganz ohne Druck.</p>`:''}</div></div>
   <div class="lf" id="ovf"><div><div class="fb"></div><div class="fa">${tr?(wr.length?`<button class="btn bad" data-act="retry">Fehler üben (${wr.length})</button><button class="btn ghost" data-act="close">Fertig</button>`:`<button class="btn ghost" data-act="again">Nochmal trainieren</button><button class="btn" data-act="close">Fertig</button>`):songNext?`<button class="btn song" data-act="go" data-v="${nx.id}">Zur Song-Pause</button><button class="btn ghost" data-act="close">Später</button>`:'<button class="btn" data-act="close">Weiter</button>'}</div></div></div>`}
-function closeOv(){stopRec();kaClose();L=null;C=null;K=null;kdr=null;$('#ov').hidden=true;$('#ov').innerHTML='';try{speechSynthesis.cancel()}catch(e){}render()}
+function closeOv(){stopRec();kaClose();L=null;C=null;K=null;VQ=null;kdr=null;$('#ov').hidden=true;$('#ov').innerHTML='';try{speechSynthesis.cancel()}catch(e){}render()}
 
 // ---------- Karteikarten ----------
 const days=n=>n===1?'1 Tag':n+' Tage';
@@ -1320,10 +1326,61 @@ function vidBack(){const t=S.vt;if(!t)return;S.vt=null;const st=vSt(t.id),el=Mat
 function vCheck(id){const st=vSt(id);if(st.done||!st.len||st.w<vNeed(st.len))return '';st.done=true;const xp=Math.max(5,Math.min(60,mins(st.len)));addXp(xp);return ` Video geschafft, +${xp} XP.`}
 // Videos direkt in der Seite: gezählt wird nur echte Abspielzeit (pro 15 Minuten dürfen 2 fehlen)
 const VP={};let vpIv=0,vAuto='';
+// ---------- Quiz zu den Videos ----------
+// Fragen zum Thema des Videos. Die Schwierigkeit richtet sich nach dem Lernstand: Einsteiger wählen aus und sehen Romaji, Fortgeschrittene tippen.
+const VQT={
+ greet:{n:'Begrüßen und vorstellen',e:[['こんにちは','konnichiwa','Hallo / Guten Tag'],['おはようございます','ohayō gozaimasu','Guten Morgen'],['こんばんは','konbanwa','Guten Abend'],['はじめまして','hajimemashite','Freut mich (beim ersten Treffen)'],['よろしくおねがいします','yoroshiku onegai shimasu','Auf gute Bekanntschaft'],['ありがとうございます','arigatō gozaimasu','Vielen Dank'],['さようなら','sayōnara','Auf Wiedersehen'],['すみません','sumimasen','Entschuldigung'],['わたしはミオです','watashi wa Mio desu','Ich bin Mio.'],['おなまえは？','o-namae wa?','Wie heißt du?']]},
+ desu:{n:'Einfache Sätze mit です',e:[['これはペンです','kore wa pen desu','Das ist ein Stift.'],['これはなんですか','kore wa nan desu ka','Was ist das?'],['がくせいです','gakusei desu','Ich bin Student(in).'],['がくせいですか','gakusei desu ka','Bist du Student(in)?'],['せんせいじゃないです','sensei ja nai desu','Ich bin kein(e) Lehrer(in).'],['はい、そうです','hai, sō desu','Ja, genau.'],['いいえ、ちがいます','iie, chigaimasu','Nein, das stimmt nicht.'],['にほんじんです','nihonjin desu','Ich bin Japaner(in).'],['ドイツじんです','doitsujin desu','Ich bin Deutsche(r).'],['それはわたしのです','sore wa watashi no desu','Das ist meins.']]},
+ lang:{n:'Die Sprache im Überblick',e:[['ひらがな','hiragana','Silbenschrift für japanische Wörter und Endungen'],['カタカナ','katakana','Silbenschrift vor allem für Fremdwörter'],['かんじ','kanji','Schriftzeichen, die eine Bedeutung tragen'],['は','wa','Themenpartikel: „was … betrifft“'],['か','ka','macht aus einem Satz eine Frage'],['です','desu','„ist / bin / sind“ (höflich)'],['の','no','verbindet Wörter: „von“, Besitz'],['も','mo','„auch“'],['を','o','markiert das Objekt'],['ね','ne','„…, nicht wahr?“']]},
+ ci:{n:'Erste Wörter',e:[['おおきい','ōkii','groß'],['ちいさい','chiisai','klein'],['りんご','ringo','Apfel'],['これ','kore','das hier'],['あれ','are','das da drüben'],['いぬ','inu','Hund'],['ねこ','neko','Katze'],['あか','aka','Rot'],['あお','ao','Blau'],['ひとつ','hitotsu','eins (ein Stück)']]},
+ park:{n:'Im Park',e:[['こうえん','kōen','Park'],['き','ki','Baum'],['はな','hana','Blume'],['そら','sora','Himmel'],['とり','tori','Vogel'],['いぬ','inu','Hund'],['ベンチ','benchi','Bank (zum Sitzen)'],['あるく','aruku','gehen, laufen'],['いけ','ike','Teich'],['みず','mizu','Wasser']]},
+};
+const vqKana=rows=>{const o=[];KROWS.slice(0,rows).forEach(r=>{const ro=r[2].split(' ');[...r[0]].forEach((c,i)=>{if(c!=='_')o.push([c,ro[i],''])})});return o};
+VQT.hira1={n:'Hiragana: die ersten Zeichen',kana:1,rows:2};VQT.hira={n:'Hiragana',kana:1,rows:11};
+const vqE=t=>VQT[t].e||(VQT[t].e=vqKana(VQT[t].rows));
+const VQV={'wKv-g1uEoDY':['greet','desu'],'rAj-cT7ru_Q':['lang','greet'],'HZ1lpT5KlNQ':['greet'],'h6PQGkyqPQI':['greet','lang'],'kFrTOU2I9d0':['hira1'],'6p9Il_j0zjc':['hira'],'Hc434tNkBbY':['desu'],'BKSVFOVBuO0':['ci'],'iCeUAxf5sLU':['park']};
+// Lernstand: 1 Einsteiger, 2 schon einiges gemacht, 3 viel gemacht
+function vqUser(){const xp=S.xp||0,dn=Object.keys(S.done||{}).length;return xp>=500||dn>=12?3:xp>=120||dn>=4?2:1}
+function vqBuild(id){const ts=VQV[id]||['greet'],u=vqUser(),st=S.vid[id]||{},long=(st.len||0)>=25*60;
+  // Langes Video am Anfang: mehr Fragen, aber leichtere; wer viel gemacht hat, bekommt mehr zum Tippen
+  const n=Math.min(10,4+u+(long?2:0)),pool=[];ts.forEach(t=>vqE(t).forEach(e=>pool.push({t,e})));
+  const items=shuf(pool).slice(0,n).map((x,i)=>{const kana=!!VQT[x.t].kana;
+    const k=u===1?'jd':u===2?(i%2?'dj':'jd'):(i%3===2?'jd':'ty');
+    const same=pool.filter(y=>y.t===x.t&&y.e!==x.e);const opts=k==='ty'?null:shuf([x.e,...shuf(same).slice(0,3).map(y=>y.e)]);
+    return {k,e:x.e,kana,opts}});
+  return {id,u,ts,items,i:0,sel:-1,typed:'',chk:false,ok:false,right:0,quit:false}}
+let VQ=null;window.__vq={get:()=>VQ,user:()=>vqUser(),build:id=>vqBuild(id)};
+const vqName=q=>q.ts.map(t=>VQT[t].n).join(' · ');
+function vqQ(it){const e=it.e,ro=VQ.u===1;
+  if(it.kana){if(it.k==='jd')return `<p class="q">Wie liest man das?</p><div class="big jp" lang="ja">${e[0]}</div>`;
+    if(it.k==='dj')return `<p class="q">Welches Zeichen ist „${esc(e[1])}“?</p>`;return `<p class="q">Wie liest man das? Tippe es in Romaji.</p><div class="big jp" lang="ja">${e[0]}</div>`}
+  if(it.k==='jd')return `<p class="q">Was bedeutet das?</p><div class="big"><span class="jp" lang="ja">${esc(e[0])}</span>${ro?`<small class="vqro">${esc(e[1])}</small>`:''}</div>`;
+  if(it.k==='dj')return `<p class="q">Wie sagt man das auf Japanisch?</p><div class="big">${esc(e[2])}</div>`;
+  return `<p class="q">Wie sagt man das auf Japanisch? Tippe in Romaji oder Kana.</p><div class="big">${esc(e[2])}</div>`}
+function vqOpt(it,o,i){const sh=it.kana?(it.k==='jd'?o[1]:o[0]):it.k==='jd'?o[2]:o[0];const cls=VQ.chk?(o===it.e?' right':i===VQ.sel?' wrong':''):(i===VQ.sel?' sel':'');
+  return `<button class="op${cls}${(it.kana&&it.k==='dj')||(!it.kana&&it.k==='dj')?' jp':''}" data-act="vqsel" data-v="${i}" ${VQ.chk?'disabled':''}><span class="k">${i+1}</span>${esc(sh)}</button>`}
+function rVQ(){const q=VQ,ov=$('#ov');if(!q)return;
+  if(q.end){const n=q.items.length,pc=Math.round(q.right/n*100);
+    ov.innerHTML=topBar(1,'Geschafft')+`<div class="lb"><div class="end">${endSign('Quiz geschafft')}<div class="tiles"><div><b>${q.right}/${n}</b><span>richtig</span></div><div><b>+${q.xp}</b><span>XP</span></div><div><b>${['','Einsteiger','Mittel','Profi'][q.u]}</b><span>Stufe</span></div></div>
+      <p class="muted vqtp">${esc(vqName(q))}</p><div class="fa"><button class="btn ghost" data-act="vqagain">Nochmal</button><button class="btn" data-act="close">Fertig</button></div></div></div>`;return}
+  const it=q.items[q.i];
+  const body=vqQ(it)+(it.opts?`<div class="opts">${it.opts.map((o,i)=>vqOpt(it,o,i)).join('')}</div>`:`<div class="tyrow"><input id="vqi" class="ti" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${it.kana?'Romaji':'Romaji oder Kana'}" aria-label="Deine Antwort" value="${esc(q.typed)}" ${q.chk?'disabled':''}></div>`);
+  const sol=`<span class="vs"><span class="jp">${esc(it.e[0])}</span> · ${esc(it.e[1])}${it.e[2]?' · '+esc(it.e[2]):''}</span>`;
+  const vd=q.chk?`<div class="vd ${q.ok?'ok':'bad'}" role="status"><span class="ic">${q.ok?I.check:I.x}</span><div><b>${q.ok?'Richtig!':'Richtige Lösung:'}</b>${sol}</div></div>`:'';
+  const foot=q.quit?`<div class="fb"><div><b>Quiz beenden?</b></div></div><div class="fa"><button class="btn ghost" data-act="vqstay">Weiter</button><button class="btn bad" data-act="close">Beenden</button></div>`
+    :q.chk?`<div class="fb"></div><button class="btn ${q.ok?'ok':'bad'}" data-act="vqnext">Weiter</button>`:`<div class="fb"></div><button class="btn" data-act="vqchk" ${(it.opts&&q.sel<0)||(!it.opts&&!q.typed.trim())?'disabled':''}>Prüfen</button>`;
+  ov.innerHTML=topBar(q.i/q.items.length,`${q.i+1}/${q.items.length}`).replace('data-act="quit"','data-act="vqquit"')+`<div class="lb" id="ovb"><div><p class="muted vqtp">${esc(vqName(q))}</p>${body}${vd}</div></div><div class="lf${q.chk?(q.ok?' ok':' bad'):''}" id="ovf"><div>${foot}</div></div>`;
+  const i=$('#vqi');if(i&&!q.chk){i.focus();i.setSelectionRange(i.value.length,i.value.length)}
+  if(q.chk){const v=$('#ov .vd');if(v)v.scrollIntoView({block:'nearest'});const n=$('[data-act=vqnext]');if(n)n.focus()}}
+function vqJudge(it,t){const n=normR(t.replace(/[〜~]/g,''));if(!n)return false;const al=[it.e[1],it.e[0]].map(x=>normR(String(x).replace(/[〜~]/g,'')));if(isKana(it.e[0].replace(/[、。？！\s]/g,'')))al.push(normR(k2r(it.e[0].replace(/[、。？！\s]/g,''))));
+  return al.some(a=>a&&(a===n||(a.length>=6&&lev(a,n)<=1)))}
+function vqStart(id){for(const k in VP){try{VP[k].pauseVideo()}catch(e){}}stopRec();L=null;C=null;K=null;VQ=vqBuild(id);$('#ov').hidden=false;rVQ()}
+function vqFinish(){const q=VQ,n=q.items.length;q.end=true;q.xp=q.right+(q.right===n?5:0);addXp(q.xp);S.vq=S.vq||{};const o=S.vq[q.id]||{};S.vq[q.id]={best:Math.max(o.best||0,Math.round(q.right/n*100))};save();sfx('done');rVQ()}
+
 const vStat=st=>st.done?'Geschafft':st.len?`${mins(st.w)} von ${mins(vNeed(st.len))} Min.`:'';
 function vidCard(v){const st=S.vid[v.id]||{len:0,w:0,done:false},need=st.len?vNeed(st.len):0,pc=st.done?100:need?Math.min(100,st.w/need*100):0;
   return `<div class="vrow${st.done?' done':''}" data-vr="${v.id}"><div class="vtx"><b>${esc(v.t)}</b><small class="vmeta">${v.ch?esc(v.ch)+' · ':''}${esc(v.lg)}</small><p>${esc(v.d)}</p>
-  <div class="vp" role="progressbar" aria-label="Fortschritt" aria-valuenow="${Math.round(pc)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pc.toFixed(0)}%"></i></div><small class="vs2">${vStat(st)}</small></div>
+  <div class="vp" role="progressbar" aria-label="Fortschritt" aria-valuenow="${Math.round(pc)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pc.toFixed(0)}%"></i></div><small class="vs2">${vStat(st)}</small><button class="btn ghost vqb" data-act="vq" data-v="${v.id}">Quiz${S.vq&&S.vq[v.id]?` · ${S.vq[v.id].best} %`:''}</button></div>
   <div class="vfr">${S.opt.ytok&&ytSt!==3?`<div id="vp-${v.id}" class="vph"></div>`:ytSt===3?`<a class="vpl" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener" aria-label="${esc(v.t)} auf YouTube ansehen">${IC_PLAY}</a>`:`<button class="vpl" data-act="vplay" data-v="${v.id}" aria-label="${esc(v.t)} abspielen">${IC_PLAY}</button>`}</div></div>`}
 function vidHTML(){if(!S.vid)S.vid={};const n=VIDS.filter(v=>S.vid[v.id]&&S.vid[v.id].done).length;
   return `<div class="wrap vids"><h2>Videos für Anfänger</h2><p class="vcount"><b>${n} von ${VIDS.length}</b> geschafft</p>${S.opt.ytok?'':'<p class="muted vcon">Beim Abspielen gehen Daten wie deine IP-Adresse an YouTube (Google). <a href="datenschutz.html#youtube" target="_blank" rel="noopener">Datenschutz</a></p>'}
@@ -2215,6 +2272,10 @@ const A={
   cvpick:()=>{const i=$('#cvf');if(i){i.value='';i.click()}},
   cvclr:()=>{idbSet('cov:'+SG,null);if(COVU[SG])URL.revokeObjectURL(COVU[SG]);delete COVU[SG];render()},
   kara:()=>{if(!heard(SG))return toast('Hör den Song erst einmal ganz an.');if(S.opt.krs&&!KR.sc&&Math.random()<.6&&$('#kroom'))return krStart(krPick('pre'),startKA);startKA()},
+  vq:v=>vqStart(v),vqsel:v=>{if(!VQ||VQ.chk)return;VQ.sel=+v;rVQ()},vqstay:()=>{if(VQ){VQ.quit=false;rVQ()}},vqagain:()=>{if(VQ)vqStart(VQ.id)},
+  vqquit:()=>{if(!VQ||VQ.end||(VQ.i===0&&!VQ.chk))return closeOv();VQ.quit=true;rVQ()},
+  vqchk:()=>{const q=VQ;if(!q||q.chk)return;const it=q.items[q.i];if(it.opts?q.sel<0:!q.typed.trim())return;q.ok=it.opts?it.opts[q.sel]===it.e:vqJudge(it,q.typed);q.chk=true;if(q.ok){q.right++;sfx('ok')}else sfx('near');rVQ()},
+  vqnext:()=>{const q=VQ;if(!q||!q.chk)return;q.i++;q.sel=-1;q.typed='';q.chk=false;q.ok=false;if(q.i>=q.items.length)vqFinish();else rVQ()},
   krpre:()=>{if(!KR.sc)return;KR.st=1;KR.fresh=true;krUI()},krok:()=>krAnswer(($('#krin')||{}).value),krhint:()=>{KR.hint=true;krUI()},
   krx:()=>{if(krRec){try{krRec.abort()}catch(e){}krRec=null}krDone()},krmic:()=>krListen(),krmicok:()=>{S.opt.micok=true;save();KR.msg='';krListen()},
   ythere:()=>{ytLoad(SG,'v',0,true);ytSecUI()},
@@ -2302,7 +2363,8 @@ document.addEventListener('change',e=>{
     if(!/^audio\//.test(f.type)&&!/\.(mp3|m4a|wav|ogg|oga|aac|flac|webm)$/i.test(f.name)){toast('Das ist keine Audiodatei. Wähle zum Beispiel eine MP3.');return}
     HASF[SG]=f.name;setSong(f,f.name);idbSet(fk('song'),{blob:f,name:f.name}).then(ok=>{if(!ok)toast('Die Datei spielt jetzt, wird aber nicht dauerhaft gespeichert.')});readStop();AU.play().catch(()=>{});return}
   if(e.target.id==='vsel'){S.opt.voice=e.target.value;save();findVoice();rD();speak([['こんにちは','ja-JP',rateOf(false)]])}});
-document.addEventListener('input',e=>{if(RV&&e.target.dataset&&e.target.dataset.ri!=null){const i=+e.target.dataset.ri;if(RV.lines[i]){RV.lines[i].txt=e.target.value;const c=$('#rvs'+i);if(c)c.innerHTML=rvSug(i)}return}
+document.addEventListener('input',e=>{if(e.target.id==='vqi'&&VQ){VQ.typed=e.target.value;const b=$('[data-act=vqchk]');if(b)b.disabled=!VQ.typed.trim();return}
+  if(RV&&e.target.dataset&&e.target.dataset.ri!=null){const i=+e.target.dataset.ri;if(RV.lines[i]){RV.lines[i].txt=e.target.value;const c=$('#rvs'+i);if(c)c.innerHTML=rvSug(i)}return}
   if(e.target.id==='kas'){kaSeek(+e.target.value);return}
   if(e.target.id==='aus'){AU.currentTime=+e.target.value;apTime();return}
   if(e.target.id==='ti'&&L){L.typed=e.target.value;L.spoken=false;S.opt.inp='tip';$('#ovf').outerHTML=footL()}
@@ -2310,6 +2372,8 @@ document.addEventListener('input',e=>{if(RV&&e.target.dataset&&e.target.dataset.
 // Im Karaoke-Modus steuert die Leertaste immer Abspielen/Pause, nicht den zuletzt angetippten Knopf
 document.addEventListener('keyup',e=>{if(KA&&e.key===' '&&e.target.tagName==='BUTTON')e.preventDefault()});
 document.addEventListener('keydown',e=>{
+  if(VQ&&!$('#ov').hidden){if(e.key==='Escape'){closeOv();return}if(/^[1-4]$/.test(e.key)&&e.target.tagName!=='INPUT'&&!VQ.chk&&!VQ.end&&!VQ.quit){const it=VQ.items[VQ.i];if(it.opts&&it.opts[+e.key-1]){A.vqsel(+e.key-1);return}}
+  if(e.key==='Enter'&&e.target.tagName!=='BUTTON'&&!VQ.end&&!VQ.quit){e.preventDefault();VQ.chk?A.vqnext():A.vqchk();return}}
   if(e.key==='Enter'&&e.target&&e.target.id==='krin'){e.preventDefault();A.krok();return}
   if(RV&&$('#dlg').hidden){if(e.key==='Escape')A.rclose();return}
   if(ySync&&tab==='song'&&!L&&!C&&!K&&!KA&&e.key==='Enter'&&!/^(INPUT|TEXTAREA|BUTTON|SUMMARY|A|SELECT)$/.test(e.target.tagName)){e.preventDefault();A.ystamp();return}
