@@ -76,6 +76,29 @@ const hidden = (p, s) => p.$eval(s, e => e.hidden);
   ok(seen.every((t, i) => !i || t !== seen[i - 1]) && new Set(seen).size === 10, 'Varianten: keine direkte Wiederholung, alle 10 vorhanden', seen.slice(0, 4).join(' | '));
   const all = await p.evaluate(() => Object.entries(__kr.KSV).filter(([id, v]) => v.q.length < 10 || v.q.some(q => q.length !== 3) || v.r.some(r => r.length !== 3)).map(x => x[0]));
   ok(!all.length && await p.evaluate(() => __kr.KSC.every(s => __kr.KSV[s.id])), 'Jede Szene hat 10 vollständige Varianten', all.join(','));
+  // Dinge im Raum anklicken (eigene Datei anhalten, damit kein Liedende dazwischenkommt)
+  await p.evaluate(() => { const a = __au(); if (a) { a.pause(); a.removeAttribute('src'); a.load(); } });
+  if (await p.evaluate(() => !!__kr.KR.sc)) await p.click('#krd [data-act=krx]');
+  await p.click('.krhit[data-v=phone]', { force: true });
+  ok(await p.evaluate(() => __kr.KR.sc && __kr.KR.sc.id) === 'front' && /フロント/.test(await p.textContent('#krbub')), 'Telefon angeklickt: Rezeption meldet sich');
+  await p.fill('#krin', 'ウーロン茶をください'); await p.keyboard.press('Enter'); await p.click('#krd .btn[data-act=krx]');
+  let nx = null; for (let i = 0; i < 16 && nx !== 'drink'; i++) { await p.waitForTimeout(400); nx = await p.evaluate(() => __kr.KR.sc && __kr.KR.sc.id); }
+  ok(nx === 'drink', 'Nach der Bestellung bringt das Personal das Getränk', String(nx) + ' ' + await p.evaluate(() => [__kr.KR.st, !!document.querySelector('#kroom'), __kr.KR.msg].join()));
+  await p.click('#krd [data-act=krx]');
+  await p.click('.krhit[data-v=glass]', { force: true });
+  ok(['kanpai', 'thirsty'].includes(await p.evaluate(() => __kr.KR.sc && __kr.KR.sc.id)), 'Glas angeklickt: Anstoßen oder Durst', await p.evaluate(() => JSON.stringify([__kr.KR.sc && __kr.KR.sc.id, __kr.KR.st])));
+  await p.click('.krhit[data-v=door]', { force: true });
+  ok(['kanpai', 'thirsty'].includes(await p.evaluate(() => __kr.KR.sc && __kr.KR.sc.id)), 'Während einer Szene startet kein zweites Gespräch');
+  await p.click('#krd [data-act=krx]');
+  await p.focus('.krhit[data-v=c]'); await p.keyboard.press('Enter');
+  ok(['tired', 'lost', 'anison', 'pick', 'bday'].includes(await p.evaluate(() => __kr.KR.sc && __kr.KR.sc.id)), 'Dai per Tastatur angesprochen');
+  await p.click('#krd [data-act=krx]');
+  await p.click('.krhit[data-v=lights]', { force: true });
+  ok(await p.$eval('#kroom', r => r.classList.contains('party')), 'Lichterkette: kurze Party');
+  // Sängerin: Mio singt, Takt kommt vom Song
+  const sw = await p.evaluate(() => __kr.swap('how'));
+  ok(sw.who === 'a' && sw.f0.a && !sw.f0.p, 'Bei Sängerinnen fragt Mio nach dem Lied');
+  ok(/s$/.test(await p.$eval('#kroom', r => r.style.getPropertyValue('--bt'))), 'Raum wippt im Takt des Songs');
   ok(!errs.length, 'keine Fehler auf der Seite', JSON.stringify(errs));
   await b.close(); process.exit(fail);
 })();
