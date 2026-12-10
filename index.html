@@ -540,9 +540,9 @@ body:has(#aum:not([hidden])) #view>*:last-child{margin-bottom:90px}
 .vqro{display:block;font-size:.55em;color:var(--mut);font-weight:700;margin-top:4px}
 /* Karaoke-Raum */
 .ytsec{display:grid;gap:0}
-.krmb{position:absolute;left:50%;top:46.4%;transform:translateX(-50%);z-index:2;height:3.4%;min-height:22px;padding:0 14px;border-radius:999px;border:2px solid #1d1a22;background:#ffd34d;color:#1d1a22;font:900 clamp(11px,1.5vw,14px) 'Zen Maru Gothic',sans-serif;cursor:pointer;box-shadow:0 2px 0 #1d1a22}
+.krmb{position:absolute;left:50%;top:50.6%;transform:translateX(-50%);z-index:2;height:3.4%;min-height:22px;padding:0 14px;border-radius:999px;border:2px solid #1d1a22;background:#ffd34d;color:#1d1a22;font:900 clamp(11px,1.5vw,14px) 'Zen Maru Gothic',sans-serif;cursor:pointer;box-shadow:0 2px 0 #1d1a22}
 .krmb:hover{background:#ffe27a}
-.krmenu{container-type:inline-size;position:absolute;left:25%;top:7.105%;width:50%;height:38.947%;z-index:32;display:grid;grid-template-rows:auto 1fr auto;background:linear-gradient(180deg,#1b2a8f,#2d1470 60%,#140a3d);color:#fff;font-family:Nunito,sans-serif;border-radius:4px;overflow:hidden}
+.krmenu{container-type:inline-size;position:absolute;left:21%;top:6.579%;width:58%;height:43.421%;z-index:32;display:grid;grid-template-rows:auto 1fr auto;background:linear-gradient(180deg,#1b2a8f,#2d1470 60%,#140a3d);color:#fff;font-family:Nunito,sans-serif;border-radius:4px;overflow:hidden}
 .kmh{display:flex;align-items:center;gap:10px;padding:clamp(4px,1vw,10px) clamp(8px,1.6vw,16px);background:linear-gradient(90deg,#ff4fa0,#ff9b3d);font-size:clamp(11px,1.6vw,16px);border-bottom:3px solid #fff3}
 .kmh b{font-size:clamp(13px,2vw,20px);text-shadow:0 2px 0 #0004}.kmh time{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:800}
 .kmlst{display:grid!important;grid-template-columns:none!important;gap:2px!important;align-content:start;overflow:auto;padding:clamp(3px,.8vw,8px);scrollbar-width:thin}
@@ -585,7 +585,7 @@ body:has(#aum:not([hidden])) #view>*:last-child{margin-bottom:90px}
 .krka .kac{background:transparent;padding:0;border:0}.krka .kae p{margin:0 0 8px}
 .kroom{container-type:inline-size;position:relative;width:100%;box-sizing:border-box;max-width:1000px;margin:0 auto;aspect-ratio:1000/760;border-radius:18px;overflow:hidden;border:3px solid #1d1a22;background:#2b2145}
 #krsvg,.krs{position:absolute;inset:0;width:100%;height:100%;display:block}
-.krscr{position:absolute;left:25%;top:7.105%;width:50%;height:38.947%;display:grid;overflow:auto;container-type:inline-size}
+.krscr{position:absolute;left:21%;top:6.579%;width:58%;height:43.421%;display:grid;overflow:auto;container-type:inline-size}
 .krscr .ytslot{max-width:none;width:100%;height:100%;aspect-ratio:auto;border-radius:4px}
 .krscr .ytoff{background:transparent;border:0;color:#eee;max-width:none;margin:0;padding:10px 14px;align-content:center;font-size:14px;gap:8px;border-radius:0}
 .krscr .ytoff a:not(.btn){color:#9fd3ff}
@@ -3087,7 +3087,7 @@ function krSVG(){const f=krFrame(),on=krPlaying();
   <rect width="1000" height="482" fill="#3d3063"/><rect y="440" width="1000" height="42" fill="#33285a"/><rect y="482" width="1000" height="280" fill="#2b2145"/>
   ${[[70,70],[128,104],[906,96],[966,58],[862,400]].map(([x,y])=>`<path d="M${x} ${y-9} L${x+7} ${y} L${x} ${y+9} L${x-7} ${y} Z" fill="#5a4a8f"/>`).join('')}
   ${krAlt(krBulbs(0),krBulbs(1))}
-  <rect x="240" y="42" width="520" height="334" rx="20" fill="#25212e" ${krSt(7)}/><rect x="250" y="54" width="500" height="296" rx="6" fill="#0d0b12"/><circle cx="740" cy="364" r="5" fill="${on?'#5ef08a':'#ff5a7a'}"/><rect x="176" y="96" width="52" height="74" rx="4" fill="#ffd34d" ${krSt(5)} transform="rotate(-4 202 133)"/><text x="202" y="146" text-anchor="middle" font-size="34" font-weight="900" fill="#1d1a22" transform="rotate(-4 202 133)" font-family="Zen Maru Gothic,sans-serif">歌</text><circle cx="802" cy="112" r="28" fill="#f4efe6" ${krSt(5)}/><path d="M802 112 L802 94 M802 112 L815 120" ${krSt(4,'round')}/>
+  <rect x="200" y="38" width="600" height="374" rx="22" fill="#25212e" ${krSt(7)}/><rect x="210" y="50" width="580" height="330" rx="6" fill="#0d0b12"/><circle cx="780" cy="398" r="5" fill="${on?'#5ef08a':'#ff5a7a'}"/><rect x="124" y="96" width="52" height="74" rx="4" fill="#ffd34d" ${krSt(5)} transform="rotate(-4 150 133)"/><text x="150" y="146" text-anchor="middle" font-size="34" font-weight="900" fill="#1d1a22" transform="rotate(-4 150 133)" font-family="Zen Maru Gothic,sans-serif">歌</text><circle cx="880" cy="104" r="28" fill="#f4efe6" ${krSt(5)}/><path d="M880 104 L880 86 M880 104 L893 112" ${krSt(4,'round')}/>
   ${krDoor(f)}${krPhone(f.phone)}
   <rect x="150" y="522" width="700" height="190" rx="46" fill="#d4485f" ${krSt(6)}/><rect x="108" y="602" width="84" height="160" rx="32" fill="#c03a52" ${krSt(6)}/><rect x="808" y="602" width="84" height="160" rx="32" fill="#c03a52" ${krSt(6)}/>
   ${krFig('a',f.a)}${krFig('c',f.c)}${krFig('p',f.p)}${krTable(f)}${krBalloon(f)}${f.flash?'<rect width="1000" height="760" fill="#fff" opacity=".9"/>':''}${krHits(f)}</svg>`}
