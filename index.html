@@ -2532,7 +2532,7 @@ async function selSong(v){if(!SGI[v])return;pvStop();if(KA&&KA.room)kaClose();co
   render();if(fromTV){tvPlay();return}const d=$('#sgd');if(d&&d.getBoundingClientRect().top>innerHeight*.6)d.scrollIntoView({block:'start'})}
 // Aus dem Menü gewählt: das Lied startet gleich (Video, sonst die eigene Datei)
 // Karaoke freigeschaltet und Liedtext da: gleich im Karaoke-Modus starten und abspielen
-function kaAuto(k,n=0){if(KA!==k||n>48)return;if(!k.load&&!k.err&&(k.yt?ytSt===2&&ytOn.sid===SG:!!k.bufV)){if(!k.playing)kaPlay();return}setTimeout(()=>kaAuto(k,n+1),250)}
+function kaAuto(k,n=0){if(KA!==k||n>48)return;if(!k.load&&!k.err&&(k.yt?ytSt===2&&ytOn.sid===SG:!!k.bufV)){if(!k.playing){kaSeek(0);kaPlay()}return}setTimeout(()=>kaAuto(k,n+1),250)}
 function tvPlay(){setTimeout(()=>{if(tab!=='song'||KA||window.__noAuto)return;krSnd('start');
   const src=!!auURL||!!auBlob||(S.opt.ytok&&ytSt!==3&&!!ytVid(SG));
   if(heard(SG)&&src&&lyLines(SG).some(l=>l.txt)){startKA().then(()=>{if(KA)kaAuto(KA)});return}
@@ -2614,7 +2614,7 @@ function kaStart(){const k=KA,c=k.ctx,t=c.currentTime+.04;if(k.off>=kaDur()-.05)
   sv.start(t,k.off);k.t0=t;k.src=out;k.playing=true;
   sv.onended=()=>{if(KA===k&&k.src[0]===sv&&k.playing&&kaPos()>=kaDur()-.3){kaHalt();k.off=0;rKA();if(k.room)kaFinish()}}}
 function kaHalt(){const k=KA;if(!k)return;if(k.yt){ytPause();k.playing=false;return}k.off=kaPos();for(const x of k.src){x.onended=null;try{x.stop()}catch(e){}try{x.disconnect()}catch(e){}}k.src=[];k.playing=false}
-function kaPlay(){pvStop();const k=KA;if(k&&k.yt){if(ytSt!==2||ytErr[SG+':'+ytOn.kind])return;if(ytPlaying())YTP.pauseVideo();else YTP.playVideo();return}if(!k||!k.bufV)return;if(k.playing){kaHalt();rKA();return}try{k.ctx.resume()}catch(e){}kaStart();rKA()}
+function kaPlay(){pvStop();const k=KA;if(k&&k.yt){if(ytSt!==2||ytErr[SG+':'+ytOn.kind])return;if(ytPlaying())YTP.pauseVideo();else{if(ytS()===0)kaSeek(0);YTP.playVideo()}return}if(!k||!k.bufV)return;if(k.playing){kaHalt();rKA();return}try{k.ctx.resume()}catch(e){}kaStart();rKA()}
 function kaSeek(t){const k=KA;if(k&&k.yt){if(ytSt!==2)return;YTP.seekTo(Math.max(0,t-ytOfs()+(ytOn.kind==='i'?ytIo():0)),true);setTimeout(()=>kaPaint(true),80);return}if(!k||!k.bufV)return;const was=k.playing;if(was)kaHalt();k.off=Math.max(0,Math.min(kaDur()-.05,t));if(was)kaStart();kaPaint(true)}
 // Eine Zeile in Schleife: von kurz vor ihrem Anfang bis zur nächsten Zeile
 function kaLoopAt(i){const ls=lyLines(),l=ls[i];if(!l||l.t==null)return;const nx=ls.slice(i+1).find(x=>x.txt&&x.t!=null);KA.loop=[Math.max(0,l.t-.4),nx?nx.t:kaDur()]}
