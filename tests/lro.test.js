@@ -43,6 +43,12 @@ const LRC = '[00:00.30]ねこがすき|neko ga suki|Ich mag Katzen\n[00:02.00]�
   await p.evaluate(() => { document.querySelector('[data-act=opt][data-v=bgm]').click(); });
   await p.click('.tab[data-v=learn]').catch(() => p.click('.tab >> nth=0')); await p.waitForTimeout(1000);
   ok(!(await p.evaluate(() => __bgm())).on, 'Anderer Tab: keine Nebenraum-Musik');
+  // Song im Fernseher wählen: freigeschaltet und Liedtext da, also startet gleich Karaoke
+  await p.click('.tab[data-v=song]'); await p.waitForSelector('#kroom');
+  await p.evaluate(() => __tvm(true)); await p.click('.cov[data-v=baka]');
+  await p.waitForFunction(() => document.querySelector('#kroom')?.dataset.ka === 'file' && !!document.querySelector('#krka [data-act=kaplay][aria-label=Pausieren]'), null, { timeout: 10000 }).catch(() => {});
+  ok(await p.$eval('#kroom', r => r.dataset.ka) === 'file' && !!(await p.$('#krka [data-act=kaplay][aria-label=Pausieren]')), 'Song im TV gewählt: Karaoke startet und spielt');
+  await p.click('[data-act=kaend]');
   ok(!errs.length, 'keine Fehler auf der Seite', JSON.stringify(errs));
   await b.close(); process.exit(fail);
 })();

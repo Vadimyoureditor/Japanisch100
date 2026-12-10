@@ -86,15 +86,33 @@ const hidden = (p, s) => p.$eval(s, e => e.hidden);
   ok(nx === 'drink', 'Nach der Bestellung bringt das Personal das Getränk', String(nx) + ' ' + await p.evaluate(() => [__kr.KR.st, !!document.querySelector('#kroom'), __kr.KR.msg].join()));
   await p.click('#krd [data-act=krx]');
   await p.click('.krhit[data-v=glass]', { force: true });
-  ok(['kanpai', 'thirsty'].includes(await p.evaluate(() => __kr.KR.sc && __kr.KR.sc.id)), 'Glas angeklickt: Anstoßen oder Durst', await p.evaluate(() => JSON.stringify([__kr.KR.sc && __kr.KR.sc.id, __kr.KR.st])));
+  ok(['kanpai', 'thirsty', 'sip'].includes(await p.evaluate(() => __kr.KR.sc && __kr.KR.sc.id)), 'Glas angeklickt: Anstoßen oder Durst', await p.evaluate(() => JSON.stringify([__kr.KR.sc && __kr.KR.sc.id, __kr.KR.st])));
   await p.click('.krhit[data-v=door]', { force: true });
-  ok(['kanpai', 'thirsty'].includes(await p.evaluate(() => __kr.KR.sc && __kr.KR.sc.id)), 'Während einer Szene startet kein zweites Gespräch');
+  ok(['kanpai', 'thirsty', 'sip'].includes(await p.evaluate(() => __kr.KR.sc && __kr.KR.sc.id)), 'Während einer Szene startet kein zweites Gespräch');
   await p.click('#krd [data-act=krx]');
   await p.focus('.krhit[data-v=c]'); await p.keyboard.press('Enter');
-  ok(['tired', 'lost', 'anison', 'pick', 'bday'].includes(await p.evaluate(() => __kr.KR.sc && __kr.KR.sc.id)), 'Dai per Tastatur angesprochen');
+  ok(['tired', 'lost', 'anison', 'pick', 'bday', 'peek'].includes(await p.evaluate(() => __kr.KR.sc && __kr.KR.sc.id)), 'Dai per Tastatur angesprochen');
   await p.click('#krd [data-act=krx]');
   await p.click('.krhit[data-v=lights]', { force: true });
   ok(await p.$eval('#kroom', r => r.classList.contains('party')), 'Lichterkette: kurze Party');
+  // どうぞ selbst sagen: Leihen, Schluck, Tablet, Abräumen
+  const dz = await p.evaluate(() => { const T = ['どうぞ', 'dōzo', 'douzo', 'dozo', 'はい、どうぞ', 'Doozo!'], F = ['ありがとう', 'hai', 'いいよ'];
+    return ['lend', 'sip', 'peek', 'clear'].map(id => [id, T.every(t => __kr.hit(t, id)), F.every(t => !__kr.hit(t, id))]); });
+  ok(dz.every(x => x[1] && x[2]), 'どうぞ-Szenen nehmen nur どうぞ (auch Romaji) an', JSON.stringify(dz));
+  ok(await p.evaluate(() => __kr.hit('お願いします', 'clear')), 'Abräumen: auch お願いします passt');
+  ok(await p.evaluate(() => ['lend', 'sip', 'peek', 'clear'].every(id => __kr.KSV[id] && __kr.KSV[id].q.length === 10 && __kr.KSV[id].r.length >= 5)), 'どうぞ-Szenen haben 10 Varianten');
+  // Getränkekarte: auswählen, höflich bestellen, das Gewählte kommt und bleibt auf dem Tisch
+  ok(await p.evaluate(() => ['コーラをください', 'koora', 'ryokucha', 'おみず', 'jinja eru'].map(t => (__kr.drink(t) || [])[0]).join()) === 'cola,cola,green,water,ginger', 'Getränke werden auch in Romaji erkannt');
+  await p.click('.krhit[data-v=phone]', { force: true }); await p.waitForSelector('.krdr');
+  ok(await p.$$eval('.krdr', x => x.length) === 10, 'Rezeption zeigt die Getränkekarte');
+  await p.click('.krdr[data-v=melon]'); ok(await p.inputValue('#krin') === 'メロンソーダを', 'Antippen setzt das Getränk ein');
+  await p.keyboard.press('Enter'); ok(/ください/.test(await p.evaluate(() => __kr.KR.msg)), 'Nur das Getränk: Hinweis auf höfliches Bestellen');
+  await p.keyboard.type('ください'); await p.keyboard.press('Enter'); await p.click('#krd .btn[data-act=krx]');
+  let dn = null; for (let i = 0; i < 16 && dn !== 'drink'; i++) { await p.waitForTimeout(400); dn = await p.evaluate(() => __kr.KR.sc && __kr.KR.sc.id); }
+  await p.click('#krd [data-act=krpre]').catch(() => {}); await p.waitForTimeout(200);
+  ok(/メロンソーダ/.test(await p.textContent('#krbub')), 'Personal bringt die Melonenlimo', await p.textContent('#krbub'));
+  await p.fill('#krin', 'ありがとう'); await p.keyboard.press('Enter'); await p.click('#krd .btn[data-act=krx]');
+  ok(/#62d66e/.test(await p.innerHTML('#krsvg')), 'Grünes Glas steht danach auf dem Tisch');
   // Sängerin: Mio singt, Takt kommt vom Song
   const sw = await p.evaluate(() => __kr.swap('how'));
   ok(sw.who === 'a' && sw.f0.a && !sw.f0.p, 'Bei Sängerinnen fragt Mio nach dem Lied');
