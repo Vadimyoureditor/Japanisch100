@@ -13,7 +13,10 @@ const LRC = '[00:00.30]ねこがすき|neko ga suki|Ich mag Katzen\n[00:02.00]�
   await p.goto('file://' + path.resolve(__dirname, '..', 'index.html'));
   await p.click('.tab[data-v=song]'); await p.waitForSelector('#kroom');
   await p.waitForTimeout(1600);
-  ok((await p.evaluate(() => __bgm())).on, 'Nebenraum-Musik läuft im Song-Tab, solange nichts spielt');
+  const bg = await p.evaluate(() => __bgm());
+  ok(bg.on && /music\/[a-z-]+\.mp3$/.test(bg.src), 'Nebenraum-Musik läuft im Song-Tab, solange nichts spielt', bg.src.split('/').pop());
+  await p.waitForFunction(() => __bgm().playing, null, { timeout: 5000 }).catch(() => {});
+  ok((await p.evaluate(() => __bgm())).playing, 'Japanisches Stück wird abgespielt');
   // Karaoke mit eigener Datei: Japanisch groß
   await p.evaluate(() => __tvm(false));
   await p.click('[data-act=kara]');
