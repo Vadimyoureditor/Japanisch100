@@ -617,7 +617,7 @@ body:has(#aum:not([hidden])) #view>*:last-child{margin-bottom:90px}
 .krme{color:var(--mut);font-weight:700;margin-bottom:8px!important}
 .kra{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.kra .in{flex:1 1 120px;min-width:0}
 .krmic{padding-inline:12px}.krmic svg{width:22px;height:22px}
-.krm,.krh{margin-top:8px!important}.krdm{margin-top:10px;border-top:2px dashed #1d1a2233;padding-top:8px}.krdmh{margin:0 0 6px!important;font-size:.85rem;color:var(--mut)}.krdmh b{color:var(--ink);margin-right:6px}.krdmg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}.krdr{display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center;text-align:left;background:#fff;border:2px solid #1d1a22;border-radius:12px;padding:6px 10px;cursor:pointer;font:inherit;color:var(--ink);box-shadow:0 3px 0 #1d1a22}.krdr:hover{transform:translateY(-1px)}.krdr.on{background:#fff3c4}.krdr i{grid-row:span 2;width:14px;height:22px;border:2px solid #1d1a22;border-radius:2px 2px 5px 5px}.krdr b{font-size:.95rem}.krdr small{color:var(--mut);font-size:.72rem}.krm{font-weight:700}.krd .lnk{margin-top:8px}
+.krm,.krh{margin-top:8px!important}.kls{margin:22px 0 6px}.kls h2{font-size:1.35rem;margin:0 0 10px}.kls h2 .jp{margin-right:8px}.klg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;align-items:start}.klt{background:var(--card);border:3px solid #1d1a22;border-radius:16px;padding:12px 14px;box-shadow:0 4px 0 #1d1a22;display:flex;flex-direction:column;gap:8px}.klt.on{background:#fff3c4}.klth b{font-size:1.15rem;margin-right:8px}.klth span{color:var(--mut);font-weight:700}.klbar{height:8px;border-radius:4px;background:#1d1a2218;overflow:hidden}.klbar i{display:block;height:100%;background:var(--song,#d81b72);border-radius:4px}.klf{display:flex;align-items:center;justify-content:space-between}.klf small{color:var(--mut);font-weight:700}.kld summary{cursor:pointer;font-weight:700;color:var(--mut)}.kll{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}.kll li{display:grid;gap:3px;padding:8px 10px;border-radius:10px;background:#fff;border:2px solid #1d1a2222}.kll li.ok{border-color:#2f9d6a66}.kll li.ok .kla b::after{content:' ✓';color:#2f9d6a}.kll small{display:block;color:var(--mut);font-size:.78rem}.kla{padding-left:12px;border-left:3px solid var(--song,#d81b72)}.kldm{display:flex;flex-wrap:wrap;gap:6px 12px;margin:10px 0 0!important;font-size:.85rem}.kldm span{display:inline-flex;align-items:center;gap:5px}.kldm i{width:10px;height:16px;border:2px solid #1d1a22;border-radius:2px 2px 4px 4px}.krdm{margin-top:10px;border-top:2px dashed #1d1a2233;padding-top:8px}.krdmh{margin:0 0 6px!important;font-size:.85rem;color:var(--mut)}.krdmh b{color:var(--ink);margin-right:6px}.krdmg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}.krdr{display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center;text-align:left;background:#fff;border:2px solid #1d1a22;border-radius:12px;padding:6px 10px;cursor:pointer;font:inherit;color:var(--ink);box-shadow:0 3px 0 #1d1a22}.krdr:hover{transform:translateY(-1px)}.krdr.on{background:#fff3c4}.krdr i{grid-row:span 2;width:14px;height:22px;border:2px solid #1d1a22;border-radius:2px 2px 5px 5px}.krdr b{font-size:.95rem}.krdr small{color:var(--mut);font-size:.72rem}.krm{font-weight:700}.krd .lnk{margin-top:8px}
 .krx{position:absolute;top:8px;right:8px;width:36px;height:36px;border:0;background:none;font-size:26px;line-height:1;color:var(--mut);cursor:pointer;border-radius:10px}
 .krx:hover{background:var(--line)}
 .ytsec{margin-top:6px}
@@ -2119,6 +2119,7 @@ function vLearn0(){
   <button class="btn wide" data-act="cont">${ci<0?'Stufe geschafft':started?'Weiterlernen':'Erste Lektion starten'}</button>
   <button class="btn ghost wide" data-act="tab" data-v="train">Vokabeltrainer: frei üben</button>
   <div class="pn"><b>Karteikarten</b><p>${due?due+' Karten fällig':'Nichts fällig'}</p><button class="btn ghost wide" data-act="tab" data-v="cards">Öffnen</button></div>
+  <div class="pn"><b>Karaoke-Schule</b><p>${KLG.reduce((n,g)=>n+g[3].filter(klDone).length,0)} von ${KLG.reduce((n,g)=>n+g[3].length,0)} Situationen</p><button class="btn ghost wide" data-act="kls">Üben</button></div>
   <div class="pn"><b>Yakuza-Song</b><p>${sl} von ${SONGI.length} Wörtern</p><button class="btn song wide" data-act="song">Song-Pause</button></div></aside><div class="path">${units}<div class="term"><span class="st">${I.star}</span><span><span class="jp">終点</span> ${lt<TIERS.length-1?`Ende von Stufe ${lt+1}`:`Endstation: alle ${MAIN.length} Wörter`}</span></div></div>
   </div>`;
 }
@@ -2553,7 +2554,7 @@ function vSong(){const sg=curS(),ids=SW[SG],baka=SG==='baka',sl=ids.filter(id=>S
   <text x="280" y="246" text-anchor="middle" fill="#fff" font-size="26" font-weight="800" font-family="Nunito,sans-serif">dame da ne</text>
   <rect x="64" y="280" width="432" height="6" rx="3" fill="#ffffff30"/><rect id="kp" x="64" y="280" width="0" height="6" rx="3" fill="#ff5fa8"/></svg>`;
   const cards=ids.map(id=>{const w=W[id],c=S.cards[id];return `<div class="ms" id="m-${id}">${canSpeak()?`<button class="say" data-act="say" data-v="${id}" data-de="1" aria-label="Vorlesen">${I.spk(20)}</button>`:''}<div class="k jp${sz(w.kana)}">${esc(w.kana)}</div><div class="r">${esc(w.ro)}</div><div class="d">${esc(w.de)}</div><div class="n">${esc(w.note||(w.kanji?'Mit Kanji: '+w.kanji:''))}${w.ex?`<span class="exs jp">${exJP(w)}</span><span class="exs">${esc(w.ex[2])}</span>`:''}</div><div class="st2">${c?'Gelernt · Fach '+c.b:'Noch neu'}</div></div>`}).join('');
-  return `<div class="wrap sgl"><div class="intro"><h1>Songs</h1></div>${ytSecHTML()}
+  return `<div class="wrap sgl"><div class="intro"><h1>Songs</h1></div>${ytSecHTML()}${klHTML()}
   <details class="how etq"><summary>Karaoke in Japan: so läuft ein Abend</summary><ul>
    <li>Man singt in einem eigenen Raum (<span class="jp">カラオケボックス</span>, „karaoke bokkusu“) nur mit der eigenen Gruppe. Bezahlt wird pro Person und Zeit, Getränke bestellt man über das Telefon an der Wand oder das Tablet.</li>
    <li>Lieder wählt man am Tablet aus: <span class="jp">曲を入れる</span> „kyoku o ireru“ (ein Lied eintragen).</li>
@@ -3080,7 +3081,7 @@ function krBase(){const pl=krPlaying(),h=heard(SG);const f={door:'c',phone:'idle
   if(KR.away)f[KR.away]={pose:'away'};return f}
 function krFrame(){const f=krBase(),sc=KR.sc;if(!sc)return f;
   const o=KR.st===0?(sc.pre==='ring'?{phone:'ring'}:{knock:1}):KR.st===1?sc.f0:sc.f1;Object.assign(f,o);
-  if(KR.st===1&&!f.say)f.say=sc.who;if(KR.flash)f.flash=1;return f}
+  if(KR.st===1&&!f.say)f.say=sc.who;if(KR.st===2&&KR.xw){f.say=KR.xw;if(KR.xf&&KRC[KR.xw])f[KR.xw]=Object.assign({pose:'rest'},f[KR.xw],{face:KR.xf})}if(KR.flash)f.flash=1;return f}
 function krSVG(){const f=krFrame(),on=krPlaying();
   return `<svg viewBox="0 0 1000 760" class="krs" aria-hidden="true" focusable="false"><defs><clipPath id="krdc"><rect x="33" y="155" width="120" height="313"/></clipPath></defs>
   <rect width="1000" height="482" fill="#3d3063"/><rect y="440" width="1000" height="42" fill="#33285a"/><rect y="482" width="1000" height="280" fill="#2b2145"/>
@@ -3155,16 +3156,16 @@ function krVar(id,k,n){const key=id+':'+k,last=(S.krl||{})[key];let b=KR.bag[key
 function krStart(sc,then){if(!sc||tab!=='song'||!$('#kroom')){if(then)then();return}
   const vs=KSV[sc.id];KR.q=vs?vs.q[krVar(sc.id,'q',vs.q.length)]:sc.q;KR.r=vs?vs.r[krVar(sc.id,'r',vs.r.length)]:sc.r;save();
   if(sc.id==='drink'){const d=krDr(KR.want)||KDR[Math.floor(Math.random()*KDR.length)];KR.bring=d[0];KR.want='';KR.q=[`失礼します。${d[1]}です。`,`shitsurei shimasu. ${d[3]} desu.`,`Entschuldigung, hier ist ${d[4]}.`]}
-  KR.pick='';
+  KR.pick='';KR.xw='';KR.xf='';
   if(sc.pre)krSnd(sc.pre==='ring'?'ring':'knock');
   Object.assign(KR,{sc,sid:SG,st:sc.pre?0:1,tries:0,hint:false,msg:'',me:'',then:then||null,fresh:true});KR.last=[sc.id,...KR.last].slice(0,5);krUI();
   const d=$('#krd');if(d&&d.scrollIntoView)d.scrollIntoView({block:'nearest',behavior:'smooth'})}
 function krDone(){const sc=KR.sc,then=KR.then;if(!sc)return;if(sc.id==='toilet')KR.away='a';if(sc.id==='back')KR.away='';
   const ok=KR.st===2;if(sc.id==='drink'&&KR.bring){S.krmy=KR.bring;KR.bring='';save()}if(sc.id==='clear'&&ok){S.krmy='';save()}
-  KR.sc=null;KR.then=null;KR.flash=false;krUI();if(then)then();
+  KR.sc=null;KR.then=null;KR.flash=false;krUI();klPaint();if(then)then();
   else if(sc.menu&&ok&&KR.want)setTimeout(()=>{if(!KR.sc&&tab==='song'&&$('#kroom'))krStart(KSC.find(s=>s.id==='drink'))},2600)}
 function krAskHTML(){const sc=KR.sc;if(!sc)return '<div id="krd" hidden></div>';
-  const nm=KWHO[sc.who]||[KRC[sc.who].n,KRC[sc.who].r],x='<button class="krx" data-act="krx" aria-label="Überspringen">×</button>';
+  const ww=KR.st===2&&KR.xw||sc.who,nm=KWHO[ww]||[KRC[ww].n,KRC[ww].r],x='<button class="krx" data-act="krx" aria-label="Überspringen">×</button>';
   const line=(t,c='')=>`<p class="krq jp${c}" lang="ja">${esc(t[0])}</p><p class="krr">${esc(t[1])}</p><p class="krde">${esc(t[2])}</p>`;
   if(KR.st===0)return `<div id="krd" class="krd">${x}${sc.pre==='ring'?line(['プルルル…','pururururu …','Das Telefon klingelt.']):line(['コンコン','kon kon','Es klopft.'])}<div class="kra"><button class="btn song" data-act="krpre">${sc.pre==='ring'?'Abnehmen':'<span class="jp">どうぞ</span> · dōzo (Herein)'}</button></div></div>`;
   const head=`<p class="krn"><b class="jp">${esc(nm[0])}</b> ${esc(nm[1])}</p>`;
@@ -3185,13 +3186,54 @@ const KDR=[['oolong','ウーロン茶','うーろんちゃ','ūroncha','der Oolo
   ['beer','生ビール','なまびーる','nama bīru','das Bier','#ffc23d'],['water','お水','おみず','o-mizu','das Wasser','#dff3ff']];
 const krDr=id=>KDR.find(d=>d[0]===id);
 function krDrinkIn(t){const n=normR(t);if(!n)return null;return KDR.find(d=>[d[1],d[2],d[3],k2r(d[2])].some(x=>{const v=normR(x);return v&&n.includes(v)}))||null}
+// Karaoke-Schule: alle Situationen aus der Karaoke-Bar, nach Themen, mit Üben direkt im Raum
+const KLG=[['desk','フロント・電話','Rezeption & Telefon',['front','ext','call','end']],
+  ['order','注文','Bestellen',['thirsty','order','drink','food','clear']],
+  ['praise','ほめる・乾杯','Loben & Anstoßen',['how','jozu','score','hard','kanpai','bday']],
+  ['mic','マイク・曲','Mikro & Lieder',['micout','together','lend','pick','peek','more','anison','dance']],
+  ['friends','友だちと','Unter Freunden',['sip','photo','cold','loud','tired','lost','toilet','back']]];
+const klDone=id=>!!((S.krok||{})[id]);
+function klHTML(){const g=KLG.map(([k,jp,de,ids])=>{const n=ids.filter(klDone).length,on=KR.run&&KR.run.g===k;
+  const li=ids.map(id=>{const sc=KSC.find(x=>x.id===id);return `<li class="${klDone(id)?'ok':''}"><span class="klq"><b class="jp" lang="ja">${esc(sc.q[0])}</b><small>${esc(sc.q[1])} · ${esc(sc.q[2])}</small></span><span class="kla"><b class="jp" lang="ja">${esc(sc.s[0])}</b><small>${esc(sc.s[1])} · ${esc(sc.s[2])}</small></span></li>`}).join('');
+  return `<div class="klt${on?' on':''}"><div class="klth"><b class="jp" lang="ja">${jp}</b><span>${de}</span></div><div class="klbar" role="progressbar" aria-valuemin="0" aria-valuemax="${ids.length}" aria-valuenow="${n}" aria-label="${de}: ${n} von ${ids.length}"><i style="width:${Math.round(n/ids.length*100)}%"></i></div>
+    <div class="klf"><small>${n}/${ids.length}</small><button class="btn song" data-act="klgo" data-v="${k}">${on?'Läuft …':n===ids.length?'Wiederholen':'Üben'}</button></div>
+    <details class="kld"><summary>Sätze</summary><ul class="kll">${li}</ul>${k==='order'?`<p class="kldm">${KDR.map(d=>`<span><i style="background:${d[5]}"></i><b class="jp" lang="ja">${d[1]}</b> ${d[3]}</span>`).join('')}</p>`:''}</details></div>`}).join('');
+  return `<section class="kls" id="kls" aria-labelledby="klh"><h2 id="klh"><span class="jp" lang="ja">カラオケ教室</span> Karaoke-Schule</h2><div class="klg">${g}</div></section>`}
+function klPaint(){const e=$('#kls');if(!e)return;const op=[...e.querySelectorAll('.kld')].map(d=>d.open);e.outerHTML=klHTML();document.querySelectorAll('#kls .kld').forEach((d,i)=>{if(op[i])d.open=true})}
+function klNext(){const r=KR.run;if(!r)return;if(r.i>=r.ids.length){KR.run=null;klPaint();sfx('ok');toast('Geschafft: '+KLG.find(x=>x[0]===r.g)[2]);return}
+  const id=r.ids[r.i++],sc=KSC.find(x=>x.id===id);if(sc.id==='back')KR.away='a';
+  krStart(sc,()=>setTimeout(()=>{if(KR.run===r&&!KR.sc&&tab==='song'&&$('#kroom'))klNext();else if(KR.run===r){KR.run=null;klPaint()}},700))}
 function krMenuHTML(){return `<div class="krdm" role="group" aria-label="Getränkekarte"><p class="krdmh"><b class="jp" lang="ja">ドリンクメニュー</b> Getränkekarte</p><div class="krdmg">${KDR.map(d=>`<button class="krdr${KR.pick===d[0]?' on':''}" data-act="krdr" data-v="${d[0]}"><i style="background:${d[5]}"></i><b class="jp" lang="ja">${d[1]}</b><small>${d[3]} · ${esc(d[4].replace(/^\S+ /,''))}</small></button>`).join('')}</div></div>`}
+// Passt, ist aber schräg: dann reagiert jemand anderes darauf (Muster, wer, Gesicht, Reaktion)
+const KAB={
+ thirsty:[[['ビール','なまびーる','biru'],'c','wow',['いきなりビール？！','ikinari bīru?!','Gleich Bier?!']],[['みず','水'],'p','happy',['水だけ？しぶいね！','mizu dake? shibui ne!','Nur Wasser? Ganz schön asketisch!']]],
+ front:[[['ぜんぶ','全部'],'tel','',['ぜ、全部…ですか？！','ze, zenbu… desu ka?!','Ä-äh, alles…?!']],[['じゅっぱい','10杯','十杯','じっぱい'],'tel','',['10杯ですか？！かしこまりました…','juppai desu ka?! kashikomarimashita…','Zehn Stück?! Sehr… wohl…']]],
+ order:[[['ぜんぶ','全部'],'c','wow',['全部？！食べきれないよ！','zenbu?! tabekirenai yo!','Alles?! Das schaffen wir nie!']]],
+ ext:[[['あさまで','朝まで'],'a','wow',['朝まで？！明日、仕事だよ…','asa made?! ashita, shigoto da yo…','Bis morgens?! Morgen ist Arbeit…']]],
+ kanpai:[[['かんぱいかんぱい','乾杯乾杯'],'p','happy',['テンション高っ！','tenshon taka!','Du bist ja voll aufgedreht!']]],
+ tired:[[['ねて','寝て','ねよう','寝よう'],'c','wow',['ここで？！','koko de?!','Hier?!']]],
+ cold:[[['あつい','暑い'],'p','happy',['歌いすぎだよ！','utaisugi da yo!','Du hast zu viel gesungen!']]],
+ lost:[[['トイレ'],'c','wow',['トイレ？！…あ、ほんとだ！','toire?! … a, honto da!','Auf dem Klo?! … Oh, stimmt ja!']],[['ポケット'],'a','happy',['ポケットに入ってるじゃん！','poketto ni haitteru jan!','Das steckt doch in deiner Tasche!']]],
+ how:[[['へた','下手'],'c','happy',['ははは！正直だね！','hahaha! shōjiki da ne!','Hahaha! Ganz schön ehrlich!']]],
+ jozu:[[['しってる','知ってる'],'c','happy',['自信あるね！','jishin aru ne!','Du bist ja selbstbewusst!']]],
+ more:[[['じゅっきょく','十曲','10曲','ぜんぶ','全部'],'c','wow',['朝になるよ！','asa ni naru yo!','Dann wird’s Morgen!']]],
+ photo:[[['へんがお','変顔'],'a','happy',['変顔？じゃあ私も！','hengao? jā watashi mo!','Grimasse? Dann ich auch!']]],
+ bday:[[['なんさい','何歳'],'c','wow',['それ聞く？！','sore kiku?!','Das fragst du?!']]],
+ lend:[[['だめ','ダメ','いやだ'],'a','wow',['えー！ケチ！','ē! kechi!','Och! Geizhals!']]],
+ sip:[[['だめ','ダメ','いやだ'],'p','wow',['ケチ！','kechi!','Geizhals!']],[['ぜんぶ','全部'],'p','happy',['え、全部いいの？やった！','e, zenbu ii no? yatta!','Echt, alles? Juhu!']]],
+ peek:[[['だめ','ダメ','ひみつ','秘密'],'c','wow',['えー、なんで？！','ē, nande?!','Hä, warum?!']]],
+ toilet:[[['またね','さようなら'],'a','happy',['すぐ戻るよ！','sugu modoru yo!','Ich bin gleich zurück!']]],
+ micout:[[['いらない','要らない'],'p','wow',['えっ、歌わないの？','e, utawanai no?','Was, du singst nicht?']]],
+ anison:[[['えんか','演歌'],'c','wow',['演歌？！しぶい！','enka?! shibui!','Enka?! Wie old-school!']]],
+ dance:[[['むり','無理'],'p','happy',['いいから踊ろう！','ii kara odorō!','Egal, tanzen wir!']]],
+ score:[[['ひくい','低い'],'c','wow',['ひどっ！','hido!','Autsch, gemein!']]]};
+function krAbs(t,sc){const n=normR(t);if(!n)return null;return (KAB[sc.id]||[]).find(e=>e[1]!==KR.away&&e[0].some(x=>{const v=normR(x);if(v&&n.includes(v))return true;const r=isKana(x)?normR(k2r(x)):'';return r&&n.includes(r)}))||null}
 function krHit(inp,sc){const n=normR(inp);if(!n)return false;
   return sc.a.some(a=>{const c=a.replace(/[、。！？!?・\s]/g,''),v=[normR(c)];if(isKana(c))v.push(normR(k2r(c)));return v.some(x=>x&&n.includes(x))})}
 function krAnswer(t){const sc=KR.sc;if(!sc||KR.st!==1)return;t=String(t||'').trim();if(!t)return;
-  const dr=sc.menu?krDrinkIn(t):null;
-  if(krHit(t,sc)||(sc.id==='thirsty'&&dr)){if(sc.menu)KR.want=dr?dr[0]:sc.id==='front'?'oolong':'';KR.me=t;KR.st=2;KR.msg='';sfx('ok');addXp(2);header();if(sc.f1&&sc.f1.snap){KR.flash=true;setTimeout(()=>{KR.flash=false;krUI()},220)}krUI();return}
-  KR.tries++;KR.msg=dr?`Noch höflich bestellen: <b class="jp" lang="ja">${dr[1]}をください</b>`:'Das passt hier noch nicht.';if(KR.tries>=2)KR.hint=true;krUI()}
+  const dr=sc.menu?krDrinkIn(t):null,ab=krAbs(t,sc);
+  if(ab||krHit(t,sc)||(sc.id==='thirsty'&&dr)){if(ab){KR.r=ab[3];KR.xw=ab[1];KR.xf=ab[2]}S.krok=Object.assign(S.krok||{},{[sc.id]:((S.krok||{})[sc.id]||0)+1});save();if(sc.menu)KR.want=dr?dr[0]:sc.id==='front'?'oolong':'';KR.me=t;KR.st=2;KR.msg='';sfx('ok');addXp(2);header();if(sc.f1&&sc.f1.snap){KR.flash=true;setTimeout(()=>{KR.flash=false;krUI()},220)}krUI();return}
+  KR.tries++;KR.msg=dr?`Noch höflich bestellen: <b class="jp" lang="ja">${dr[1]}をください</b>`:'Das passt hier nicht.';if(KR.tries>=2)KR.hint=true;krUI()}
 let krRec=null;
 function krListen(){if(!SR||!KR.sc||KR.st!==1)return;if(krRec){try{krRec.stop()}catch(e){}return}
   if(!S.opt.micok){KR.msg='Die Aufnahme geht zur Erkennung an den Anbieter deines Browsers, bei Chrome an Google. <button class="lnk" data-act="krmicok">Einverstanden</button> <a href="datenschutz.html#sprache" target="_blank" rel="noopener">Mehr</a>';krUI();return}
@@ -3202,7 +3244,7 @@ function krListen(){if(!SR||!KR.sc||KR.st!==1)return;if(krRec){try{krRec.stop()}
   r.onerror=e=>{KR.msg=e.error==='no-speech'?'Nichts gehört. Nochmal?':'Spracheingabe hat nicht geklappt. Tippe die Antwort einfach ein.';krUI()};
   r.onend=()=>{if(krRec===r)krRec=null;if(KR.msg==='Hört zu …'){KR.msg='';krUI()}};
   try{r.start()}catch(e){krRec=null;KR.msg='';krUI()}}
-window.__kr={KR,KSC,KSV,obj:v=>krObj(v),swap:id=>krSwap(KSC.find(x=>x.id===id)),voice:()=>sgVoice(),start:(id,st)=>{krStart(KSC.find(x=>x.id===id));if(st!=null){KR.st=st;krUI()}},ui:()=>krUI(),hit:(t,id)=>krHit(t,KSC.find(x=>x.id===id)),drink:t=>krDrinkIn(t),dr:v=>A.krdr(v)};
+window.__kr={KR,KSC,KSV,obj:v=>krObj(v),swap:id=>krSwap(KSC.find(x=>x.id===id)),voice:()=>sgVoice(),start:(id,st)=>{krStart(KSC.find(x=>x.id===id));if(st!=null){KR.st=st;krUI()}},ui:()=>krUI(),hit:(t,id)=>krHit(t,KSC.find(x=>x.id===id)),drink:t=>krDrinkIn(t),klg:KLG,abs:(t,id)=>krAbs(t,KSC.find(x=>x.id===id)),kab:KAB,dr:v=>A.krdr(v)};
 // Song zu Ende (Video oder eigene Datei): eine kleine Szene im Raum
 function krSongEnd(){if(!S.opt.krs||tab!=='song'||KR.sc||L||C||K||KA||RV)return;
   let sc;if(KR.just===SG){KR.just='';sc=KSC.find(s=>s.id==='how');if(sgVoice()==='f')sc=krSwap(sc)}else sc=krPick('post');if(!sc.pre)krSnd('clap');krStart(sc)}
@@ -3507,7 +3549,10 @@ const A={
   vqnext:()=>{const q=VQ;if(!q||!q.chk)return;q.i++;q.sel=-1;q.typed='';q.chk=false;q.ok=false;if(q.i>=q.items.length)vqFinish();else rVQ()},
   krpre:()=>{if(!KR.sc)return;KR.st=1;KR.fresh=true;krUI()},krok:()=>krAnswer(($('#krin')||{}).value),krhint:()=>{KR.hint=true;krUI()},
   krdr:v=>{const d=krDr(v),i=$('#krin');if(!d||!KR.sc||KR.st!==1)return;KR.pick=v;const t=i?i.value:'';const o=KDR.find(x=>t.startsWith(x[1]));krUI();const j=$('#krin');if(j){j.value=(o?t.replace(o[1],''):t).replace(/^を/,'');j.value=d[1]+'を'+j.value;try{j.focus({preventScroll:true});j.setSelectionRange(j.value.length,j.value.length)}catch(e){}}},
-  krx:()=>{if(krRec){try{krRec.abort()}catch(e){}krRec=null}krDone()},krmic:()=>krListen(),krmicok:()=>{S.opt.micok=true;save();KR.msg='';krListen()},
+  krx:()=>{if(krRec){try{krRec.abort()}catch(e){}krRec=null}if(KR.run&&KR.st!==2){KR.run=null}krDone()},
+  kls:()=>{A.tab('song');setTimeout(()=>{const e=$('#kls');if(e&&e.scrollIntoView)e.scrollIntoView({block:'start',behavior:'smooth'})},80)},
+  klgo:v=>{const g=KLG.find(x=>x[0]===v);if(!g||!$('#kroom'))return;if(KR.sc){KR.then=null;krDone()}const ids=[...g[3]].sort((a,b)=>klDone(a)-klDone(b));if(ids.includes('toilet')){ids.splice(ids.indexOf('back'),1);ids.splice(ids.indexOf('toilet')+1,0,'back')}
+    KR.run={g:v,ids,i:0};const r=$('#kroom');if(r&&r.scrollIntoView)r.scrollIntoView({block:'start',behavior:'smooth'});klPaint();klNext()},krmic:()=>krListen(),krmicok:()=>{S.opt.micok=true;save();KR.msg='';krListen()},
   ythere:()=>{ytLoad(SG,'v',0,true);ytSecUI()},
   ytgo:async()=>{const sid=ytOn.sid;if(L||C||K||KA)return;readStop();if(tab!=='song'){tab='song';if(SG===sid)render()}if(SG!==sid)await selSong(sid);const x=$('#ytsec');if(x)x.scrollIntoView({block:'start'});ytPlace()},
   ytx:()=>{ytPause();ytMiniOff=true;ytPlace()},

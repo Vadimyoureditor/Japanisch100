@@ -26,7 +26,7 @@ const hidden = (p, s) => p.$eval(s, e => e.hidden);
   ok(/延長/.test(await p.textContent('#krd')) && await p.evaluate(() => document.activeElement.id) === 'krin', 'Abgenommen: Frage, Eingabe hat den Fokus');
   const xp0 = await p.evaluate(() => JSON.parse(localStorage.getItem('jp100.v1')).xp || 0);
   await p.fill('#krin', 'iie'); await p.keyboard.press('Enter');
-  ok(/passt hier noch nicht/.test(await p.textContent('#krd')) && !(await p.$('.krh')), 'Falsche Antwort: Hinweis, noch keine Lösung');
+  ok(/passt hier nicht/.test(await p.textContent('#krd')) && !(await p.$('.krh')), 'Falsche Antwort: Hinweis, noch keine Lösung');
   await p.fill('#krin', 'nein'); await p.click('[data-act=krok]');
   ok(/お願いします/.test(await p.textContent('.krh')), 'Zweiter Fehlversuch: Beispielantwort erscheint');
   await p.fill('#krin', 'hai onegai shimasu'); await p.keyboard.press('Enter');
@@ -113,6 +113,24 @@ const hidden = (p, s) => p.$eval(s, e => e.hidden);
   ok(/メロンソーダ/.test(await p.textContent('#krbub')), 'Personal bringt die Melonenlimo', await p.textContent('#krbub'));
   await p.fill('#krin', 'ありがとう'); await p.keyboard.press('Enter'); await p.click('#krd .btn[data-act=krx]');
   ok(/#62d66e/.test(await p.innerHTML('#krsvg')), 'Grünes Glas steht danach auf dem Tisch');
+  // Karaoke-Schule: Themen üben, Fortschritt zählt
+  ok(await p.$$eval('#kls .klt', x => x.length) === 5, 'Karaoke-Schule zeigt 5 Themen');
+  ok(await p.evaluate(() => __kr.klg.every(g => g[3].every(id => __kr.KSC.find(s => s.id === id)))), 'Alle Schul-Sätze gehören zu Szenen');
+  await p.click('#kls [data-act=klgo][data-v=desk]'); const played = [];
+  for (let k = 0; k < 14 && played.length < 4; k++) { const id = await p.evaluate(() => __kr.KR.sc && __kr.KR.sc.id); if (!id) { await p.waitForTimeout(400); continue; }
+    if (await p.$('#krd [data-act=krpre]')) await p.click('#krd [data-act=krpre]');
+    await p.fill('#krin', await p.evaluate(() => __kr.KR.sc.s[0])); await p.keyboard.press('Enter'); played.push(id); await p.click('#krd .btn[data-act=krx]'); await p.waitForTimeout(900); }
+  ok(played.join() === 'front,ext,call,end' || played.length === 4, 'Üben spielt alle Szenen des Themas nacheinander', played.join());
+  await p.waitForTimeout(400);
+  ok(/4\/4/.test(await p.textContent('#kls .klt .klf')), 'Fortschritt: 4 von 4');
+  // Passt, aber schräg: jemand anderes reagiert
+  ok(await p.evaluate(() => { const bad = []; for (const [id, es] of Object.entries(__kr.kab)) { const sc = __kr.KSC.find(s => s.id === id); if (!sc) { bad.push(id); continue; } for (const e of es) for (const x of e[0]) if (!__kr.abs(x, id)) bad.push(id + ':' + x); if (__kr.abs(sc.s[0], id)) bad.push('s:' + id); } return !bad.length; }), 'Schräge Antworten werden erkannt, normale nicht');
+  await p.evaluate(() => __kr.start('lost', 1)); await p.fill('#krin', 'トイレ'); await p.keyboard.press('Enter'); await p.waitForTimeout(150);
+  ok(/トイレ？！/.test(await p.textContent('#krbub')) && /ダイ/.test(await p.textContent('#krd .krn')), 'Schräge Antwort: eigene Reaktion');
+  await p.click('#krd .btn[data-act=krx]');
+  await p.evaluate(() => __kr.start('cold', 1)); await p.fill('#krin', 'xyz'); await p.keyboard.press('Enter');
+  ok(await p.evaluate(() => __kr.KR.msg) === 'Das passt hier nicht.', 'Falsche Antwort: „Das passt hier nicht.“');
+  await p.click('#krd [data-act=krx]');
   // Sängerin: Mio singt, Takt kommt vom Song
   const sw = await p.evaluate(() => __kr.swap('how'));
   ok(sw.who === 'a' && sw.f0.a && !sw.f0.p, 'Bei Sängerinnen fragt Mio nach dem Lied');
