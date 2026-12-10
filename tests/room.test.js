@@ -68,8 +68,14 @@ const hidden = (p, s) => p.$eval(s, e => e.hidden);
   for (const id of ['food', 'score', 'bday', 'lost', 'call', 'dance', 'thirsty', 'loud', 'hard']) { await p.evaluate(id => __kr.start(id), id); await p.waitForTimeout(60); }
   ok(!!(await p.$('#krsvg svg')), 'Neue Szenen zeichnen ohne Fehler');
   await p.evaluate(() => __kr.start('bday')); await p.fill('#krin', 'otanjoubi omedetou'); await p.keyboard.press('Enter');
-  ok(/ありがとう/.test(await p.textContent('#krd')), 'Geburtstag: Glückwunsch in Romaji wird erkannt');
+  ok(await p.evaluate(() => __kr.KR.st) === 2, 'Geburtstag: Glückwunsch in Romaji wird erkannt');
   await p.click('#krd [data-act=krx]');
+  // 10 Varianten: 20 Mal dieselbe Szene, nie zweimal hintereinander derselbe Satz, alle 10 kommen vor; die Sprechblase zeigt den Satz
+  const seen = [];
+  for (let i = 0; i < 20; i++) { await p.evaluate(() => __kr.start('how')); seen.push(await p.textContent('#krbub .jp')); await p.click('#krd .krx'); }
+  ok(seen.every((t, i) => !i || t !== seen[i - 1]) && new Set(seen).size === 10, 'Varianten: keine direkte Wiederholung, alle 10 vorhanden', seen.slice(0, 4).join(' | '));
+  const all = await p.evaluate(() => Object.entries(__kr.KSV).filter(([id, v]) => v.q.length < 10 || v.q.some(q => q.length !== 3) || v.r.some(r => r.length !== 3)).map(x => x[0]));
+  ok(!all.length && await p.evaluate(() => __kr.KSC.every(s => __kr.KSV[s.id])), 'Jede Szene hat 10 vollständige Varianten', all.join(','));
   ok(!errs.length, 'keine Fehler auf der Seite', JSON.stringify(errs));
   await b.close(); process.exit(fail);
 })();
