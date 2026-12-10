@@ -2998,19 +2998,27 @@ function krFace(x,y,face,look,specs){const d=look*12,ex=[x-15+d,x+15+d],ey=y+4,m
   let s=`<ellipse cx="${x-25+d*.6}" cy="${y+18}" rx="8" ry="5" fill="#ff9fb4"/><ellipse cx="${x+25+d*.6}" cy="${y+18}" rx="8" ry="5" fill="#ff9fb4"/>`+eyes;
   if(specs)s+=ex.map(e=>`<circle cx="${e}" cy="${ey}" r="14" fill="none" ${krSt(4)}/>`).join('')+`<path d="M${ex[0]+14} ${ey} L${ex[1]-14} ${ey}" ${krSt(4)}/>`;
   return s+(M[face]||`<path d="M${mx-9} ${my-4} Q${mx} ${my+5} ${mx+9} ${my-4}" fill="none" ${krSt(5,'round')}/>`)}
-function krHead(x,y,hair,face,look){let s='';
+function krHead(x,y,hair,face,look){let s='';const h=look*5;
+  if(look&&hair!=='bob')s+=`<ellipse cx="${x-look*45}" cy="${y+8}" rx="10" ry="14" fill="${SKIN}" ${krSt(5)}/><path d="M${x-look*47} ${y+2} Q${x-look*41} ${y+8} ${x-look*46} ${y+14}" fill="none" ${krSt(3,'round')}/>`;
   if(hair==='bob')s+=`<path d="M${x-56} ${y+38} C${x-66} ${y-40} ${x-30} ${y-62} ${x} ${y-62} C${x+30} ${y-62} ${x+66} ${y-40} ${x+56} ${y+38} Z" fill="#221d29" ${krSt(6)}/>`;
   if(hair==='beanie')s+=`<path d="M${x-50} ${y+14} L${x-52} ${y-12} L${x+52} ${y-12} L${x+50} ${y+14} L${x+40} ${y+4} L${x-40} ${y+4} Z" fill="#221d29" ${krSt(5)} stroke-linejoin="round"/>`;
   s+=`<circle cx="${x}" cy="${y}" r="46" fill="${SKIN}" ${krSt(6)}/>`;
-  if(hair==='spike')s+=`<path d="M${x-47} ${y-4} L${x-45} ${y-38} L${x-28} ${y-32} L${x-22} ${y-62} L${x-4} ${y-44} L${x+8} ${y-68} L${x+20} ${y-42} L${x+40} ${y-54} L${x+36} ${y-30} L${x+48} ${y-10} C${x+30} ${y-30} ${x-20} ${y-34} ${x-47} ${y-4} Z" fill="#221d29" ${krSt(6)} stroke-linejoin="round"/>`;
-  if(hair==='bob')s+=`<path d="M${x-48} ${y+2} C${x-50} ${y-46} ${x-22} ${y-56} ${x} ${y-56} C${x+22} ${y-56} ${x+50} ${y-46} ${x+48} ${y+2} L${x+44} ${y-12} L${x-44} ${y-12} Z" fill="#221d29" ${krSt(6)} stroke-linejoin="round"/><path d="M${x-30} ${y-40} Q${x-10} ${y-50} ${x+12} ${y-46}" fill="none" stroke="#4a4458" stroke-width="5" stroke-linecap="round"/>`;
+  if(hair==='spike'){x+=h;s+=`<path d="M${x-47} ${y-4} L${x-45} ${y-38} L${x-28} ${y-32} L${x-22} ${y-62} L${x-4} ${y-44} L${x+8} ${y-68} L${x+20} ${y-42} L${x+40} ${y-54} L${x+36} ${y-30} L${x+48} ${y-10} C${x+30} ${y-30} ${x-20} ${y-34} ${x-47} ${y-4} Z" fill="#221d29" ${krSt(6)} stroke-linejoin="round"/>`;x-=h}
+  if(hair==='bob')s+=`<path d="M${x-48+h} ${y+2} C${x-50} ${y-46} ${x-22} ${y-56} ${x} ${y-56} C${x+22} ${y-56} ${x+50} ${y-46} ${x+48} ${y+2} L${x+44} ${y-12} L${x-44} ${y-12} Z" fill="#221d29" ${krSt(6)} stroke-linejoin="round"/><path d="M${x-30} ${y-40} Q${x-10} ${y-50} ${x+12} ${y-46}" fill="none" stroke="#4a4458" stroke-width="5" stroke-linecap="round"/>`;
   if(hair==='beanie')s+=`<path d="M${x-49} ${y-8} C${x-50} ${y-64} ${x+50} ${y-64} ${x+49} ${y-8} Z" fill="#3e8ede" ${krSt(6)}/><rect x="${x-52}" y="${y-22}" width="104" height="17" rx="8" fill="#2f6fb3" ${krSt(5)}/><circle cx="${x}" cy="${y-64}" r="11" fill="#fff" ${krSt(5)}/>`;
   return s+krFace(x,y,face,look,hair==='beanie')}
+// Oberkörper: beim Drehen wandern Kragen und Naht mit, die abgewandte Seite wird schmaler
+function krBody(x,col,look){const L=look||0,cx=x+L*14;
+  let s=`<path d="M${x-62+L*10} 770 C${x-62+L*10} 642 ${x-44+L*12} 598 ${cx} 598 C${x+44+L*12} 598 ${x+62+L*10} 642 ${x+62+L*10} 770 Z" fill="${col}" ${krSt(6)}/>`;
+  s+=`<path d="M${cx-17+L*4} 601 Q${cx+L*4} 618 ${cx+17+L*4} 601" fill="none" ${krSt(4,'round')}/>`;
+  if(L)s+=`<path d="M${x-L*34} 626 Q${x-L*44} 690 ${x-L*42} 770" fill="none" stroke="#1d1a2266" stroke-width="4" stroke-linecap="round"/>`;
+  return s}
 function krFig(k,o){if(!o||o.pose==='away')return '';const c=KRC[k],x=c.x;
-  return `<g class="kf${k==='a'?' kfa':''}">`+`<path d="M${x-62} 770 C${x-62} 642 ${x-44} 598 ${x} 598 C${x+44} 598 ${x+62} 642 ${x+62} 770 Z" fill="${c.shirt}" ${krSt(6)}/>`+krHead(x,548,c.hair,o.face||'n',o.look||0)+krPose(x,o.pose,c.shirt)+`</g>`}
+  const L=o.look||0;
+  return `<g class="kf${k==='a'?' kfa':''}">`+krBody(x,c.shirt,L)+`<g transform="rotate(${L*5} ${x} 600)">`+krHead(x+L*7,548,c.hair,o.face||'n',L)+`</g>`+krPose(x,o.pose,c.shirt)+`</g>`}
 // Jemand in der offenen Tür
-function krInDoor(k){const c=KRC[k],x=96;return `<path d="M${x-52} 480 C${x-52} 352 ${x-38} 318 ${x} 318 C${x+38} 318 ${x+52} 352 ${x+52} 480 Z" fill="${c.shirt}" ${krSt(6)}/>`+krHead(x,272,c.hair,'talk',0)+krArm(x+36,344,x+60,300,c.shirt)}
-function krStaff(p,talk){const x=96,y=p==='bow'?292:264;
+function krInDoor(k){const c=KRC[k],x=114;return `<path d="M${x-52} 480 C${x-52} 352 ${x-38} 318 ${x} 318 C${x+38} 318 ${x+52} 352 ${x+52} 480 Z" fill="${c.shirt}" ${krSt(6)}/>`+krHead(x,272,c.hair,'talk',0)+krArm(x+36,344,x+60,300,c.shirt)}
+function krStaff(p,talk){const x=114,y=p==='bow'?292:264;
   let s=`<path d="M${x-52} 480 C${x-52} 350 ${x-38} 312 ${x} 312 C${x+38} 312 ${x+52} 350 ${x+52} 480 Z" fill="#fff" ${krSt(6)}/><path d="M${x-30} 480 L${x-26} 370 L${x+26} 370 L${x+30} 480 Z" fill="#2f7d68" ${krSt(5)}/>`;
   s+=`<circle cx="${x}" cy="${y}" r="36" fill="${SKIN}" ${krSt(6)}/><path d="M${x-38} ${y-6} C${x-38} ${y-52} ${x+38} ${y-52} ${x+38} ${y-6} Z" fill="#2f7d68" ${krSt(5)}/><path d="M${x+28} ${y-12} L${x+58} ${y-4}" ${krSt(10,'round')}/>`;
   s+=p==='bow'?[x-12,x+12].map(e=>`<path d="M${e-7} ${y+6} Q${e} ${y} ${e+7} ${y+6}" fill="none" ${krSt(4,'round')}/>`).join(''):[x-12,x+12].map(e=>`<ellipse cx="${e}" cy="${y+4}" rx="4" ry="6" fill="${KK}"/>`).join('');
@@ -3018,8 +3026,10 @@ function krStaff(p,talk){const x=96,y=p==='bow'?292:264;
   if(p==='tray')s+=krLine(x+30,350,x+44,388,'#fff',16)+`<ellipse cx="${x+50}" cy="392" rx="38" ry="9" fill="#c9c3b8" ${krSt(5)}/>`+krGlass(x+46,384)+krHand(x+44,396);
   if(p==='note')s+=`<rect x="${x-14}" y="352" width="44" height="54" rx="4" fill="#fff" ${krSt(5)}/><path d="M${x-6} 368 h28 M${x-6} 380 h22 M${x-6} 392 h26" stroke="#9a9aa8" stroke-width="4"/>`+krHand(x-14,392)+krHand(x+32,370);
   return s}
-function krDoor(f){let s=`<rect x="22" y="144" width="142" height="332" fill="#241c38" ${krSt(6)}/>`;
-  if(f.door!=='o')return s+`<rect x="31" y="153" width="124" height="317" fill="#b8804e" ${krSt(5)}/><rect x="60" y="180" width="66" height="96" rx="4" fill="#ffe9a8" ${krSt(5)}/><circle cx="138" cy="330" r="8" fill="#ffd34d" ${krSt(4)}/>`+(f.knock?krAlt(`<text x="66" y="128" class="krt">コン</text>`,`<text x="90" y="118" class="krt">コン</text>`,'kx'):'');
+// Tür: zur Hälfte hinter dem linken Bildrand
+function krDoor(f){return `<g transform="translate(-70 0)">${krDoor0(f)}</g>`}
+function krDoor0(f){let s=`<rect x="22" y="144" width="142" height="332" fill="#241c38" ${krSt(6)}/>`;
+  if(f.door!=='o')return s+`<rect x="31" y="153" width="124" height="317" fill="#b8804e" ${krSt(5)}/><rect x="60" y="180" width="66" height="96" rx="4" fill="#ffe9a8" ${krSt(5)}/><circle cx="138" cy="330" r="8" fill="#ffd34d" ${krSt(4)}/>`+(f.knock?krAlt(`<text x="96" y="128" class="krt">コン</text>`,`<text x="120" y="118" class="krt">コン</text>`,'kx'):'');
   return s+`<rect x="31" y="153" width="124" height="317" fill="#fff1c9" ${krSt(5)}/><path d="M33 402 L153 402" stroke="#e8d49a" stroke-width="5"/><g clip-path="url(#krdc)">${f.staff?krStaff(f.staff,f.stalk):''}${f.inDoor?krInDoor(f.inDoor):''}</g><path d="M31 153 L58 168 L58 456 L31 470 Z" fill="#b8804e" ${krSt(5)} stroke-linejoin="round"/>`}
 function krPhone(st){const recv=(dx,dy,r)=>`<g transform="translate(${dx} ${dy}) rotate(${r} 878 266)"><rect x="864" y="206" width="26" height="120" rx="13" fill="#ece6da" ${krSt(5)}/></g>`;
   let s=`<rect x="886" y="214" width="62" height="100" rx="10" fill="#ece6da" ${krSt(5)}/>`;
@@ -3055,7 +3065,7 @@ function bgmSync(){const w=bgmWant();if(w===BGM.on)return;
       if(!BGM.a){const a=new Audio();a.preload='auto';a.addEventListener('ended',()=>{if(BGM.on)bgmNext()});a.addEventListener('error',()=>{if(BGM.on)setTimeout(bgmNext,1500)});BGM.a=a;
         BGM.f=AC.createBiquadFilter();BGM.f.type='lowpass';BGM.f.frequency.value=650;BGM.f.Q.value=.8;BGM.g=AC.createGain();BGM.g.gain.value=.0001;
         AC.createMediaElementSource(a).connect(BGM.f);BGM.f.connect(BGM.g);BGM.g.connect(AC.destination)}
-      BGM.on=true;if(!BGM.a.src)bgmNext();else BGM.a.play().catch(()=>{});bgmFade(.5,1.5)}
+      BGM.on=true;if(!BGM.a.src)bgmNext();else BGM.a.play().catch(()=>{});bgmFade(.22,1.5)}
     else{BGM.on=false;bgmFade(.0001,.4);clearTimeout(BGM.t);BGM.t=setTimeout(()=>{if(!BGM.on&&BGM.a)BGM.a.pause()},450)}}catch(e){BGM.on=false}}
 setInterval(bgmSync,700);document.addEventListener('visibilitychange',bgmSync);
 window.__bgm=()=>({on:BGM.on,want:bgmWant(),src:BGM.a?BGM.a.src:'',playing:!!BGM.a&&!BGM.a.paused});
@@ -3076,7 +3086,7 @@ function krSVG(){const f=krFrame(),on=krPlaying();
   <rect x="150" y="522" width="700" height="190" rx="46" fill="#d4485f" ${krSt(6)}/><rect x="108" y="602" width="84" height="160" rx="32" fill="#c03a52" ${krSt(6)}/><rect x="808" y="602" width="84" height="160" rx="32" fill="#c03a52" ${krSt(6)}/>
   ${krFig('a',f.a)}${krFig('c',f.c)}${krFig('p',f.p)}${krTable(f)}${krBalloon(f)}${f.flash?'<rect width="1000" height="760" fill="#fff" opacity=".9"/>':''}${krHits(f)}</svg>`}
 // Klickflächen: Tür, Telefon, Lichter, Leute, Gläser, Tablet, Mikro
-const KHIT=[['door','Tür',22,144,142,332],['phone','Telefon',846,196,126,140],['lights','Lichterkette',20,2,960,34],
+const KHIT=[['door','Tür',0,144,96,332],['phone','Telefon',846,196,126,140],['lights','Lichterkette',20,2,960,34],
   ['a','Mio',238,470,124,190],['p','Haru',438,470,124,190],['c','Dai',638,470,124,190],
   ['glass','Getränk',200,628,66,84],['glass','Getränk',398,628,66,84],['drink','Getränk',762,628,76,84],['tablet','Tablet',640,588,116,74],['mic','Mikrofon',272,660,108,52]];
 function krHits(f){return KHIT.filter(h=>!(h[0]==='a'&&f.a&&f.a.pose==='away')).map(([v,l,x,y,w,h])=>`<rect class="krhit" data-act="krobj" data-v="${v}" x="${x}" y="${y}" width="${w}" height="${h}" rx="14" role="button" tabindex="0" aria-label="${l}"><title>${l}</title></rect>`).join('')}
