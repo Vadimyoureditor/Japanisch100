@@ -20,7 +20,7 @@ const playing = p => p.evaluate(() => [...document.querySelectorAll('audio')].so
   const ctx = await b.newContext({ viewport: { width: 1200, height: 900 } }), p = await ctx.newPage(), errs = [];
   p.on('pageerror', e => errs.push(e.message));
   await p.addInitScript(() => { if (!sessionStorage.getItem('__i')) { localStorage.setItem('jp100.v1', JSON.stringify({ heard: { baka: 1 }, opt: { lrok: false, krs: false } })); sessionStorage.setItem('__i', 1); } });
-  await p.goto(URL); await p.click('.tab[data-v=song]'); await p.click('.cov[data-v=baka]'); await p.waitForSelector('#sgd[data-sg=baka]');
+  await p.goto(URL); await p.click('.tab[data-v=song]'); await p.evaluate(()=>__tvm(true));await p.click('.cov[data-v=baka]'); await p.waitForSelector('#sgd[data-sg=baka]');
   await p.setInputFiles('#auf', { name: 'mein-song.wav', mimeType: 'audio/wav', buffer: wav(30) });
   await p.waitForSelector('#apl [data-act=aplay]');
   // Nach dem Laden spielt der Song von selbst; sonst einmal auf Abspielen
@@ -45,7 +45,7 @@ const playing = p => p.evaluate(() => [...document.querySelectorAll('audio')].so
   await p.click('.tab[data-v=kana]'); await p.waitForTimeout(200);
   ok(await hid(p, '#aum'), 'Nach dem Schließen taucht er nicht wieder auf');
   // Cover per Einfügen (Strg+V)
-  await p.click('.tab[data-v=song]'); await p.waitForSelector('#sgd[data-sg=baka]');
+  await p.click('.tab[data-v=song]'); await p.waitForSelector('#sgd[data-sg=baka]'); await p.evaluate(() => __tvm(true));
   const before = await p.evaluate(() => [...document.querySelectorAll('.cart img')].map(i => i.src).join(' '));
   await p.evaluate(png => { const u = Uint8Array.from(atob(png), c => c.charCodeAt(0)); const dt = new DataTransfer(); dt.items.add(new File([u], 'bild.png', { type: 'image/png' }));
     document.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true })); }, PNG.toString('base64'));

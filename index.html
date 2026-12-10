@@ -539,6 +539,44 @@ body:has(#aum:not([hidden])) #view>*:last-child{margin-bottom:90px}
 .op.sel .k{border-color:var(--ai);color:var(--ai)}
 .vqro{display:block;font-size:.55em;color:var(--mut);font-weight:700;margin-top:4px}
 /* Karaoke-Raum */
+.ytsec{display:grid;gap:0}
+.krmb{position:absolute;left:50%;top:54.6%;transform:translateX(-50%);z-index:2;height:3.4%;min-height:22px;padding:0 14px;border-radius:999px;border:2px solid #1d1a22;background:#ffd34d;color:#1d1a22;font:900 clamp(11px,1.5vw,14px) 'Zen Maru Gothic',sans-serif;cursor:pointer;box-shadow:0 2px 0 #1d1a22}
+.krmb:hover{background:#ffe27a}
+.krmenu{position:absolute;left:18%;top:6.579%;width:64%;height:47.368%;z-index:32;display:grid;grid-template-rows:auto 1fr auto;background:linear-gradient(180deg,#1b2a8f,#2d1470 60%,#140a3d);color:#fff;font-family:Nunito,sans-serif;border-radius:4px;overflow:hidden}
+.kmh{display:flex;align-items:center;gap:10px;padding:clamp(4px,1vw,10px) clamp(8px,1.6vw,16px);background:linear-gradient(90deg,#ff4fa0,#ff9b3d);font-size:clamp(11px,1.6vw,16px);border-bottom:3px solid #fff3}
+.kmh b{font-size:clamp(13px,2vw,20px);text-shadow:0 2px 0 #0004}.kmh time{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:800}
+.kmlst{display:grid!important;grid-template-columns:none!important;gap:2px!important;align-content:start;overflow:auto;padding:clamp(3px,.8vw,8px);scrollbar-width:thin}
+.krmenu .cov{display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:clamp(6px,1.2vw,12px);padding:clamp(3px,.7vw,7px) clamp(6px,1vw,10px);background:#ffffff10;border:2px solid transparent;border-radius:8px;color:#fff;box-shadow:none}
+.krmenu .cov:hover,.krmenu .cov:focus-visible{background:#ffffff26;border-color:#ffd34d;outline:none}
+.krmenu .cov[aria-pressed=true]{border-color:#ff8fc8;box-shadow:none;background:#ff4fa033}
+.krmenu .cart{width:clamp(26px,4.6vw,46px);padding:0;border-radius:6px;transform:none!important}
+.krmenu .cart .cjp,.krmenu .cart .cen,.krmenu .cart .pvb{display:none}.krmenu .cov.pv .cart{outline:2px solid #ffd34d}
+.krmenu .ctt{padding:0;min-width:0}.krmenu .ctt b{font-size:clamp(12px,1.9vw,18px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.krmenu .ctt b i{font-style:normal;font-weight:700;opacity:.7;font-size:.8em}
+.krmenu .ctt small{color:#c9c2ff;font-size:clamp(10px,1.3vw,13px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kmno{font:900 clamp(10px,1.4vw,14px) ui-monospace,monospace;color:#7ff3ff;letter-spacing:.02em}
+.kmw{font-size:clamp(10px,1.3vw,13px);font-weight:800;color:#ffd34d}
+.kmf{display:flex;align-items:center;gap:10px;padding:clamp(3px,.7vw,8px) clamp(8px,1.6vw,16px);background:#0007;font-size:clamp(10px,1.4vw,14px);font-weight:800;white-space:nowrap;overflow:hidden}
+.kmf .jp{color:#ff8fc8}.kmtk{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.kmb{font:inherit;color:#1d1a22;background:#7ff3ff;border:0;border-radius:999px;padding:3px 12px;cursor:pointer}
+.krint{position:absolute;inset:0;z-index:33;display:grid;place-content:center;justify-items:center;gap:4px;text-align:center;color:#fff;background:radial-gradient(circle at 50% 40%,#3b2bb0,#120a3a 75%);animation:krint 2.6s steps(1) forwards;pointer-events:none;border-radius:4px}
+.krint b{font-size:clamp(22px,4.4vw,52px);text-shadow:0 3px 0 #ff4fa0,0 0 18px #ff4fa088}.krint span{font-weight:800;font-size:clamp(12px,1.8vw,18px);opacity:.85}.krint small{font-weight:700;color:#7ff3ff;font-size:clamp(11px,1.4vw,14px)}
+.kino{font:900 clamp(11px,1.6vw,16px) ui-monospace,monospace!important;color:#ffd34d;opacity:1!important}
+@keyframes krint{0%{visibility:visible}100%{visibility:hidden}}
+.krsub{position:absolute;left:0;right:0;bottom:0;z-index:31;margin:0!important;max-width:none!important;min-height:0!important;border:0!important;border-radius:0 0 4px 4px!important;background:linear-gradient(180deg,transparent,#000000c0 38%)!important;padding:clamp(14px,3vw,30px) 10px clamp(4px,1vw,10px)!important;pointer-events:none;color:#fff;gap:0!important}
+.krsub .ys1{font-size:clamp(14px,2.6vw,30px);text-shadow:0 0 3px #000,0 2px 0 #1b2a8f}.krsub .ys1 u{color:#ffd34d}.krsub .ys2{color:#ffd0e6;font-size:clamp(11px,1.5vw,16px)}
+.krsub .ys3{font-size:clamp(10px,1.3vw,14px);color:#dcd6ff}.krsub .ysn{display:none}
+.krtv{position:absolute;left:0;right:0;bottom:0;z-index:31;color:#fff;background:linear-gradient(180deg,transparent,#000000c8 34%);padding:clamp(12px,3vw,28px) 8px clamp(4px,1vw,10px);border-radius:0 0 4px 4px}
+.krtv.full{top:0;display:grid;align-items:center;background:transparent}
+.krtv .kab{padding:0}.krtv .kals{gap:2px}.krtv .kal.prev,.krtv .kal.next2,.krtv .kal.gap{display:none}
+.krtv .kal.cur{font-size:clamp(16px,3.2vw,38px);text-shadow:none;filter:drop-shadow(0 0 2px #000) drop-shadow(0 2px 0 #1b2a8f)}.krtv .kal.next{font-size:clamp(11px,1.7vw,19px)}
+.krtv.full .kal.prev,.krtv.full .kal.next2{display:block}
+.krtv .kae{text-align:center}.krtv .kae p{margin:0;font-weight:800}
+.krkbg{width:100%;height:100%;display:grid;align-content:start;gap:4px;padding:clamp(6px,1.4vw,14px);box-sizing:border-box;background:linear-gradient(180deg,#0b1850,#1b4295 60%,#2b1260);color:#fff;border-radius:4px}
+.krkbg span{font:900 clamp(10px,1.4vw,14px) ui-monospace,monospace;color:#7ff3ff}.krkbg b{font-size:clamp(13px,2vw,20px);opacity:.85}
+@media(max-width:640px){.krmenu{left:1.5%;top:2%;width:97%;height:96%;border-radius:12px}}
+.krka{max-width:1000px;margin:12px auto 0;width:100%;box-sizing:border-box;background:#1b1530;color:#f4f2f7;border:3px solid #1d1a22;border-radius:18px;padding:12px 16px;box-shadow:0 5px 0 #1d1a22;display:grid;gap:8px}
+.krkh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.krkh .btn{min-height:0;padding:6px 14px;color:#f4f2f7;background:transparent;border:2px solid #f4f2f755;box-shadow:none}.krkh .btn:hover{background:#ffffff14}.krka .kam:not(.kerr){display:none}
+.krka .kac{background:transparent;padding:0;border:0}.krka .kae p{margin:0 0 8px}
 .kroom{position:relative;width:100%;box-sizing:border-box;max-width:1000px;margin:0 auto;aspect-ratio:1000/760;border-radius:18px;overflow:hidden;border:3px solid #1d1a22;background:#2b2145}
 #krsvg,.krs{position:absolute;inset:0;width:100%;height:100%;display:block}
 .krscr{position:absolute;left:18%;top:6.579%;width:64%;height:47.368%;display:grid;overflow:auto}
@@ -2021,6 +2059,17 @@ function sfx(kind){if(!S.opt.sfx)return;try{AC=AC||new(window.AudioContext||wind
   else if(kind==='near'){tone(392,0,.2,'sine',.1);tone(440,.1,.22,'sine',.08)}
   else{tone(233.08,0,.18,'sine',.11);tone(196,.11,.26,'sine',.1)}}catch(e){}}
 
+function krSnd(kind){if(!S.opt.sfx)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const t=AC.currentTime,out=AC.destination;
+  const tone=(f,st,d,type,vol)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t+st);g.gain.setValueAtTime(.0001,t+st);g.gain.exponentialRampToValueAtTime(vol,t+st+.01);g.gain.exponentialRampToValueAtTime(.0001,t+st+d);o.connect(g);g.connect(out);o.start(t+st);o.stop(t+st+d+.05)};
+  const noise=(st,d,vol,fq,q=1)=>{const n=Math.floor(AC.sampleRate*d),b=AC.createBuffer(1,n,AC.sampleRate),x=b.getChannelData(0);for(let i=0;i<n;i++)x[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);
+    const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=fq;f.Q.value=q;g.gain.value=vol;s.connect(f);f.connect(g);g.connect(out);s.start(t+st)};
+  if(kind==='move')tone(1318.5,0,.05,'square',.03);
+  else if(kind==='open'){tone(880,0,.07,'square',.035);tone(1174.7,.06,.09,'square',.035)}
+  else if(kind==='pick'){tone(1567.98,0,.12,'sine',.12);tone(1046.5,.12,.3,'sine',.12)}
+  else if(kind==='start'){[523.25,659.25,783.99,1046.5,1318.5].forEach((f,i)=>tone(f,i*.07,.22,'triangle',.07))}
+  else if(kind==='clap'){for(let i=0;i<46;i++)noise(Math.random()*1.6,.05+Math.random()*.05,.5*Math.random()+.15,1100+Math.random()*1500,1.2);tone(1046.5,.1,.5,'triangle',.04);tone(1318.5,.2,.5,'triangle',.04)}
+  else if(kind==='ring'){for(let r=0;r<2;r++)for(let i=0;i<14;i++){tone(1250,r*.9+i*.04,.035,'square',.025);tone(1000,r*.9+i*.04+.02,.035,'square',.02)}}
+  else if(kind==='knock'){[0,.22].forEach(st=>{tone(130,st,.12,'sine',.35);noise(st,.06,.6,500,2)})}}catch(e){}}
 // ---------- Strecke ----------
 function prevMain(i){for(let j=i-1;j>=0;j--)if(!isSong(NODES[j]))return NODES[j];return null}
 // Jede Stufe ist von Anfang an offen, innerhalb einer Stufe geht es der Reihe nach
@@ -2036,7 +2085,7 @@ function header(){
   document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-current',b.dataset.v===tab?'page':'false'));
 }
 const footHTML=()=>`<footer class="foot"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="https://github.com/Vadimyoureditor/Japanisch100" target="_blank" rel="noopener">Quellcode</a></footer>`;
-function render(){header();const v=$('#view');v.innerHTML=(tab==='learn'?vLearn():tab==='train'?vTrain():tab==='cards'?vCards():tab==='song'?vSong():tab==='kana'?vKana():tab==='vids'?vidHTML():vWords())+footHTML();if(tab==='song'){animK();lyScroll();ytInit();ytSync();if((S.lyra||{})[SG])lrRoFill(SG);if(KR.sang===SG&&!KR.sc&&S.opt.krs){KR.sang='';krStart(krPick(Math.random()<.75?'sang':'post'))}}if(tab==='vids')vidMount();ytPlace();aumUI()}
+function render(){header();const v=$('#view');v.innerHTML=(tab==='learn'?vLearn():tab==='train'?vTrain():tab==='cards'?vCards():tab==='song'?vSong():tab==='kana'?vKana():tab==='vids'?vidHTML():vWords())+footHTML();if(tab==='song'){animK();lyScroll();ytInit();ytSync();if((S.lyra||{})[SG])lrRoFill(SG);if(KR.sang===SG&&!KR.sc&&S.opt.krs){KR.sang='';krStart(krPick(Math.random()<.75?'sang':'post'))}}if(tab==='vids')vidMount();ytPlace();aumUI();if(KA&&KA.room)rKA()}
 
 function stop(n,i,ci){
   const op=open(i),dn=!!S.done[n.id],cu=i===ci,sg=isSong(n);
@@ -2435,8 +2484,17 @@ const MOT={mic:'<rect x="40" y="14" width="20" height="36" rx="10" fill="#fff"/>
   bunny:'<ellipse cx="38" cy="26" rx="9" ry="22" fill="#fff"/><ellipse cx="62" cy="26" rx="9" ry="22" fill="#fff"/><circle cx="50" cy="62" r="24" fill="#fff"/><circle cx="41" cy="58" r="3" fill="#ff7fb6"/><circle cx="59" cy="58" r="3" fill="#ff7fb6"/>',
   heart:'<path d="M50 84C18 62 10 44 16 30c6-14 26-16 34 0 8-16 28-14 34 0 6 14-2 32-34 54z" fill="#fff"/><path d="M84 10l3 8 8 3-8 3-3 8-3-8-8-3 8-3zM14 66l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fff" opacity=".85"/>'};
 function covArt(sg){return `<span class="cart" style="--c1:${sg.c[0]};--c2:${sg.c[1]}">${COVU[sg.id]?`<img src="${COVU[sg.id]}" alt="">`:`<svg class="mot" viewBox="0 0 100 100" aria-hidden="true">${MOT[sg.m]||''}</svg>`}<span class="pvb" aria-hidden="true"><i></i><i></i><i></i></span><span class="cjp jp${sg.jp.length>9?' long':''}">${esc(sg.jp)}</span>${sg.jp.toLowerCase()===sg.t.toLowerCase()?'':`<span class="cen">${esc(sg.t)}</span>`}</span>`}
+// Liednummer wie am Karaoke-Gerät
+const sgNo=id=>{const i=SONGS.findIndex(x=>x.id===id);return String(1000+(i+1)*1379%9000).padStart(4,'0')+'-'+String(11+i*13%89).padStart(2,'0')};
 function covTile(sg){const ids=SW[sg.id],n=ids.filter(id=>S.cards[id]).length;
-  return `<button class="cov" data-act="sgsel" data-v="${sg.id}" aria-pressed="${SG===sg.id}">${covArt(sg)}${HASF[sg.id]?'':'<span class="cno">Vorschau mit eigener Datei</span>'}<span class="ctt"><b>${esc(sg.t)}</b><small>${esc(sg.ar)}${sg.yr?' · '+sg.yr:''}</small><small>${n} von ${ids.length} Wörtern${HASF[sg.id]?' · Datei da':''}</small></span></button>`}
+  return `<button class="cov" data-act="sgsel" data-v="${sg.id}" aria-pressed="${SG===sg.id}"><span class="kmno">${sgNo(sg.id)}</span>${covArt(sg)}<span class="ctt"><b><span class="jp">${esc(sg.jp)}</span>${sg.jp.toLowerCase()===sg.t.toLowerCase()?'':` <i>${esc(sg.t)}</i>`}</b><small>${esc(sg.ar)}${sg.yr?' · '+sg.yr:''}${HASF[sg.id]?' · Datei da':''}</small></span><span class="kmw" title="Song-Wörter gelernt">${n}/${ids.length}</span></button>`}
+const KRT={menu:true,intro:'',t:0};window.__tvm=on=>{KRT.menu=on!==false;if(tab==='song')ytSecUI()};
+function tvMenuHTML(){const d=new Date(),hm=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+  return `<div class="krmenu" id="krmenu"><div class="kmh"><b class="jp">♪ 曲を選ぶ</b><span>Song wählen</span><time>${hm}</time></div><div class="covs kmlst" id="covs">${SONGS.map(covTile).join('')}</div>
+  <div class="kmf"><span class="jp">予約 ▶</span><span class="kmtk">${esc(curS().jp)} · ${esc(curS().t)}</span><button class="kmb" data-act="tvm" data-v="0">戻る · Zurück</button></div></div>`}
+// Kurze Titelkarte, wenn ein Lied startet (wie am Gerät)
+function tvIntroHTML(){if(!KRT.intro||KRT.intro!==SG)return '';const left=2600-(Date.now()-KRT.t);if(left<=0)return '';const sg=curS();
+  return `<div class="krint" style="animation-delay:${-(2600-left)}ms"><span class="kino">${sgNo(SG)}</span><b class="jp">${esc(sg.jp)}</b><span>${esc(sg.t)}</span><small>歌 · ${esc(sg.ar)}</small></div>`}
 function covRefresh(){const g=$('#covs');if(g)g.innerHTML=SONGS.map(covTile).join('')}
 // Vorschau beim Drüberfahren: spielt ab etwa einem Drittel der eigenen Datei, mit sanftem Ein- und Ausblenden
 const PV=new Audio();PV.preload='auto';let pvSid='',pvFade=0;
@@ -2452,13 +2510,19 @@ document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;co
 document.addEventListener('pointerout',e=>{const c=e.target.closest&&e.target.closest('.cov');if(c&&!c.contains(e.relatedTarget)&&pvSid===c.dataset.v)pvStop()});
 // Erst die eigene Datei holen, dann genau einmal neu aufbauen und ohne Animation scrollen.
 // (Vorher: zwei Neuaufbauten, der zweite mitten in einer weichen Scroll-Animation, dadurch sprang die Seite.)
-async function selSong(v){if(!SGI[v])return;pvStop();if(v===SG){const d=$('#sgd');if(d)d.scrollIntoView({block:'start'});return}
+async function selSong(v){if(!SGI[v])return;pvStop();if(KA&&KA.room)kaClose();const fromTV=!!$('#krmenu');
+  if(fromTV){KRT.menu=false;KRT.intro=v;KRT.t=Date.now();krSnd('pick')}
+  if(v===SG){if(fromTV){ytSecUI();tvPlay()}else{const d=$('#sgd');if(d)d.scrollIntoView({block:'start'})}return}
   auStop();SG=v;S.opt.song=v;save();LY=null;ySync=null;lyCur=-1;lyEdit=false;lyDel=false;instMem=null;
   document.querySelectorAll('.cov').forEach(c=>c.setAttribute('aria-pressed',c.dataset.v===v));
   const s0=auSeq,x=await idbGet(fk('song',v));if(SG!==v)return;
   if(auSeq===s0){setSong(x&&x.blob?x.blob:null,x&&x.name||'Eigene Datei');if(x&&x.blob)HASF[v]=x.name||'Eigene Datei'}
   if(tab!=='song'||L||C||K||KA)return;
-  render();const d=$('#sgd');if(d&&d.getBoundingClientRect().top>innerHeight*.6)d.scrollIntoView({block:'start'})}
+  render();if(fromTV){tvPlay();return}const d=$('#sgd');if(d&&d.getBoundingClientRect().top>innerHeight*.6)d.scrollIntoView({block:'start'})}
+// Aus dem Menü gewählt: das Lied startet gleich (Video, sonst die eigene Datei)
+function tvPlay(){setTimeout(()=>{if(tab!=='song'||KA)return;krSnd('start');
+  if(S.opt.ytok&&ytSt===2&&ytVid(SG)&&!auBlob){if(ytOn.sid!==SG||ytOn.kind!=='v')ytLoad(SG,'v',0,true);else try{YTP.playVideo()}catch(e){}}
+  else if(auURL&&AU.paused){AU.play().catch(()=>{})}},350)}
 function songLesson(sid){const sg=SGI[sid],ids=SW[sid],nw=ids.filter(id=>!S.cards[id]);
   if(nw.length)startNode({id:'q:'+sid+':'+ids.indexOf(nw[0]),t:'song',u:-1,ids:nw.slice(0,5),name:sg.t+': neue Wörter'});
   else startNode({id:'q:'+sid+':mix',t:'songrev',u:-1,ids:ids.slice(),name:sg.t+': Mix'})}
@@ -2475,7 +2539,7 @@ function vSong(){const sg=curS(),ids=SW[SG],baka=SG==='baka',sl=ids.filter(id=>S
   <text x="280" y="246" text-anchor="middle" fill="#fff" font-size="26" font-weight="800" font-family="Nunito,sans-serif">dame da ne</text>
   <rect x="64" y="280" width="432" height="6" rx="3" fill="#ffffff30"/><rect id="kp" x="64" y="280" width="0" height="6" rx="3" fill="#ff5fa8"/></svg>`;
   const cards=ids.map(id=>{const w=W[id],c=S.cards[id];return `<div class="ms" id="m-${id}">${canSpeak()?`<button class="say" data-act="say" data-v="${id}" data-de="1" aria-label="Vorlesen">${I.spk(20)}</button>`:''}<div class="k jp${sz(w.kana)}">${esc(w.kana)}</div><div class="r">${esc(w.ro)}</div><div class="d">${esc(w.de)}</div><div class="n">${esc(w.note||(w.kanji?'Mit Kanji: '+w.kanji:''))}${w.ex?`<span class="exs jp">${exJP(w)}</span><span class="exs">${esc(w.ex[2])}</span>`:''}</div><div class="st2">${c?'Gelernt · Fach '+c.b:'Noch neu'}</div></div>`}).join('');
-  return `<div class="wrap sgl"><div class="intro"><h1>Songs</h1></div><div class="covs" id="covs">${SONGS.map(covTile).join('')}</div>
+  return `<div class="wrap sgl"><div class="intro"><h1>Songs</h1></div>${ytSecHTML()}
   <details class="how etq"><summary>Karaoke in Japan: so läuft ein Abend</summary><ul>
    <li>Man singt in einem eigenen Raum (<span class="jp">カラオケボックス</span>, „karaoke bokkusu“) nur mit der eigenen Gruppe. Bezahlt wird pro Person und Zeit, Getränke bestellt man über das Telefon an der Wand oder das Tablet.</li>
    <li>Lieder wählt man am Tablet aus: <span class="jp">曲を入れる</span> „kyoku o ireru“ (ein Lied eintragen).</li>
@@ -2488,7 +2552,7 @@ function vSong(){const sg=curS(),ids=SW[SG],baka=SG==='baka',sl=ids.filter(id=>S
   <div class="sband" id="sgd" data-sg="${SG}"><div class="sh"><div class="ti2"><h1>${esc(sg.t)}</h1><p class="sgm"><span class="jp">${esc(sg.jp)}</span> · ${esc(sg.ar)}${sg.yr?' · '+sg.yr:''}</p><p>${esc(sg.info)}</p></div>
   <div class="pic">${baka?scr:`<div class="cbig">${covArt(sg)}</div>`}${playerHTML()}<div class="apx cvx"><button class="lnk" data-act="cvpick" title="Oder ein Bild mit Strg+V einfügen oder hierher ziehen">Eigenes Cover-Bild</button>${navigator.clipboard&&navigator.clipboard.read?'<button class="lnk" data-act="cvpaste">Bild einfügen</button>':''}${COVU[SG]?'<button class="lnk" data-act="cvclr">Cover zurücksetzen</button>':''}<input id="cvf" type="file" accept="image/*" hidden></div></div>
   <div class="ctl"><p><b>${sl} von ${ids.length}</b> Song-Wörtern gelernt</p>${baka?`<button class="btn song wide" data-act="song">${ns.t==='song'?esc(ns.name)+' starten':'Song-Mix üben'}</button>`:`<button class="btn song wide" data-act="sglearn">${ids.some(id=>!S.cards[id])?'Neue Song-Wörter lernen':'Song-Mix üben'}</button>`}<button class="btn ghost wide" data-act="cards" data-v="song" ${sl?'':'disabled'}>Song-Karten wiederholen</button>${kabHTML()}<button class="btn ghost wide" data-act="readSong">Alle Song-Wörter vorlesen</button><p class="muted" style="font-size:15px">Tipp: ${esc(sg.tip)}</p></div></div></div>
-  ${ytSecHTML()}<div class="wrap">${lySection()}<h2>Alle Song-Wörter</h2><div class="mg">${cards}</div></div>`}
+  <div class="wrap">${lySection()}<h2>Alle Song-Wörter</h2><div class="mg">${cards}</div></div>`}
 let kRaf=0;
 // ---------- Karaoke ----------
 // Original und Instrumental laufen immer gleichzeitig und samplegenau nebeneinander.
@@ -2497,7 +2561,9 @@ let KA=null,kaRaf=0,instMem=null;
 const KMODES=[['v','Mit Gesang'],['l','Gesang leise'],['i','Instrumental']];
 const KGAIN={v:[1,0],l:[.22,1],i:[0,1]};
 async function startKA(){readStop();auStop();pvStop();try{speechSynthesis.cancel()}catch(e){}
-  KA={load:true,mode:S.opt.kmode||'v',off:0,playing:false,src:[],idx:-2,man:0,err:''};$('#ov').hidden=false;rKA();
+  const room=tab==='song'&&!!$('#kroom')&&!L&&!C&&!K;
+  KA={load:true,mode:S.opt.kmode||'v',off:0,playing:false,src:[],idx:-2,man:0,err:'',room};
+  if(room){KRT.menu=false;ytSecUI();const r=$('#kroom');if(r&&r.scrollIntoView)r.scrollIntoView({block:'nearest',behavior:'smooth'})}else $('#ov').hidden=false;rKA();
   if(!auBlob){const v=await idbGet(fk('song'));if(v&&v.blob)auBlob=v.blob}
   if(!KA)return;if(!auBlob){if(ytVid()&&ytSt!==3&&S.opt.ytok){kaYT();return}KA.load=false;rKA();return}
   ytPause();await kaPrepare()}
@@ -2531,7 +2597,7 @@ function kaStart(){const k=KA,c=k.ctx,t=c.currentTime+.04;if(k.off>=kaDur()-.05)
     hp.type='highpass';hp.frequency.value=150;lp.type='lowpass';lp.frequency.value=150;
     sv.connect(sp);sp.connect(side,0);sp.connect(inv,1);inv.connect(side);side.connect(hp);hp.connect(k.gI);sv.connect(lp);lp.connect(k.gI)}
   sv.start(t,k.off);k.t0=t;k.src=out;k.playing=true;
-  sv.onended=()=>{if(KA===k&&k.src[0]===sv&&k.playing&&kaPos()>=kaDur()-.3){kaHalt();k.off=0;rKA()}}}
+  sv.onended=()=>{if(KA===k&&k.src[0]===sv&&k.playing&&kaPos()>=kaDur()-.3){kaHalt();k.off=0;rKA();if(k.room)kaFinish()}}}
 function kaHalt(){const k=KA;if(!k)return;if(k.yt){ytPause();k.playing=false;return}k.off=kaPos();for(const x of k.src){x.onended=null;try{x.stop()}catch(e){}try{x.disconnect()}catch(e){}}k.src=[];k.playing=false}
 function kaPlay(){pvStop();const k=KA;if(k&&k.yt){if(ytSt!==2||ytErr[SG+':'+ytOn.kind])return;if(ytPlaying())YTP.pauseVideo();else YTP.playVideo();return}if(!k||!k.bufV)return;if(k.playing){kaHalt();rKA();return}try{k.ctx.resume()}catch(e){}kaStart();rKA()}
 function kaSeek(t){const k=KA;if(k&&k.yt){if(ytSt!==2)return;YTP.seekTo(Math.max(0,t-ytOfs()+(ytOn.kind==='i'?ytIo():0)),true);setTimeout(()=>kaPaint(true),80);return}if(!k||!k.bufV)return;const was=k.playing;if(was)kaHalt();k.off=Math.max(0,Math.min(kaDur()-.05,t));if(was)kaStart();kaPaint(true)}
@@ -2558,7 +2624,20 @@ function kaCtl(){const k=KA,d=kaDur(),c=kaPos(),ci=kaCanI();
     <p class="kam">${src}</p>
     <div class="apx">${lyTimed()?`<button class="lnk" data-act="kaloop" aria-pressed="${!!k.loop}">${k.loop?'Wiederholung beenden':'Zeile wiederholen'}</button>`:''}${lyTimed()||!lyLines().length?'':'<button class="lnk" data-act="kaman" data-v="-1">Vorherige Zeile</button><button class="lnk" data-act="kaman" data-v="1">Nächste Zeile</button>'}${k.yt?`<span class="kofs">Untertitel <button class="ofb" data-act="yofs" data-v="0.2" aria-label="Untertitel früher">− früher</button> <b id="yofv">${fmtOfs(ytOfs())}</b> <button class="ofb" data-act="yofs" data-v="-0.2" aria-label="Untertitel später">später +</button></span>${ytInst()?`<span class="kofs">Instrumental-Video <button class="ofb" data-act="yio" data-v="-0.5" aria-label="Instrumental-Video früher">− früher</button> <b>${fmtOfs(ytIo())}</b> <button class="ofb" data-act="yio" data-v="0.5" aria-label="Instrumental-Video später">später +</button></span>`:''}`:`<button class="lnk" data-act="kainst">${k.bufI?'Andere Instrumental-Datei':'Instrumental-Datei wählen'}</button>`}${k.bufI?`<button class="lnk" data-act="kainx">Instrumental-Datei entfernen</button><span class="kofs">Versatz <button class="lnk" data-act="kaofs" data-v="-0.1" aria-label="Instrumental früher">−0,1 s</button> <b>${(S.opt.kofs||0)>=0?'+':''}${(S.opt.kofs||0).toFixed(1).replace('.',',')} s</b> <button class="lnk" data-act="kaofs" data-v="0.1" aria-label="Instrumental später">+0,1 s</button></span>`:''}</div>
     <input id="kaf" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac" hidden></div>`}
-function rKA(){const ov=$('#ov');if(!KA)return;const k=KA;let body;
+// Karaoke im Raum: Liedzeilen im Fernseher, Steuerung darunter
+function rKAroom(){const k=KA,want=k.yt||k.load?'yt':'file',r=$('#kroom');if(!r){kaClose();return}if(r.dataset.ka!==want)return ytSecUI();
+  const tv=$('#krtv'),c=$('#krka');if(!tv||!c)return;const ye=k.yt?ytErr[SG+':'+(k.mode==='i'?'i':'v')]:0;let lyr='',ctl='';
+  if(k.load)lyr='<div class="kae"><p>Song wird geladen …</p></div>';
+  else if(k.yt){lyr=ye?`<div class="kae"><p>${esc(ytErrTxt(ye))}</p></div>`:`<div class="kab" id="kab">${kaLines()}</div>`;ctl=kaCtl()}
+  else if(!auBlob)ctl=`<div class="kae"><p>Für den Karaoke-Modus brauchst du den Song als Datei${ytSt===3?' oder die App als Webseite':''}.</p><div class="apx first">${ytVid()&&!S.opt.ytok&&ytSt!==3?'<button class="btn song" data-act="ytok">YouTube-Video laden</button>':''}<button class="btn ${ytVid()&&!S.opt.ytok&&ytSt!==3?'ghost':'song'}" data-act="kasong">Song-Datei wählen</button></div><input id="kaf2" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac" hidden></div>`;
+  else if(k.err&&!k.bufV)ctl=`<div class="kae"><p>${esc(k.err)}</p></div>`;
+  else{lyr=`<div class="kab" id="kab">${kaLines()}</div>`;ctl=(k.err?`<p class="kam kerr">${esc(k.err)}</p>`:'')+kaCtl()}
+  tv.innerHTML=lyr;tv.hidden=!lyr;tv.classList.toggle('full',want==='file');
+  c.innerHTML=`<div class="krka"><div class="krkh"><b>Karaoke · <span class="jp">${esc(curS().jp)}</span></b><button class="btn ghost" data-act="kaend">Karaoke beenden</button></div>${ctl}</div>`;
+  k.idx=kaIdx(kaPos());ytPlace();krPaint()}
+// Lied im Karaoke zu Ende: Applaus, dann zurück in den Raum (dort kommt eine Szene)
+function kaFinish(){const k=KA;if(!k||!k.room||k.fin)return;k.fin=true;krSnd('clap');setTimeout(()=>{if(KA===k){kaClose();if(tab==='song'&&!L&&!C&&!K)render()}},1900)}
+function rKA(){const ov=$('#ov');if(!KA)return;const k=KA;if(k.room)return rKAroom();let body;
   const ye=k.yt?ytErr[SG+':'+(k.mode==='i'?'i':'v')]:0;
   if(k.load)body=`<div class="kae"><p>Song wird geladen …</p></div>`;
   else if(k.yt)body=`<div class="ytslot ytk" data-sid="${SG}"${ye?' data-off="1"':''}>${ye?`<div class="yte"><p>${esc(ytErrTxt(ye))}</p></div>`:'<div class="yte"><p>Video wird geladen …</p></div>'}</div><div class="kab" id="kab">${kaLines()}</div>${kaCtl()}`;
@@ -2820,7 +2899,7 @@ function ytLoad(sid,kind='v',start=0,play=false){if(ytSt!==2)return;const v=kind
   const t=$('#ytbt');if(t)t.textContent=(SGI[sid]||curS()).t}
 function ytState(x){const pl=x===1||x===3;
   if(x===1){auStop();readStop();try{speechSynthesis.cancel()}catch(e){}pvStop();ytMiniOff=false;ytTick()}
-  krPaint();if(x===0&&ytOn.sid===SG&&!KA)setTimeout(krSongEnd,400);
+  krPaint();if(x===0&&ytOn.sid===SG&&!KA)setTimeout(krSongEnd,400);if(x===0&&KA&&KA.room&&KA.yt)kaFinish();
   if(KA&&KA.yt){KA.playing=pl;const b=document.querySelector('[data-act=kaplay]');if(b){b.innerHTML=pl?IC_PAUSE:IC_PLAY;b.setAttribute('aria-label',pl?'Pausieren':'Abspielen')}if(!pl)kaPaint(true)}
   ytPlace()}
 function ytTick(){cancelAnimationFrame(ytRaf);const f=()=>{if(ytSt!==2)return;ysubPaint(false);if(ytPlaying())ytRaf=requestAnimationFrame(f)};ytRaf=requestAnimationFrame(f)}
@@ -2829,7 +2908,7 @@ function ytPlace(){const b=$('#ytbox');if(!b)return;const ovOpen=!$('#ov').hidde
   const slot=ovOpen?$('#ov .ytslot'):(tab==='song'?$('#view .ytslot'):null);
   if(slot&&ytSt===2&&slot.dataset.sid===ytOn.sid&&!slot.dataset.off){const q=slot.getBoundingClientRect(),vr=ovOpen?{top:0,bottom:innerHeight}:$('#view').getBoundingClientRect();
     const top=Math.max(0,vr.top-q.top),bot=Math.max(0,q.bottom-vr.bottom);
-    if(q.height>0&&top<q.height*.6&&bot<q.height*.6){b.className='ytbox dock';b.style.cssText=`left:${q.left}px;top:${q.top}px;width:${q.width}px;height:${q.height}px;clip-path:inset(${top}px 0 ${bot}px 0 round ${slot.closest('.kroom')?4:16}px)`;return}}
+    if(q.height>0&&(tab==='song'&&!ovOpen?true:top<q.height*.6&&bot<q.height*.6)){b.className='ytbox dock';b.style.cssText=`left:${q.left}px;top:${q.top}px;width:${q.width}px;height:${q.height}px;clip-path:inset(${top}px 0 ${bot}px 0 round ${slot.closest('.kroom')?4:16}px)`;return}}
   const x=ytS(),act=x===1||x===3||(x===2&&ytTime()>.5);
   if(ovOpen&&!slot){if(act)ytPause();b.className='ytbox park';b.style.cssText='';return}
   if(act&&!ytMiniOff){b.className='ytbox mini';b.style.cssText='';const t=$('#ytbt');if(t)t.textContent=(SGI[ytOn.sid]||curS()).t;return}
@@ -2840,11 +2919,11 @@ $('#view').addEventListener('scroll',ytPlaceSoon,{passive:true});window.addEvent
 function ytSync(){if(ytSt===2&&ytOn.sid!==SG&&ytVid(SG)&&!ytPlaying()){ytLoad(SG,'v',0,false);ytSecUI()}}
 // Untertitel unter dem Video
 function ysubHTML(){const ls=lyLines();
-  if(!ls.length)return '<p class="ysh">Noch kein Liedtext</p>';
-  if(!lyTimed())return '<p class="ysh">Untertitel haben noch keine Zeiten</p>';
+  if(!ls.length||!lyTimed())return '';
   const pos=ytTimeM()+ytOfs();let i=-1;ls.forEach((l,j)=>{if(l.t<=pos+.05)i=j});ysubI=i;
   const l=ls[i],n=ls.slice(i+1).find(x=>x.txt);
   return (l&&l.txt?`<p class="ys1 jp">${kaMark(l.txt)}</p>${l.ro?`<p class="ys2">${esc(l.ro)}</p>`:''}${l.de?`<p class="ys3">${esc(l.de)}</p>`:''}`:'<p class="ys1 wait">…</p>')+(n?`<p class="ysn jp">${esc(n.txt)}</p>`:'')}
+
 function ysubPaint(force){const e=$('#ysub');if(!e||!lyTimed())return;const ls=lyLines(),pos=ytTimeM()+ytOfs();let i=-1;ls.forEach((l,j)=>{if(l.t<=pos+.05)i=j});if(force||i!==ysubI)e.innerHTML=ysubHTML()}
 // Untertitel-Zeiten setzen: Video abspielen und bei jedem Zeilenanfang tippen
 const lrcT=t=>{const m=Math.floor(t/60),x=t-m*60;return String(m).padStart(2,'0')+':'+x.toFixed(2).padStart(5,'0')};
@@ -2958,7 +3037,7 @@ function krSVG(){const f=krFrame(),on=krPlaying();
   <rect width="1000" height="482" fill="#3d3063"/><rect y="440" width="1000" height="42" fill="#33285a"/><rect y="482" width="1000" height="280" fill="#2b2145"/>
   ${[[70,70],[128,104],[906,96],[966,58],[862,400]].map(([x,y])=>`<path d="M${x} ${y-9} L${x+7} ${y} L${x} ${y+9} L${x-7} ${y} Z" fill="#5a4a8f"/>`).join('')}
   ${krAlt(krBulbs(0),krBulbs(1))}
-  <rect x="168" y="36" width="664" height="402" rx="22" fill="#25212e" ${krSt(7)}/><rect x="178" y="48" width="644" height="364" rx="6" fill="#0d0b12"/><text x="500" y="431" class="krl">KARAOKE</text><circle cx="806" cy="425" r="5" fill="${on?'#5ef08a':'#ff5a7a'}"/>
+  <rect x="168" y="36" width="664" height="402" rx="22" fill="#25212e" ${krSt(7)}/><rect x="178" y="48" width="644" height="364" rx="6" fill="#0d0b12"/><circle cx="806" cy="425" r="5" fill="${on?'#5ef08a':'#ff5a7a'}"/>
   ${krDoor(f)}${krPhone(f.phone)}
   <rect x="150" y="522" width="700" height="190" rx="46" fill="#d4485f" ${krSt(6)}/><rect x="108" y="602" width="84" height="160" rx="32" fill="#c03a52" ${krSt(6)}/><rect x="808" y="602" width="84" height="160" rx="32" fill="#c03a52" ${krSt(6)}/>
   ${krFig('a',f.a)}${krFig('c',f.c)}${krFig('p',f.p)}${krTable(f)}${krBalloon(f)}${f.flash?'<rect width="1000" height="760" fill="#fff" opacity=".9"/>':''}</svg>`}
@@ -3004,6 +3083,7 @@ function krVar(id,k,n){const key=id+':'+k,last=(S.krl||{})[key];let b=KR.bag[key
   const v=b.pop();S.krl=Object.assign(S.krl||{},{[key]:v});return v}
 function krStart(sc,then){if(!sc||tab!=='song'||!$('#kroom')){if(then)then();return}
   const vs=KSV[sc.id];KR.q=vs?vs.q[krVar(sc.id,'q',vs.q.length)]:sc.q;KR.r=vs?vs.r[krVar(sc.id,'r',vs.r.length)]:sc.r;save();
+  if(sc.pre)krSnd(sc.pre==='ring'?'ring':'knock');
   Object.assign(KR,{sc,sid:SG,st:sc.pre?0:1,tries:0,hint:false,msg:'',me:'',then:then||null,fresh:true});KR.last=[sc.id,...KR.last].slice(0,5);krUI();
   const d=$('#krd');if(d&&d.scrollIntoView)d.scrollIntoView({block:'nearest',behavior:'smooth'})}
 function krDone(){const sc=KR.sc,then=KR.then;if(!sc)return;if(sc.id==='toilet')KR.away='a';if(sc.id==='back')KR.away='';
@@ -3019,7 +3099,7 @@ function krAskHTML(){const sc=KR.sc;if(!sc)return '<div id="krd" hidden></div>';
 function krPaint(){const r=$('#kroom');if(!r)return;r.classList.toggle('on',krPlaying());const g=$('#krsvg');if(g)g.innerHTML=krSVG();const u=$('#krbub');if(u)u.innerHTML=krBubHTML()}
 function krUI(){krPaint();
   const d=$('#krd');if(d){const v=(($('#krin')||{}).value)||'';d.outerHTML=krAskHTML();const i=$('#krin');if(i){i.value=v;if(KR.fresh){KR.fresh=false;try{i.focus({preventScroll:true})}catch(e){}}}}}
-const krRoom=main=>{if(KR.sc&&KR.sid!==SG){KR.sc=null;KR.then=null;KR.flash=false}return `<div class="kroom${krPlaying()?' on':''}" id="kroom"><div id="krsvg">${krSVG()}</div><div class="krscr">${main}</div><div id="krbub">${krBubHTML()}</div></div>${krAskHTML()}`};
+const krRoom=(main,ov='',menu='')=>{if(KR.sc&&KR.sid!==SG){KR.sc=null;KR.then=null;KR.flash=false}return `<div class="kroom${krPlaying()?' on':''}" id="kroom" data-ka="${KA&&KA.room?(KA.yt||KA.load?'yt':'file'):''}"><div id="krsvg">${krSVG()}</div><div class="krscr">${main}${ov}</div>${menu}<button class="krmb" data-act="tvm" aria-label="Song wählen"><span class="jp">♪ 曲を選ぶ</span></button><div id="krbub">${krBubHTML()}</div></div>${krAskHTML()}`};
 function krHit(inp,sc){const n=normR(inp);if(!n)return false;
   return sc.a.some(a=>{const c=a.replace(/[、。！？!?・\s]/g,''),v=[normR(c)];if(isKana(c))v.push(normR(k2r(c)));return v.some(x=>x&&n.includes(x))})}
 function krAnswer(t){const sc=KR.sc;if(!sc||KR.st!==1)return;t=String(t||'').trim();if(!t)return;
@@ -3038,18 +3118,20 @@ function krListen(){if(!SR||!KR.sc||KR.st!==1)return;if(krRec){try{krRec.stop()}
 window.__kr={KR,KSC,KSV,start:(id,st)=>{krStart(KSC.find(x=>x.id===id));if(st!=null){KR.st=st;krUI()}},ui:()=>krUI(),hit:(t,id)=>krHit(t,KSC.find(x=>x.id===id))};
 // Song zu Ende (Video oder eigene Datei): eine kleine Szene im Raum
 function krSongEnd(){if(!S.opt.krs||tab!=='song'||KR.sc||L||C||K||KA||RV)return;
-  let sc;if(KR.just===SG){KR.just='';sc=KSC.find(s=>s.id==='how')}else sc=krPick('post');krStart(sc)}
+  let sc;if(KR.just===SG){KR.just='';sc=KSC.find(s=>s.id==='how')}else sc=krPick('post');if(!sc.pre)krSnd('clap');krStart(sc)}
 
 function ytSecHTML(){const v=ytVid(),e=ytErr[SG+':v'];let main;
   if(v&&!S.opt.ytok)main=`<div class="ytoff ycon"><p><b>YouTube-Video laden?</b> Dabei gehen Daten wie deine IP-Adresse an YouTube (Google). <a href="datenschutz.html#youtube" target="_blank" rel="noopener">Datenschutz</a></p><button class="btn song" data-act="ytok">Video laden</button></div>`;
   else if(ytSt===3)main=`<div class="ytoff"><p>Video läuft nur auf der Webseite: <a href="${PAGES}" target="_blank" rel="noopener">${PAGES.replace('https://','').replace(/\/$/,'')}</a></p>${v?`<a class="btn song" href="https://www.youtube.com/watch?v=${v}" target="_blank" rel="noopener">Video auf YouTube öffnen</a>`:''}</div>`;
   else if(!v)main=`<div class="ytoff"><p>Noch kein Video</p><a class="btn ghost" href="${ytU()}" target="_blank" rel="noopener">Auf YouTube suchen</a></div>`;
   else main=`<div class="ytslot" data-sid="${SG}"${e?' data-off="1"':''}>${e?`<div class="yte"><p>${esc(ytErrTxt(e))}</p><a class="btn ghost" href="${ytU()}" target="_blank" rel="noopener">Andere Version suchen</a></div>`:ytSt===2&&ytOn.sid!==SG?'<div class="yte"><button class="btn song" data-act="ythere">Video zu diesem Song laden</button></div>':'<div class="yte"><p>Video wird geladen …</p></div>'}</div>`;
-  const sub=!v||ytSt===3||!S.opt.ytok?'':ySync?ysyncHTML():`<div class="ysub" id="ysub" aria-live="off">${ysubHTML()}</div>`;
-  const tools=!v||ytSt===3||!S.opt.ytok||ySync?'':`<div class="ytt"><span>Untertitel <button class="ofb" data-act="yofs" data-v="0.2" aria-label="Untertitel früher">− früher</button> <b id="yofv">${fmtOfs(ytOfs())}</b> <button class="ofb" data-act="yofs" data-v="-0.2" aria-label="Untertitel später">später +</button></span>${lyrOf().trim()?'<button class="lnk" data-act="ysync">Untertitel-Zeiten setzen</button>':''}</div>`;
+  const sub=!v||ytSt===3||!S.opt.ytok?'':ySync?ysyncHTML():'';
+  if(KA&&KA.room&&!KA.yt&&!KA.load)main=`<div class="krkbg"><span>${sgNo(SG)}</span><b class="jp">${esc(curS().jp)}</b></div>`;
+  const tools=!v||ytSt===3||!S.opt.ytok||ySync||(KA&&KA.room)?'':`<div class="ytt"><span>Untertitel <button class="ofb" data-act="yofs" data-v="0.2" aria-label="Untertitel früher">− früher</button> <b id="yofv">${fmtOfs(ytOfs())}</b> <button class="ofb" data-act="yofs" data-v="-0.2" aria-label="Untertitel später">später +</button></span>${lyrOf().trim()?'<button class="lnk" data-act="ysync">Untertitel-Zeiten setzen</button>':''}</div>`;
   const links=`<details class="ytl"><summary>Video ändern</summary><label>YouTube-Link<input class="in" data-ytl="v" value="${v?'https://youtu.be/'+v:''}" placeholder="https://www.youtube.com/watch?v=…" spellcheck="false" autocomplete="off"></label><label>Instrumental- oder Karaoke-Version (optional, für den Karaoke-Modus)<input class="in" data-ytl="i" value="${ytInst()?'https://youtu.be/'+ytInst():''}" placeholder="Link zur Version ohne Gesang" spellcheck="false" autocomplete="off"></label>${YTN[SG]&&ytInst()===YTI[SG]?`<p class="muted">${esc(YTN[SG])}</p>`:''}<p class="muted">${(YTD[SG]&&ytVid()!==YTD[SG])||(YTI[SG]&&ytInst()!==YTI[SG])?' <button class="lnk" data-act="ytdef">Vorgeschlagene Videos wiederherstellen</button>':''}</p></details>`;
-  return `<section class="wrap ytsec" id="ytsec"><h2>Video mit Untertiteln</h2>${krRoom(main)}${auBlob?'':lrPanel()}${sub}${tools}${links}</section>`}
-function ytSecUI(open){const e=$('#ytsec');if(!e)return;const o=open||(e.querySelector('.ytl')||{}).open;e.outerHTML=ytSecHTML();if(o){const d=$('#ytsec .ytl');if(d)d.open=true}ytPlace()}
+  const menu=KRT.menu&&!(KA&&KA.room)?tvMenuHTML():'',ov=`${tvIntroHTML()}<div class="ysub krsub" id="ysub" aria-live="off"${!v||ytSt===3||!S.opt.ytok||ySync||(KA&&KA.room)||!lyTimed()?' hidden':''}>${lyTimed()?ysubHTML():''}</div><div class="krtv" id="krtv" hidden></div>`;
+  return `<section class="ytsec" id="ytsec">${krRoom(main,ov,menu)}<div id="krka"></div>${auBlob?'':lrPanel()}${sub}${tools}${links}</section>`}
+function ytSecUI(open){const e=$('#ytsec');if(!e)return;const o=open||(e.querySelector('.ytl')||{}).open;e.outerHTML=ytSecHTML();if(o){const d=$('#ytsec .ytl');if(d)d.open=true}ytPlace();if(KA&&KA.room)rKA()}
 // ---------- Song anhören ----------
 // Der Song ist nicht Teil der App (Rechte bei SEGA): YouTube-Link oder eigene Datei, die nur im Browser bleibt.
 const ytU=(x='')=>'https://www.youtube.com/results?search_query='+encodeURIComponent(curS().q+x);
@@ -3288,7 +3370,7 @@ function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeou
 
 // ---------- Aktionen ----------
 const A={
-  tab:v=>{readStop();pvStop();if(L||C||K)closeOv();tab=v;render();$('#view').scrollTop=0;uiSet()},
+  tab:v=>{readStop();pvStop();if(KA&&KA.room)kaClose();if(L||C||K)closeOv();tab=v;render();$('#view').scrollTop=0;uiSet()},
   node:v=>{const i=NODES.findIndex(n=>n.id===v);if(!open(i)){toast('Schließe zuerst die Lektion davor ab.');return}startNode(NODES[i])},
   go:v=>{const n=NODES.find(x=>x.id===v);L=null;startNode(n)},
   tier:v=>{S.lt=+v;save();render();$('#view').scrollTop=0},
@@ -3326,6 +3408,8 @@ const A={
   aumplay:()=>{if(!auURL)return;if(AU.paused){ytPause();AU.play().catch(()=>{})}else AU.pause()},aumgo:()=>A.tab('song'),aumx:()=>{aumOff=true;AU.pause();aumUI()},
   cvpick:()=>{const i=$('#cvf');if(i){i.value='';i.click()}},
   cvclr:()=>{idbSet('cov:'+SG,null);if(COVU[SG])URL.revokeObjectURL(COVU[SG]);delete COVU[SG];render()},
+  kaend:()=>{kaClose();render()},
+  tvm:v=>{if(KA&&KA.room)return;KRT.menu=v==='0'?false:!KRT.menu;krSnd(KRT.menu?'open':'move');ytSecUI();if(KRT.menu){const f=$('#krmenu .cov[aria-pressed=true]');if(f)try{f.focus({preventScroll:true})}catch(e){}}},
   kara:()=>{if(!heard(SG))return toast('Hör den Song erst einmal ganz an.');if(S.opt.krs&&!KR.sc&&Math.random()<.6&&$('#kroom'))return krStart(krPick('pre'),startKA);startKA()},
   vq:v=>vqStart(v),vqsel:v=>{if(!VQ||VQ.chk)return;VQ.sel=+v;rVQ()},vqstay:()=>{if(VQ){VQ.quit=false;rVQ()}},vqagain:()=>{if(VQ)vqStart(VQ.id)},
   vqquit:()=>{if(!VQ||VQ.end||(VQ.i===0&&!VQ.chk))return closeOv();VQ.quit=true;rVQ()},
@@ -3427,6 +3511,8 @@ document.addEventListener('input',e=>{if(e.target.id==='vqi'&&VQ){VQ.typed=e.tar
 // Im Karaoke-Modus steuert die Leertaste immer Abspielen/Pause, nicht den zuletzt angetippten Knopf
 document.addEventListener('keyup',e=>{if(KA&&e.key===' '&&e.target.tagName==='BUTTON')e.preventDefault()});
 document.addEventListener('keydown',e=>{
+  if((e.key==='ArrowDown'||e.key==='ArrowUp')&&e.target.closest&&e.target.closest('#krmenu .cov')){const ls=[...document.querySelectorAll('#krmenu .cov')],i=ls.indexOf(e.target),n=ls[(i+(e.key==='ArrowDown'?1:-1)+ls.length)%ls.length];e.preventDefault();n.focus();n.scrollIntoView({block:'nearest'});krSnd('move');return}
+  if(e.key==='Escape'&&KRT.menu&&$('#krmenu')&&!KA){A.tvm('0');return}
   if(VQ&&!$('#ov').hidden){if(e.key==='Escape'){closeOv();return}if(/^[1-4]$/.test(e.key)&&e.target.tagName!=='INPUT'&&!VQ.chk&&!VQ.end&&!VQ.quit){const it=VQ.items[VQ.i];if(it.opts&&it.opts[+e.key-1]){A.vqsel(+e.key-1);return}}
   if(e.key==='Enter'&&e.target.tagName!=='BUTTON'&&!VQ.end&&!VQ.quit){e.preventDefault();VQ.chk?A.vqnext():A.vqchk();return}}
   if(e.key==='Enter'&&e.target&&e.target.id==='krin'){e.preventDefault();A.krok();return}

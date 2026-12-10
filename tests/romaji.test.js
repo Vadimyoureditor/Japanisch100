@@ -42,7 +42,7 @@ const CASES = [
   (r.ro || []).forEach((ro, i) => ok(ro.replace(/ /g, '') === CASES[i][1].replace(/ /g, ''), `${CASES[i][0]} → ${CASES[i][1]}`, ro));
   // In der App: erkannter Text ohne Lesehilfe bekommt sie beim Öffnen des Songs (ausgedachter Testtext)
   await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('jp100.v1') || '{}'); s.lyrs = { baka: '[00:01.00]子供ね\n[00:03.00]ちょっと待って' }; s.lyra = { baka: 1 }; s.heard = { baka: 1 }; localStorage.setItem('jp100.v1', JSON.stringify(s)); });
-  await p.reload(); await p.click('.tab[data-v=song]'); await p.click('.cov[data-v=baka]');
+  await p.reload(); await p.click('.tab[data-v=song]'); await p.evaluate(()=>__tvm(true));await p.click('.cov[data-v=baka]');
   await p.waitForFunction(() => / \| /.test((JSON.parse(localStorage.getItem('jp100.v1')).lyrs || {}).baka || ''), null, { timeout: 60000 }).catch(() => {});
   const ly = await p.evaluate(() => JSON.parse(localStorage.getItem('jp100.v1')).lyrs.baka);
   ok(ly.replace(/ /g, '') === '[00:01.00]子供ね|kodomone\n[00:03.00]ちょっと待って|chottomatte', 'App ergänzt Romaji im gespeicherten Liedtext', ly);

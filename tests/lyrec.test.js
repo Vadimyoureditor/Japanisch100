@@ -89,7 +89,7 @@ async function openSong(b, opt = {}) {
   if (opt.state) await p.addInitScript(s => { if (!sessionStorage.getItem('__init')) { localStorage.setItem('jp100.v1', s); sessionStorage.setItem('__init', 1); } }, JSON.stringify(opt.state));
   await p.goto(URL);
   await p.click('.tab[data-v=song]');
-  await p.click('.cov[data-v=baka]'); await p.waitForSelector('#sgd[data-sg=baka]');
+  await p.evaluate(()=>__tvm(true));await p.click('.cov[data-v=baka]'); await p.waitForSelector('#sgd[data-sg=baka]');
   return { ctx, p, errs };
 }
 
@@ -131,7 +131,7 @@ async function flow(b) {
   // Abbrechen mitten in Fenster 2, danach neu starten durch Abspielen
   await p.click('#apl [data-act=aplay]');
   await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('jp100.v1')); delete s.lyrp; localStorage.setItem('jp100.v1', JSON.stringify(s)); });
-  await p.reload(); await p.click('.cov[data-v=baka]'); await p.waitForSelector('#sgd[data-sg=baka]'); await p.waitForTimeout(400);
+  await p.reload(); await p.evaluate(()=>__tvm(true));await p.click('.cov[data-v=baka]'); await p.waitForSelector('#sgd[data-sg=baka]'); await p.waitForTimeout(400);
   await p.evaluate(() => { window.__lrTerm = false; window.__lrDl = 10; window.__lrDelay = 400; window.__lrSegs = [[{ t0: 1, t1: 3, text: 'こどもね' }], [], []]; });
   await p.click('#apl [data-act=aplay]');
   await p.waitForFunction(() => /Untertitel entstehen … 60 %/.test(document.querySelector('#lrp').textContent));
@@ -155,7 +155,7 @@ async function flow(b) {
   await p.evaluate(() => { window.__lrFail = false; window.__lrDelay = 300; window.__lrSegs = [[{ t0: 1, t1: 3, text: 'こどもね' }], [], []]; });
   await p.click('#apl [data-act=aplay]'); await p.click('#apl [data-act=aplay]');
   await p.waitForFunction(() => /Untertitel entstehen … [4-9]/.test(document.querySelector('#lrp').textContent));
-  await p.click('.cov[data-v=lsw]'); await p.waitForSelector('#sgd[data-sg=lsw]');
+  await p.evaluate(()=>__tvm(true));await p.click('.cov[data-v=lsw]'); await p.waitForSelector('#sgd[data-sg=lsw]');
   await p.waitForFunction(() => /子供ね/.test((JSON.parse(localStorage.getItem('jp100.v1')).lyrp || {}).baka || ''));
   ok(!(await p.evaluate(() => JSON.parse(localStorage.getItem('jp100.v1')).lyrp || {})).lsw, 'Song gewechselt: Ergebnis landet beim Start-Song');
   ok(!errs.length, 'keine Fehler auf der Seite (Ablauf)', JSON.stringify(errs));
@@ -179,7 +179,7 @@ async function listen(b) {
   await p.waitForTimeout(300);
   ok((await LS(p)).baka === '[00:01.00]子供ね' && (await p.$$('.lyl')).length === 1, 'Jetzt sind die Untertitel da', (await LS(p)).baka);
   ok(!!(await p.$('[data-act=lyfix]')), '„Korrigieren“ ist da');
-  await p.reload(); await p.click('.cov[data-v=baka]'); await p.waitForSelector('#sgd[data-sg=baka]');
+  await p.reload(); await p.evaluate(()=>__tvm(true));await p.click('.cov[data-v=baka]'); await p.waitForSelector('#sgd[data-sg=baka]');
   ok(!(await kab(p)).off, 'Freischaltung bleibt nach Neuladen');
   ok(!errs.length, 'keine Fehler auf der Seite (Anhören)', JSON.stringify(errs));
   await ctx.close();
@@ -257,7 +257,7 @@ const ytPage = async b => {
   await p.addInitScript(MOCKW); await p.addInitScript(MOCKGDM);
   await p.addInitScript(NOSC);
   await p.addInitScript(() => { if (!sessionStorage.getItem('__i')) { localStorage.setItem('jp100.v1', JSON.stringify({ opt: { lrok: true } })); sessionStorage.setItem('__i', 1); } });
-  await p.goto(URL); await p.click('.tab[data-v=song]'); await p.click('.cov[data-v=baka]'); await p.waitForSelector('#sgd[data-sg=baka]');
+  await p.goto(URL); await p.click('.tab[data-v=song]'); await p.evaluate(()=>__tvm(true));await p.click('.cov[data-v=baka]'); await p.waitForSelector('#sgd[data-sg=baka]');
   return { ctx, p, errs };
 };
 const endTrack = p => p.evaluate(() => { const t = window.__lrStreams.at(-1).getAudioTracks()[0]; t.stop(); t.dispatchEvent(new Event('ended')); });
@@ -268,7 +268,7 @@ const ytEnd = p => p.evaluate(() => { window.__yt.p.pauseVideo(); window.__yt.p.
 async function tabSrc(b) {
   {
     const ctx = await b.newContext({ userAgent: 'Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0' }), p = await ctx.newPage();
-    await p.goto(URL); await p.click('.tab[data-v=song]'); await p.click('.cov[data-v=baka]');
+    await p.goto(URL); await p.click('.tab[data-v=song]'); await p.evaluate(()=>__tvm(true));await p.click('.cov[data-v=baka]');
     ok(await p.$eval('#lrp', e => e.hidden), 'Firefox ohne Song-Datei: nichts zu sehen');
     await ctx.close();
   }
@@ -355,11 +355,11 @@ async function fixes(b) {
   await p.click('#apl [data-act=aplay]');
   // Zweiter Song, während der erste noch erkannt wird
   await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('jp100.v1')); delete s.lyrp; delete s.lyrs; localStorage.setItem('jp100.v1', JSON.stringify(s)); });
-  await p.reload(); await p.click('.cov[data-v=baka]'); await p.waitForSelector('#sgd[data-sg=baka]'); await p.waitForTimeout(400);
+  await p.reload(); await p.evaluate(()=>__tvm(true));await p.click('.cov[data-v=baka]'); await p.waitForSelector('#sgd[data-sg=baka]'); await p.waitForTimeout(400);
   await p.evaluate(() => { window.__lrDelay = 400; window.__lrWorkers = 0; window.__lrSegs = [[{ t0: 1, t1: 3, text: 'こどもね' }], [], []]; });
   await p.click('#apl [data-act=aplay]');
   await p.waitForFunction(() => /Untertitel entstehen … [4-9]/.test(document.querySelector('#lrp').textContent));
-  await p.click('.cov[data-v=lsw]'); await p.waitForSelector('#sgd[data-sg=lsw]');
+  await p.evaluate(()=>__tvm(true));await p.click('.cov[data-v=lsw]'); await p.waitForSelector('#sgd[data-sg=lsw]');
   await p.setInputFiles('#auf', SONG); await p.waitForTimeout(300);
   await p.waitForFunction(() => { const s = JSON.parse(localStorage.getItem('jp100.v1')); return /子供ね/.test(((s.lyrp || {}).baka || '') + ((s.lyrs || {}).baka || '')); });
   ok(await p.evaluate(() => window.__lrWorkers) === 1 && await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('jp100.v1')); return !(s.lyrp || {}).lsw && !(s.lyrs || {}).lsw; }), 'Nur ein Worker, Ergebnis beim ersten Song');

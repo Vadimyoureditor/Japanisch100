@@ -17,7 +17,7 @@ const hidden = (p, s) => p.$eval(s, e => e.hidden);
   const b = await chromium.launch(), ctx = await b.newContext({ viewport: { width: 1200, height: 900 } }), p = await ctx.newPage(), errs = [];
   p.on('pageerror', e => errs.push(e.message));
   await p.addInitScript(() => { if (!sessionStorage.getItem('__i')) { localStorage.setItem('jp100.v1', JSON.stringify({ heard: { baka: 1 }, opt: { lrok: false } })); sessionStorage.setItem('__i', 1); } });
-  await p.goto(URL); await p.click('.tab[data-v=song]'); await p.click('.cov[data-v=baka]'); await p.waitForSelector('#kroom');
+  await p.goto(URL); await p.click('.tab[data-v=song]'); await p.evaluate(()=>__tvm(true));await p.click('.cov[data-v=baka]'); await p.waitForSelector('#kroom');
   ok(await hidden(p, '#krd') && !!(await p.$('#kroom .krscr .ytoff')), 'Raum mit Fernseher ist da, keine Szene offen');
   // Szene mit Klingeln: erst abnehmen, dann antworten
   await p.evaluate(() => __kr.start('ext'));
@@ -50,17 +50,17 @@ const hidden = (p, s) => p.$eval(s, e => e.hidden);
   await p.click('#kau');
   ok(!(await hidden(p, '#krd')) && await hidden(p, '#ov'), 'Karaoke-Modus: erst eine kleine Szene');
   await p.click('.krx');
-  ok(!(await hidden(p, '#ov')), 'Überspringen: Karaoke öffnet sich');
+  ok(!!(await p.$('#krka .krka')) && await hidden(p, '#ov'), 'Überspringen: Karaoke öffnet sich im Raum');
   // Song wechseln verwirft eine offene Szene
   await p.keyboard.press('Escape');
   await p.evaluate(() => __kr.start('kanpai'));
-  await p.click('.cov[data-v=lsw]'); await p.waitForSelector('#sgd[data-sg=lsw]');
+  await p.evaluate(()=>__tvm(true));await p.click('.cov[data-v=lsw]'); await p.waitForSelector('#sgd[data-sg=lsw]');
   ok(await hidden(p, '#krd'), 'Anderer Song: Szene verworfen');
   // Antworten in Kana, Kanji und Romaji
   const r = await p.evaluate(() => [['上手！', 'how'], ['jouzu', 'how'], ['jōzu', 'how'], ['かんぱい', 'kanpai'], ['ポテトをください', 'order'], ['itterasshai', 'toilet'], ['arigatou', 'micout'], ['bye', 'micout']].map(([t, id]) => __kr.hit(t, id)));
   ok(JSON.stringify(r) === JSON.stringify([true, true, true, true, true, true, true, false]), 'Antworten in Kana, Kanji und Romaji zählen', JSON.stringify(r));
   // Alle Szenen lassen sich zeigen und mit der Beispielantwort lösen
-  await p.click('.tab[data-v=song]').catch(() => {}); await p.click('.cov[data-v=baka]').catch(() => {}); await p.waitForSelector('#kroom');
+  await p.click('.tab[data-v=song]').catch(() => {}); await p.evaluate(()=>__tvm(true));await p.click('.cov[data-v=baka]').catch(() => {}); await p.waitForSelector('#kroom');
   const ids = await p.evaluate(() => __kr.KSC.map(s => s.id));
   const badS = [];
   for (const id of ids) { const r = await p.evaluate(id => { const sc = __kr.KSC.find(x => x.id === id); return { hit: __kr.hit(sc.s[0], id) && __kr.hit(sc.s[1], id), q: sc.q.length === 3 && sc.r.length === 3 }; }, id); if (!r.hit || !r.q) badS.push(id); }
