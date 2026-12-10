@@ -94,7 +94,7 @@ async function openSong(b, opt = {}) {
 }
 
 const LS = p => p.evaluate(() => JSON.parse(localStorage.getItem('jp100.v1')).lyrs || {});
-const clearLy = async p => { await p.click('[data-act=lyed]'); await p.click('[data-act=lydel]'); await p.click('[data-act=lydel]'); };
+const clearLy = async p => { await p.evaluate(()=>__ly.edit()); await p.click('[data-act=lydel]'); await p.click('[data-act=lydel]'); };
 const AUP = p => p.evaluate(() => document.querySelector('#apl [data-act=aplay]').getAttribute('aria-label'));
 
 const SHORT = { name: 'kurz.wav', mimeType: 'audio/wav', buffer: wav(8) };
@@ -106,7 +106,7 @@ async function flow(b) {
   {
     const { ctx, p, errs } = await openSong(b);
     ok(await p.$eval('#lrp', e => e.hidden), 'Ohne Song-Datei und ohne Video: nichts zu sehen');
-    ok(!(await p.$('#lyta')) && !!(await p.$('[data-act=lyed]')), 'Ohne Liedtext kein großes Eingabefeld, nur „Liedtext selbst einfügen“');
+    ok(!(await p.$('#lyta')) && !(await p.$('[data-act=lyed]')), 'Ohne Liedtext: kein Eingabefeld, nichts zum Bearbeiten');
     ok((await kab(p)).off && /Song einmal anhören/.test((await kab(p)).t), 'Karaoke gesperrt, bis der Song einmal gehört ist');
     await p.setInputFiles('#auf', SONG); await p.waitForSelector('[data-act=lrok]');
     const ask = await txt(p, '#lrp');
@@ -178,7 +178,7 @@ async function listen(b) {
   ok(/Karaoke freigeschaltet/.test(await txt(p, '#toast')), 'Nach dem Durchhören: Karaoke freigeschaltet');
   await p.waitForTimeout(300);
   ok((await LS(p)).baka === '[00:01.00]子供ね' && (await p.$$('.lyl')).length === 1, 'Jetzt sind die Untertitel da', (await LS(p)).baka);
-  ok(!!(await p.$('[data-act=lyfix]')), '„Korrigieren“ ist da');
+  ok(!(await p.$('[data-act=lyfix]')) && !(await p.$('[data-act=lyed]')), 'Erkannter Liedtext lässt sich nicht bearbeiten');
   // Chromium schreibt localStorage etwas verzögert weg: nicht in derselben Millisekunde neu laden
   await p.waitForTimeout(1000); await p.reload(); await p.evaluate(()=>__tvm(true));await p.click('.cov[data-v=baka]'); await p.waitForSelector('#sgd[data-sg=baka]');
   ok(!(await kab(p)).off, 'Freischaltung bleibt nach Neuladen');
@@ -191,7 +191,7 @@ async function review(b) {
   const st = { opt: { lrok: true }, lyrs: { baka: '[00:01.00]こどもね\n[00:05.00]あいうえお\n[00:05.10]そらへ' }, lyra: { baka: 1 } };
   const { ctx, p, errs } = await openSong(b, { state: st });
   await p.setInputFiles('#auf', SONG); await p.waitForTimeout(300);
-  await p.click('[data-act=lyfix]'); await p.waitForSelector('#ov:not([hidden]) .rvl');
+  await p.evaluate(()=>__ly.fix()); await p.waitForSelector('#ov:not([hidden]) .rvl');
   const rows = async () => p.$$eval('#ov [data-ri]', a => a.map(e => e.value));
   const times = async () => p.$$eval('#ov .rvl b', a => a.map(e => e.textContent));
   ok((await p.textContent('#rvs0')).includes('→ 子供'), 'Vorschlag „→ 子供“ unter der Zeile');
@@ -218,7 +218,7 @@ async function review(b) {
   const saved = (await LS(p)).baka;
   ok(saved === '[00:01.20]子供ね\n[00:05.10]あいう', 'Korrigiert gespeichert als LRC, ohne Rückfrage', JSON.stringify(saved));
   ok(await p.$eval('#ov', e => e.hidden) && (await p.$$('.lyl')).length === 2, 'Ansicht zu, Liedtext im Song-Tab mit Zeiten');
-  await p.click('[data-act=lyfix]'); await p.waitForSelector('#ov:not([hidden]) .rvl');
+  await p.evaluate(()=>__ly.fix()); await p.waitForSelector('#ov:not([hidden]) .rvl');
   await p.keyboard.press('Escape');
   ok(!(await p.$eval('#ov', e => e.hidden)) && (await txt(p, '[data-act=rclose]')) === 'Verwerfen?', 'Escape fragt ebenfalls erst nach');
   await p.keyboard.press('Escape');
