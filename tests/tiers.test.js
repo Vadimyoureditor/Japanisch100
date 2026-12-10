@@ -21,7 +21,7 @@ const ok = (c, msg, extra = '') => { console.log(c ? 'OK  ' : 'FAIL', msg, extra
   ok(!(await p.$eval('#ov', o => o.hidden)) && /Kleidung|服|ふく/.test(await p.textContent('#ov')), 'Weiterlernen startet die erste Lektion von Stufe 2');
   await p.keyboard.press('Escape'); await p.waitForTimeout(200);
   if (!(await p.$eval('#ov', o => o.hidden))) { const q = await p.$('[data-act=close], [data-act=quit]'); if (q) await q.click(); await p.waitForTimeout(200); const c = await p.$('#ov [data-act=close]'); if (c) await c.click(); }
-  await p.reload();
+  await p.waitForTimeout(1000); await p.reload(); // localStorage wird verzögert geschrieben
   ok(/Alltag/.test(await p.textContent('.intro h1')), 'Gewählte Stufe bleibt nach dem Neuladen');
   await p.click('[data-act=tier][data-v="2"]');
   ok(/Gespräche/.test(await p.textContent('.intro h1')) && /350 Wörter in 35 Einheiten/.test(await p.textContent('.intro p')), 'Stufe 3: 350 Wörter');

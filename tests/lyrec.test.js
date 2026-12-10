@@ -85,7 +85,7 @@ const NOSC = () => { const k = 'jp100.v1'; try { const s = JSON.parse(localStora
 async function openSong(b, opt = {}) {
   const ctx = await b.newContext({ viewport: { width: 1200, height: 900 } }), p = await ctx.newPage(), errs = [];
   p.on('pageerror', e => errs.push(e.message));
-  await p.addInitScript(MOCKW); await p.addInitScript(NOSC);
+  await p.addInitScript(MOCKW); await p.addInitScript(NOSC); await p.addInitScript(() => { window.__noAuto = true; });
   if (opt.state) await p.addInitScript(s => { if (!sessionStorage.getItem('__init')) { localStorage.setItem('jp100.v1', s); sessionStorage.setItem('__init', 1); } }, JSON.stringify(opt.state));
   await p.goto(URL);
   await p.click('.tab[data-v=song]');
@@ -179,7 +179,8 @@ async function listen(b) {
   await p.waitForTimeout(300);
   ok((await LS(p)).baka === '[00:01.00]子供ね' && (await p.$$('.lyl')).length === 1, 'Jetzt sind die Untertitel da', (await LS(p)).baka);
   ok(!!(await p.$('[data-act=lyfix]')), '„Korrigieren“ ist da');
-  await p.reload(); await p.evaluate(()=>__tvm(true));await p.click('.cov[data-v=baka]'); await p.waitForSelector('#sgd[data-sg=baka]');
+  // Chromium schreibt localStorage etwas verzögert weg: nicht in derselben Millisekunde neu laden
+  await p.waitForTimeout(1000); await p.reload(); await p.evaluate(()=>__tvm(true));await p.click('.cov[data-v=baka]'); await p.waitForSelector('#sgd[data-sg=baka]');
   ok(!(await kab(p)).off, 'Freischaltung bleibt nach Neuladen');
   ok(!errs.length, 'keine Fehler auf der Seite (Anhören)', JSON.stringify(errs));
   await ctx.close();
@@ -255,7 +256,7 @@ const ytPage = async b => {
   p.on('pageerror', e => errs.push(e.message));
   await ctx.route(/youtube\.com\/iframe_api/, r => r.fulfill({ status: 200, contentType: 'text/javascript', body: YTMOCK }));
   await p.addInitScript(MOCKW); await p.addInitScript(MOCKGDM);
-  await p.addInitScript(NOSC);
+  await p.addInitScript(NOSC); await p.addInitScript(() => { window.__noAuto = true; });
   await p.addInitScript(() => { if (!sessionStorage.getItem('__i')) { localStorage.setItem('jp100.v1', JSON.stringify({ opt: { lrok: true } })); sessionStorage.setItem('__i', 1); } });
   await p.goto(URL); await p.click('.tab[data-v=song]'); await p.evaluate(()=>__tvm(true));await p.click('.cov[data-v=baka]'); await p.waitForSelector('#sgd[data-sg=baka]');
   return { ctx, p, errs };

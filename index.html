@@ -575,7 +575,12 @@ body:has(#aum:not([hidden])) #view>*:last-child{margin-bottom:90px}
 .krkbg span{font:900 clamp(10px,1.4vw,14px) ui-monospace,monospace;color:#7ff3ff}.krkbg b{font-size:clamp(13px,2vw,20px);opacity:.85}
 @media(max-width:640px){.krmenu{left:1.5%;top:2%;width:97%;height:96%;border-radius:12px}}
 .krka{max-width:1000px;margin:12px auto 0;width:100%;box-sizing:border-box;background:#1b1530;color:#f4f2f7;border:3px solid #1d1a22;border-radius:18px;padding:12px 16px;box-shadow:0 5px 0 #1d1a22;display:grid;gap:8px}
-.krkh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.krkh .btn{min-height:0;padding:6px 14px;color:#f4f2f7;background:transparent;border:2px solid #f4f2f755;box-shadow:none}.krkh .btn:hover{background:#ffffff14}.krka .kam:not(.kerr){display:none}
+.krkh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.krkh .btn{min-height:0;padding:6px 14px;color:#f4f2f7;background:transparent;border:2px solid #f4f2f755;box-shadow:none}.krkh .btn:hover{background:#ffffff14}
+.krkr{display:flex;gap:8px;align-items:center}
+.lrob{display:inline-flex;border:2px solid #f4f2f755;border-radius:999px;overflow:hidden;background:transparent;padding:0;cursor:pointer;font:inherit}
+.lrob span{padding:5px 11px;font-weight:900;color:#f4f2f7aa;line-height:1.2}.lrob span.on{background:#ffd34d;color:#1d1a22}
+.kal.rom{font-family:'Nunito',system-ui,sans-serif;letter-spacing:.01em}.kal.rom .kro{font-size:.55em}
+.ys1.ro{font-family:'Nunito',system-ui,sans-serif;font-weight:900}.krka .kam:not(.kerr){display:none}
 .krka .kac{background:transparent;padding:0;border:0}.krka .kae p{margin:0 0 8px}
 .kroom{position:relative;width:100%;box-sizing:border-box;max-width:1000px;margin:0 auto;aspect-ratio:1000/760;border-radius:18px;overflow:hidden;border:3px solid #1d1a22;background:#2b2145}
 #krsvg,.krs{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -2000,7 +2005,7 @@ fire:'<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path 
 
 // ---------- Speicher ----------
 const KEY='jp100.v1';
-const fresh=()=>({xp:0,streak:0,last:'',day:'',dayXp:0,goal:30,done:{},cards:{},kana:{},kday:{},lyrs:{},vid:{},vt:null,yt:{},yofs:{},opt:{ro:true,au:true,dir:'jp',mix:true,auto:true,dvt:false,rate:'n',voice:'',sw:true,sfx:true,ks:'h',lrok:false,krs:true},tr:{u:[0],m:'mix',n:20,k2:1}});
+const fresh=()=>({xp:0,streak:0,last:'',day:'',dayXp:0,goal:30,done:{},cards:{},kana:{},kday:{},lyrs:{},vid:{},vt:null,yt:{},yofs:{},opt:{ro:true,au:true,dir:'jp',mix:true,auto:true,dvt:false,rate:'n',voice:'',sw:true,sfx:true,ks:'h',lrok:false,krs:true,lro:false,bgm:true},tr:{u:[0],m:'mix',n:20,k2:1}});
 const load=()=>{const d=fresh();try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&typeof v==='object'){const r={...d,...v,opt:{...d.opt,...(v.opt||{})}};r.lyrs={...(r.lyrs||{})};if(r.tr&&Array.isArray(r.tr.u)&&!r.tr.k2){r.tr.u=r.tr.u.map(k=>k>=100&&k<200?k+900:k);r.tr.k2=1}if(r.lyr){if(!r.lyrs.baka)r.lyrs.baka=r.lyr}delete r.lyr;return r}}catch(e){}return d};
 let S=load();SG=SGI[S.opt.song]?S.opt.song:'baka';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -2524,7 +2529,7 @@ async function selSong(v){if(!SGI[v])return;pvStop();if(KA&&KA.room)kaClose();co
   if(tab!=='song'||L||C||K||KA)return;
   render();if(fromTV){tvPlay();return}const d=$('#sgd');if(d&&d.getBoundingClientRect().top>innerHeight*.6)d.scrollIntoView({block:'start'})}
 // Aus dem Menü gewählt: das Lied startet gleich (Video, sonst die eigene Datei)
-function tvPlay(){setTimeout(()=>{if(tab!=='song'||KA)return;krSnd('start');
+function tvPlay(){setTimeout(()=>{if(tab!=='song'||KA||window.__noAuto)return;krSnd('start');
   if(S.opt.ytok&&ytSt===2&&ytVid(SG)&&!auBlob){if(ytOn.sid!==SG||ytOn.kind!=='v')ytLoad(SG,'v',0,true);else try{YTP.playVideo()}catch(e){}}
   else if(auURL&&AU.paused){AU.play().catch(()=>{})}},350)}
 function songLesson(sid){const sg=SGI[sid],ids=SW[sid],nw=ids.filter(id=>!S.cards[id]);
@@ -2616,7 +2621,9 @@ function kaMark(txt){const r=lyRanges(txt,SW[SG]);let o='',p=0;for(const[a,b]of 
 function kaLines(){const ls=lyLines().map((l,i)=>({...l,i})).filter(l=>l.txt);if(!ls.length)return `<div class="kae"><p>Noch kein Liedtext da.</p></div>`;
   const pos=kaPos(),i=kaIdx(pos),at=ls.findIndex(l=>l.i===i),nx=ls[at+1];let dots='';
   if(lyTimed()&&nx&&nx.t!=null){const left=nx.t-pos,prev=at>=0?ls[at]:null;if(left>0&&left<=3.2&&(!prev||nx.t-prev.t>7))dots=`<div class="kad" aria-hidden="true">${'<i></i>'.repeat(Math.ceil(left))}</div>`}
-  const show=(l,c)=>l?`<p class="kal ${c} jp" data-act="kaline" data-v="${l.i}">${c==='cur'?`<span class="kaw" id="kaw" style="--w:${(kaWipe(l.i,pos)*100).toFixed(1)}%">${kaMark(l.txt)}</span>`:kaMark(l.txt)}${l.ro&&c!=='next2'?`<span class="kro">${esc(l.ro)}</span>`:''}${l.de&&c==='cur'?`<span class="kde">${esc(l.de)}</span>`:''}</p>`:`<p class="kal ${c} gap"></p>`;
+  const R=S.opt.lro;
+  const show=(l,c)=>{if(!l)return `<p class="kal ${c} gap"></p>`;const r=R&&l.ro,big=r?esc(l.ro):kaMark(l.txt),sm=r?(c!=='next2'?`<span class="kro jp">${kaMark(l.txt)}</span>`:''):(l.ro&&c!=='next2'?`<span class="kro">${esc(l.ro)}</span>`:'');
+    return `<p class="kal ${c}${r?' rom':' jp'}" data-act="kaline" data-v="${l.i}">${c==='cur'?`<span class="kaw" id="kaw" style="--w:${(kaWipe(l.i,pos)*100).toFixed(1)}%">${big}</span>`:big}${sm}${l.de&&c==='cur'?`<span class="kde">${esc(l.de)}</span>`:''}</p>`};
   if(at<0)return `<div class="kals">${show(null,'prev')}<p class="kal cur wait">${lyTimed()?'Gleich geht es los …':'Bereit?'}</p>${dots}${show(ls[0],'next')}${show(ls[1],'next2')}</div>`;
   return `<div class="kals">${show(ls[at-1],'prev')}${show(ls[at],'cur')}${dots}${show(nx,'next')}${show(ls[at+2],'next2')}</div>`}
 function kaCtl(){const k=KA,d=kaDur(),c=kaPos(),ci=kaCanI();
@@ -2629,6 +2636,7 @@ function kaCtl(){const k=KA,d=kaDur(),c=kaPos(),ci=kaCanI();
     <div class="apx">${lyTimed()?`<button class="lnk" data-act="kaloop" aria-pressed="${!!k.loop}">${k.loop?'Wiederholung beenden':'Zeile wiederholen'}</button>`:''}${lyTimed()||!lyLines().length?'':'<button class="lnk" data-act="kaman" data-v="-1">Vorherige Zeile</button><button class="lnk" data-act="kaman" data-v="1">Nächste Zeile</button>'}${k.yt?`<span class="kofs">Untertitel <button class="ofb" data-act="yofs" data-v="0.2" aria-label="Untertitel früher">− früher</button> <b id="yofv">${fmtOfs(ytOfs())}</b> <button class="ofb" data-act="yofs" data-v="-0.2" aria-label="Untertitel später">später +</button></span>${ytInst()?`<span class="kofs">Instrumental-Video <button class="ofb" data-act="yio" data-v="-0.5" aria-label="Instrumental-Video früher">− früher</button> <b>${fmtOfs(ytIo())}</b> <button class="ofb" data-act="yio" data-v="0.5" aria-label="Instrumental-Video später">später +</button></span>`:''}`:`<button class="lnk" data-act="kainst">${k.bufI?'Andere Instrumental-Datei':'Instrumental-Datei wählen'}</button>`}${k.bufI?`<button class="lnk" data-act="kainx">Instrumental-Datei entfernen</button><span class="kofs">Versatz <button class="lnk" data-act="kaofs" data-v="-0.1" aria-label="Instrumental früher">−0,1 s</button> <b>${(S.opt.kofs||0)>=0?'+':''}${(S.opt.kofs||0).toFixed(1).replace('.',',')} s</b> <button class="lnk" data-act="kaofs" data-v="0.1" aria-label="Instrumental später">+0,1 s</button></span>`:''}</div>
     <input id="kaf" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac" hidden></div>`}
 // Karaoke im Raum: Liedzeilen im Fernseher, Steuerung darunter
+function lroBtn(){return `<button class="lrob" data-act="opt" data-v="lro" aria-pressed="${!!S.opt.lro}" aria-label="Liedtext in Romaji" title="Japanische Schrift oder Romaji"><span class="jp${S.opt.lro?'':' on'}">あ</span><span class="${S.opt.lro?'on':''}">A</span></button>`}
 function rKAroom(){const k=KA,want=k.yt||k.load?'yt':'file',r=$('#kroom');if(!r){kaClose();return}if(r.dataset.ka!==want)return ytSecUI();
   const tv=$('#krtv'),c=$('#krka');if(!tv||!c)return;const ye=k.yt?ytErr[SG+':'+(k.mode==='i'?'i':'v')]:0;let lyr='',ctl='';
   if(k.load)lyr='<div class="kae"><p>Song wird geladen …</p></div>';
@@ -2637,7 +2645,7 @@ function rKAroom(){const k=KA,want=k.yt||k.load?'yt':'file',r=$('#kroom');if(!r)
   else if(k.err&&!k.bufV)ctl=`<div class="kae"><p>${esc(k.err)}</p></div>`;
   else{lyr=`<div class="kab" id="kab">${kaLines()}</div>`;ctl=(k.err?`<p class="kam kerr">${esc(k.err)}</p>`:'')+kaCtl()}
   tv.innerHTML=lyr;tv.hidden=!lyr;tv.classList.toggle('full',want==='file');
-  c.innerHTML=`<div class="krka"><div class="krkh"><b>Karaoke · <span class="jp">${esc(curS().jp)}</span></b><button class="btn ghost" data-act="kaend">Karaoke beenden</button></div>${ctl}</div>`;
+  c.innerHTML=`<div class="krka"><div class="krkh"><b>Karaoke · <span class="jp">${esc(curS().jp)}</span></b><span class="krkr">${lroBtn()}<button class="btn ghost" data-act="kaend">Karaoke beenden</button></span></div>${ctl}</div>`;
   k.idx=kaIdx(kaPos());ytPlace();krPaint()}
 // Lied im Karaoke zu Ende: Applaus, dann zurück in den Raum (dort kommt eine Szene)
 function kaFinish(){const k=KA;if(!k||!k.room||k.fin)return;k.fin=true;krSnd('clap');setTimeout(()=>{if(KA===k){kaClose();if(tab==='song'&&!L&&!C&&!K)render()}},1900)}
@@ -2926,7 +2934,8 @@ function ysubHTML(){const ls=lyLines();
   if(!ls.length||!lyTimed())return '';
   const pos=ytTimeM()+ytOfs();let i=-1;ls.forEach((l,j)=>{if(l.t<=pos+.05)i=j});ysubI=i;
   const l=ls[i],n=ls.slice(i+1).find(x=>x.txt);
-  return (l&&l.txt?`<p class="ys1 jp">${kaMark(l.txt)}</p>${l.ro?`<p class="ys2">${esc(l.ro)}</p>`:''}${l.de?`<p class="ys3">${esc(l.de)}</p>`:''}`:'<p class="ys1 wait">…</p>')+(n?`<p class="ysn jp">${esc(n.txt)}</p>`:'')}
+  const R=S.opt.lro;
+  return (l&&l.txt?(R&&l.ro?`<p class="ys1 ro">${esc(l.ro)}</p><p class="ys2 jp">${kaMark(l.txt)}</p>`:`<p class="ys1 jp">${kaMark(l.txt)}</p>${l.ro?`<p class="ys2">${esc(l.ro)}</p>`:''}`)+(l.de?`<p class="ys3">${esc(l.de)}</p>`:''):'<p class="ys1 wait">…</p>')+(n?(R&&n.ro?`<p class="ysn">${esc(n.ro)}</p>`:`<p class="ysn jp">${esc(n.txt)}</p>`):'')}
 
 function ysubPaint(force){const e=$('#ysub');if(!e||!lyTimed())return;const ls=lyLines(),pos=ytTimeM()+ytOfs();let i=-1;ls.forEach((l,j)=>{if(l.t<=pos+.05)i=j});if(force||i!==ysubI)e.innerHTML=ysubHTML()}
 // Untertitel-Zeiten setzen: Video abspielen und bei jedem Zeilenanfang tippen
@@ -3033,6 +3042,29 @@ function krBubHTML(){const sc=KR.sc;if(!sc||KR.st===0)return '';const f=krFrame(
   const pos=w==='tel'?'tel':w==='staff'||w==='door'?'door':w;
   return `<div class="krbub at-${pos}" lang="ja"><span class="jp">${esc(t[0])}</span><small>${esc(t[1])}</small></div>`}
 const krPlaying=()=>(ytS()===1&&ytOn.sid===SG)||(!!auBlob&&!AU.paused);
+// Musik aus dem Nebenraum: kleine Akkordschleife, durch die Wand (Tiefpass) gedämpft
+let uGest=false;addEventListener('pointerdown',()=>{uGest=true},true);addEventListener('keydown',()=>{uGest=true},true);
+const BGM={on:false,g:null,f:null,next:0,step:0,iv:null};
+const BGC=[[45,57,60,64],[41,57,60,65],[48,55,60,64],[43,55,59,62]];
+const mf=m=>440*Math.pow(2,(m-69)/12);
+function bgmWant(){return tab==='song'&&S.opt.bgm!==false&&uGest&&!krPlaying()&&!KA&&!L&&!C&&!K&&document.visibilityState==='visible'&&!!$('#kroom')}
+function bgmNote(t,f,d,type,vol){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(BGM.f);o.start(t);o.stop(t+d+.05)}
+function bgmKick(t){const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(42,t+.14);g.gain.setValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(.0001,t+.22);o.connect(g);g.connect(BGM.f);o.start(t);o.stop(t+.25)}
+function bgmRun(){if(!BGM.on||!AC)return;const sp=60/104/2;
+  while(BGM.next<AC.currentTime+.6){const t=BGM.next,i=BGM.step%32,ch=BGC[Math.floor(i/8)];
+    if(i%4===0)bgmKick(t);
+    if(i%2===0)bgmNote(t,mf(ch[0]-(i%4===2?0:12)+12),sp*1.8,'triangle',.5);
+    if(i%8===2||i%8===5)ch.slice(1).forEach(m=>bgmNote(t,mf(m),sp*1.2,'sawtooth',.06));
+    if(i%8===6)bgmNote(t,mf(ch[3]+12),sp*2,'sine',.08);
+    BGM.next+=sp;BGM.step++}}
+function bgmSync(){const w=bgmWant();if(w===BGM.on)return;
+  try{if(w){AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+      if(!BGM.f){BGM.g=AC.createGain();BGM.g.gain.value=.0001;BGM.f=AC.createBiquadFilter();BGM.f.type='lowpass';BGM.f.frequency.value=380;BGM.f.Q.value=.7;BGM.f.connect(BGM.g);BGM.g.connect(AC.destination)}
+      BGM.on=true;BGM.next=AC.currentTime+.1;const t=AC.currentTime;BGM.g.gain.cancelScheduledValues(t);BGM.g.gain.setValueAtTime(Math.max(BGM.g.gain.value,.0001),t);BGM.g.gain.exponentialRampToValueAtTime(.07,t+1.5);
+      clearInterval(BGM.iv);BGM.iv=setInterval(bgmRun,150);bgmRun()}
+    else{BGM.on=false;clearInterval(BGM.iv);BGM.iv=null;if(BGM.g&&AC){const t=AC.currentTime;BGM.g.gain.cancelScheduledValues(t);BGM.g.gain.setValueAtTime(Math.max(BGM.g.gain.value,.0001),t);BGM.g.gain.exponentialRampToValueAtTime(.0001,t+.4)}}}catch(e){BGM.on=false}}
+setInterval(bgmSync,700);document.addEventListener('visibilitychange',bgmSync);
+window.__bgm=()=>({on:BGM.on,want:bgmWant()});
 function krBase(){const pl=krPlaying(),h=heard(SG);const f={door:'c',phone:'idle',p:{pose:'rest'},a:{pose:'rest'},c:{pose:'tablet',face:'down'}};
   if(pl&&!h){if(sgVoice()==='f'){f.a={pose:'mic',face:'sing'};f.p={pose:'clap',face:'happy'}}else{f.p={pose:'mic',face:'sing'};f.a={pose:'clap',face:'happy'}}f.c={pose:'shake'}}
   else if(pl){f.p={pose:'clap',face:'happy'};f.a={pose:'light'};f.c={pose:'shake',face:'happy'}}
@@ -3384,6 +3416,8 @@ function rD(){$('#dlg').innerHTML=`<div class="dbox" role="dialog" aria-modal="t
   <div><p style="margin:8px 0"><b>Tempo</b></p><div class="chips"><button class="chip" data-act="tempo" data-v="n" aria-pressed="${S.opt.rate!=='s'}">Normal</button><button class="chip" data-act="tempo" data-v="s" aria-pressed="${S.opt.rate==='s'}">Langsam</button></div><button class="lnk" data-act="probe">Probe hören</button></div>`:''}
   ${sw('sfx','Töne','Kurzer Ton bei richtigen und falschen Antworten')}
   ${sw('krs','Szenen im Karaoke-Raum','Kurze Gespräche vor und nach einem Song')}
+  ${sw('lro','Liedtext in Romaji','Lateinische Umschrift groß, japanische Schrift klein darunter')}
+  ${sw('bgm','Musik aus dem Nebenraum','Leise Musik im Karaoke-Raum, solange kein Song läuft')}
   <div><p style="margin:8px 0"><b>Tagesziel</b></p><div class="chips">${[10,20,30,50].map(g=>`<button class="chip" data-act="goal" data-v="${g}" aria-pressed="${S.goal===g}">${g} XP</button>`).join('')}</div></div>
   ${sw('ytok','YouTube-Videos laden','Überträgt beim Abspielen Daten an YouTube (Google)')}
   ${S.opt.lrok?'<button class="btn ghost wide" data-act="lrdel">Erkennungsmodell löschen</button>':''}
